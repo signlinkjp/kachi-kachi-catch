@@ -77,16 +77,16 @@ jobs:
           if ks_b64:
               with open("android/app/release.keystore", "wb") as f:
                   f.write(base64.b64decode(ks_b64))
-              signing_block = """
-    signingConfigs {
-        release {
-            storeFile file("release.keystore")
-            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-            keyAlias System.getenv("ANDROID_KEY_ALIAS")
-            keyPassword System.getenv("ANDROID_KEY_PASSWORD")
-        }
-    }
-"""
+              signing_block = (
+                  "    signingConfigs {\n"
+                  "        release {\n"
+                  "            storeFile file(\"release.keystore\")\n"
+                  "            storePassword System.getenv(\"ANDROID_KEYSTORE_PASSWORD\")\n"
+                  "            keyAlias System.getenv(\"ANDROID_KEY_ALIAS\")\n"
+                  "            keyPassword System.getenv(\"ANDROID_KEY_PASSWORD\")\n"
+                  "        }\n"
+                  "    }\n"
+              )
               txt = txt.replace("    buildTypes {", signing_block + "    buildTypes {")
               txt = txt.replace("        release {", "        release {\n            signingConfig signingConfigs.release")
               print("Release keystore & signingConfig configured")
