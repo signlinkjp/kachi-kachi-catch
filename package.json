@@ -11,14 +11,16 @@
     "serve": "python3 -m http.server 8123",
     "www": "node tools/make-www.mjs",
     "ios:sync": "cap sync ios",
-    "test:e2e": "node tools/e2e-build6.mjs && node tools/e2e-build5.mjs && node tools/e2e-build4.mjs && node tools/e2e-build3.mjs && node tools/e2e-build2.mjs"
+    "test:e2e": "node tools/e2e-build6.mjs && node tools/e2e-build5.mjs && node tools/e2e-build4.mjs && node tools/e2e-build3.mjs && node tools/e2e-build2.mjs",
+    "android:sync": "node tools/make-www.mjs && npx cap sync android"
   },
   "engines": {
     "node": ">=22.0.0"
   },
   "dependencies": {
     "@capacitor/core": "8.6.2",
-    "@capacitor/ios": "8.6.2"
+    "@capacitor/ios": "8.6.2",
+    "@capacitor/android": "8.6.2"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.2"
