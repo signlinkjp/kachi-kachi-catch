@@ -37,7 +37,7 @@
 参照できるようにします。
 
 ### 8. お問い合わせ
-Sign Link — support@signlink.jp
+Sign Link — t.maks.ts@gmail.com
 
 ---
 
@@ -76,4 +76,4 @@ If this policy changes, we will update this page and make it reachable from the 
 policy screen.
 
 ### 8. Contact
-Sign Link — support@signlink.jp
+Sign Link — t.maks.ts@gmail.com
