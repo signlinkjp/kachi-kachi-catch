@@ -150,11 +150,13 @@ test("アニメ: ウサギローは約0.52秒かけて振り上げてドン（tr
   const css = read("styles.css");
   const src = read("src/main.js");
   assert.match(css, /\.usagiro\.swing \{ opacity: 1; animation: usaIn \.52s/);
-  assert.match(css, /\.usagiro\.swing \.mallet \{ opacity: 1; animation: malletSwing \.52s/);
-  // 振り上げ → 振り下ろし のキーフレーム
-  const swing = css.slice(css.indexOf("@keyframes malletSwing"), css.indexOf(".usagiro .dust"));
-  assert.match(swing, /rotate\(-108deg\)/);
-  assert.match(swing, /rotate\(34deg\)/);
+  // Build 7: 木槌はウサギローの絵の中のものを使い、丸バッジごと振る
+  // 振りかぶり → 振り下ろし のキーフレーム
+  const swing = css.slice(css.indexOf("@keyframes usaIn"), css.indexOf(".usa-streak {"));
+  assert.match(swing, /rotate\(-30deg\)/);
+  assert.match(swing, /rotate\(20deg\)/);
+  assert.match(swing, /translateY\(-27%\)/);
+  assert.match(swing, /translateY\(11%\)/);
   // 衝撃波リング
   assert.match(css, /\.shockwave \{/);
   assert.match(css, /@keyframes shockOut/);

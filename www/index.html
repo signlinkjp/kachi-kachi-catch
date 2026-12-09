@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kachi Kachi Catch Build 6（オープニングの全身キャラ走り・結果カードのゴーストタップ修正） -->
+<!-- Kachi Kachi Catch Build 7（2Dキャラの動きを強化: ポコ丸の呼吸・耳揺れ・跳ね着地・焦り・暴れ、ウサギローの振りかぶり→ドン→余韻・喜びジャンプ） -->
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
@@ -61,8 +61,17 @@
     </div>
 
     <div class="hero">
+      <!-- Build 7: タイトルの2人を別々に生きさせる。
+           同じ title_hero.png を clip-path で左右に切り出し（切り口は静止・中身だけ transform で動かす）、
+           ウサギローとポコ丸が少しずつ違うリズムで呼吸して待っている。
+           画像は1枚のまま（ブラウザは同じURLを1回しか読まない）。 -->
       <div class="hero-stage" id="hero-stage">
-        <img class="hero-img" src="assets/title_hero.png" alt="" />
+        <div class="hero-half hero-half-l">
+          <img class="hero-img" id="hero-rabbit" src="assets/title_hero.png" alt="" />
+        </div>
+        <div class="hero-half hero-half-r">
+          <img class="hero-img" id="hero-tanuki" src="assets/title_hero.png" alt="" />
+        </div>
         <span class="char-name name-rabbit" id="label-rabbit">
           <i class="name-line" aria-hidden="true"></i>
           <span class="name-text" id="name-rabbit">ウサギロー</span>
@@ -170,14 +179,28 @@
     <div class="board-wrap" id="board-wrap">
       <div class="board" id="board"></div>
       <div class="token-layer" id="token-layer">
+        <!-- Build 7: 位置は #tanuki の transform（JS）だけが動かす。
+             その中の .poko が呼吸・耳揺れ・焦り・着地のつぶれ・暴れを受け持つ（transform のみ）。 -->
         <div class="tanuki" id="tanuki">
-          <img src="assets/tanuki_token.png" alt="" />
+          <i class="poko-shadow" aria-hidden="true"></i>
+          <div class="poko" id="poko">
+            <img src="assets/tanuki_token.png" alt="" />
+            <i class="poko-drop d1" aria-hidden="true"></i>
+            <i class="poko-drop d2" aria-hidden="true"></i>
+          </div>
           <div class="net" id="net"><span></span><span></span><span></span><span></span></div>
           <div class="sweat">💦</div>
         </div>
         <div class="usagiro" id="usagiro">
-          <img src="assets/rabbit_token.png" alt="" />
-          <div class="mallet"></div>
+          <div class="usa-body">
+            <img src="assets/rabbit_token.png" alt="" />
+            <i class="usa-streak s1" aria-hidden="true"></i>
+            <i class="usa-streak s2" aria-hidden="true"></i>
+          </div>
+          <i class="dust d1" aria-hidden="true"></i>
+          <i class="dust d2" aria-hidden="true"></i>
+          <i class="usa-cheer-star c1" aria-hidden="true">✦</i>
+          <i class="usa-cheer-star c2" aria-hidden="true">✦</i>
         </div>
       </div>
       <div class="fx-layer" id="fx"></div>
@@ -308,7 +331,7 @@
         <span data-i18n="settings.privacy">プライバシーポリシー</span>
         <span class="set-value"><b>›</b></span>
       </div>
-      <p class="version" id="version-line">Kachi Kachi Catch 1.0.0 (6)</p>
+      <p class="version" id="version-line">Kachi Kachi Catch 1.0.0 (7)</p>
     </div>
   </section>
 

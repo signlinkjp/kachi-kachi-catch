@@ -127,12 +127,12 @@ async function pressAndHold(cdp, x, y, holdMs) {
 {
   const { ctx, page, errors } = await newPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 6 として起動する（1.0.0 (6)）", version.marketing === "1.0.0" && version.build === 6, JSON.stringify(version));
+  check("Build 6 以降として起動する（1.0.0 (6+)）", version.marketing === "1.0.0" && version.build >= 6, JSON.stringify(version));
   const settings = await page.evaluate(() => {
     window.kachi.showSettings();
     return document.querySelector("#version-line").textContent.trim();
   });
-  check("設定画面の版表記が 1.0.0 (6)", /1\.0\.0 \(6\)/.test(settings), settings);
+  check("設定画面の版表記が 1.0.0 (ビルド番号)", /1\.0\.0 \(\d+\)/.test(settings), settings);
   check("起動時にページエラーが無い", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }

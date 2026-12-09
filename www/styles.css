@@ -328,7 +328,59 @@ button { font-family: inherit; }
   padding: 2px 0;
 }
 .hero-stage { position: relative; flex: 0 0 auto; }
-.hero-img { display: block; width: 100%; height: 100%; }
+/* Build 7: 1枚の絵を左右のキャラで切り出し、2人を別々に生きさせる。
+   画像はどちらもステージ全体の大きさ（同じ絵を2回置くだけ・ブラウザは1回しか読まない）。
+   切り分けは clip-path（静止）。中身だけ transform で動かす。 */
+.hero-half { position: absolute; inset: 0; }
+.hero-img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+#hero-rabbit {
+  /* 境目は 712〜713px（2人のあいだの背景だけのところ）。1px だけ重ねて髪の毛のような線を消す。
+     動かすのは縦（呼吸と弾み）だけにする。横に動かすと、切り分けた境目で絵がずれる。 */
+  clip-path: inset(0 49.07% 0 0); /* 右端 713 / 1400 */
+  transform-origin: 24% 96%;
+  animation: heroRabbit 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+#hero-tanuki {
+  clip-path: inset(0 0 0 50.86%); /* 左端 712 / 1400 */
+  transform-origin: 76% 96%;
+  animation: heroTanuki 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+/* ウサギロー: 構えたままの呼吸。ときどき木槌を小さく構え直す。 */
+@keyframes heroRabbit {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  22% { transform: translateY(-.3%) scaleY(1.012); }
+  44% { transform: translateY(.1%) scaleY(.994); }
+  62% { transform: translateY(-.7%) scaleY(1.008); }
+  72% { transform: translateY(.2%) scaleY(.99); }
+  86% { transform: translateY(0) scaleY(1.002); }
+}
+/* ポコ丸: ゆったりした呼吸（ウサギローとずらしたリズム） */
+@keyframes heroTanuki {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  26% { transform: translateY(-.35%) scaleY(1.012); }
+  50% { transform: translateY(.12%) scaleY(.995); }
+  68% { transform: translateY(-.55%) scaleY(1.007); }
+  84% { transform: translateY(.08%) scaleY(.997); }
+}
+/* タップしたら、その場で小さくつぶれて跳ねる（縦の伸び縮みだけ） */
+.hero-half-l.tap-bounce #hero-rabbit { animation: heroRabbitTap .5s ease-out; }
+.hero-half-r.tap-bounce #hero-tanuki { animation: heroTanukiTap .5s ease-out; }
+@keyframes heroRabbitTap {
+  0% { transform: translateY(0) scaleY(1); }
+  26% { transform: translateY(2.2%) scaleY(.9); }
+  58% { transform: translateY(-3.2%) scaleY(1.06); }
+  80% { transform: translateY(0) scaleY(.97); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+@keyframes heroTanukiTap {
+  0% { transform: translateY(0) scaleY(1); }
+  26% { transform: translateY(2.4%) scaleY(.89); }
+  58% { transform: translateY(-3%) scaleY(1.06); }
+  80% { transform: translateY(0) scaleY(.97); }
+  100% { transform: translateY(0) scaleY(1); }
+}
 /* キャラ絵の地色（#FEEBC6）とページの背景の境目を消す。
    絵の上下に同じ色をぼかして置き、外側で透明に戻す。 */
 .hero::before {
@@ -682,10 +734,98 @@ button { font-family: inherit; }
   will-change: transform;
 }
 .tanuki img { width: 100%; height: 100%; display: block; }
+
+/* ---- Build 7: ポコ丸の「生きている」動き ----
+   位置（マス移動）は #tanuki の transform だけが持つ。
+   中の .poko が呼吸・耳揺れ・焦り・着地のつぶれ・アミの中の暴れを受け持つ。
+   動かすのは transform と opacity だけ（60fps を守る）。 */
+.poko {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 90%;
+  animation: pokoIdle 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+/* 待機: ゆっくりした呼吸と、首（耳）をかしげる小さな揺れ */
+@keyframes pokoIdle {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  22% { transform: scale(1.008, 1.028) rotate(-1.2deg); }
+  44% { transform: scale(.996, .988) rotate(.4deg); }
+  66% { transform: scale(1.006, 1.018) rotate(.9deg); }
+  84% { transform: scale(.999, .995) rotate(-.3deg); }
+}
+/* 足元の影（静的な塗り。フィルタは使わない） */
+.poko-shadow {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: -1%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(74, 44, 18, .30), rgba(74, 44, 18, .12) 58%, rgba(74, 44, 18, 0) 100%);
+  opacity: .9;
+}
+/* 跳ねている間は影が小さく薄くなる（浮き上がり） */
+.tanuki.hop .poko-shadow { animation: shadowHop .42s cubic-bezier(.3, .6, .4, 1); }
+@keyframes shadowHop {
+  0% { transform: scale(1, 1); opacity: .9; }
+  42% { transform: scale(.72, .6); opacity: .45; }
+  84% { transform: scale(1.12, .82); opacity: .95; }
+  100% { transform: scale(1, 1); opacity: .9; }
+}
+/* 焦り: 逃げ場がないときのプルプル */
+.tanuki.panic .poko { animation: pokoPanic .3s ease-in-out infinite; }
+@keyframes pokoPanic {
+  0%, 100% { transform: rotate(-2.4deg) scale(1.012, 1.02); }
+  50% { transform: rotate(2.4deg) scale(1.012, 1.02); }
+}
+/* 着地: ぐっとつぶれて戻る（焦りの tremor より優先。着いた瞬間は「ぐっ」と沈む） */
+.tanuki.land .poko { animation: pokoLand .3s cubic-bezier(.3, .8, .4, 1); }
+@keyframes pokoLand {
+  0% { transform: scale(1.16, .84) rotate(0deg); }
+  45% { transform: scale(.94, 1.06) rotate(0deg); }
+  72% { transform: scale(1.03, .98) rotate(0deg); }
+  100% { transform: scale(1, 1) rotate(0deg); }
+}
 .tanuki .sweat { position: absolute; right: -8px; top: -6px; font-size: 17px; opacity: 0; transform: scale(.6); transition: all .18s ease; }
-.tanuki.sweating .sweat { opacity: 1; transform: scale(1); }
+.tanuki.sweating .sweat, .tanuki.panic .sweat { opacity: 1; transform: scale(1); }
+.tanuki.panic .sweat { animation: sweatPulse .5s ease-in-out infinite; }
+@keyframes sweatPulse {
+  0%, 100% { transform: scale(1) rotate(-6deg); }
+  50% { transform: scale(1.18) rotate(7deg); }
+}
+/* 汗のしずくが飛ぶ */
+.poko-drop {
+  position: absolute;
+  width: 7px;
+  height: 9px;
+  border-radius: 60% 60% 52% 52% / 70% 70% 40% 40%;
+  background: linear-gradient(180deg, #dcf1ff, #7cc4f5);
+  opacity: 0;
+}
+.poko-drop.d1 { right: 0; top: 10%; }
+.poko-drop.d2 { right: 7%; top: 1%; }
+.tanuki.sweating .poko-drop.d1 { animation: sweatFly .62s ease-out; }
+.tanuki.sweating .poko-drop.d2 { animation: sweatFly .62s .12s ease-out; }
+@keyframes sweatFly {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-14px, -21px) scale(1.05); }
+}
 .tanuki.wobble img { animation: wobble .5s ease-in-out infinite; }
 @keyframes wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+/* 捕まった: アミの中で暴れる（つぶれ・伸び・ひねり） */
+.tanuki.caught .poko { animation: pokoCaught .9s cubic-bezier(.3, .7, .4, 1) forwards; }
+@keyframes pokoCaught {
+  0% { transform: scale(1.2, .8) rotate(0deg); }
+  10% { transform: scale(.9, 1.12) rotate(-9deg); }
+  20% { transform: scale(1.1, .9) rotate(8deg); }
+  30% { transform: scale(.94, 1.08) rotate(-7deg); }
+  40% { transform: scale(1.06, .95) rotate(5deg); }
+  52% { transform: scale(.97, 1.03) rotate(-3deg); }
+  70% { transform: scale(1.02, .98) rotate(1.5deg); }
+  100% { transform: scale(1.04, .96) rotate(-2deg); }
+}
 
 /* ウサギロー（罠を仕掛ける） */
 .usagiro {
@@ -700,58 +840,113 @@ button { font-family: inherit; }
   will-change: transform, opacity;
 }
 .usagiro img { width: 100%; height: 100%; display: block; }
-.usagiro .mallet {
-  position: absolute;
-  right: -20%;
-  top: -30%;
-  width: 46%;
-  height: 46%;
-  border-radius: 6px;
-  background: linear-gradient(160deg, #f2c685 0%, #d59a55 55%, #a86b33 100%);
-  border: 2px solid #8a5a2e;
-  box-shadow: 0 2px 4px rgba(60, 30, 10, .35);
-  transform-origin: 30% 85%;
-  transform: rotate(-55deg) scale(.7);
-  opacity: 0;
-}
+.usa-body { position: absolute; inset: 0; transform-origin: 50% 92%; }
+/* Build 7: ウサギローの木槌は、画像の中のもの（ウサギローがもっている木槌）をそのまま使う。
+   丸バッジごと「のけぞる → 振り下ろす」と振ると、手許の木槌がそのまま振れて見える。
+   出てくる勢いの線（白・transform / opacity だけ）。 */
 .usagiro.swing { opacity: 1; animation: usaIn .52s cubic-bezier(.3,.6,.4,1) forwards; }
-.usagiro.swing .mallet { opacity: 1; animation: malletSwing .52s cubic-bezier(.3,.6,.4,1) forwards; }
 @keyframes usaIn {
-  0% { opacity: 0; transform: var(--pos) scale(.45) rotate(-10deg); }
-  16% { opacity: 1; transform: var(--pos) scale(1.1) rotate(6deg); }
-  /* 振り上げ（ため） */
-  44% { opacity: 1; transform: var(--pos) translateY(-9%) rotate(-4deg) scale(1.04); }
+  0% { opacity: 0; transform: var(--pos) translateY(-18%) scale(.5) rotate(-18deg); }
+  14% { opacity: 1; transform: var(--pos) translateY(0) scale(1.16) rotate(6deg); }
+  26% { opacity: 1; transform: var(--pos) translateY(-2%) scale(1.03, .97) rotate(-6deg); }
+  /* 振りかぶり（のけぞって木槌を振り上げる） */
+  42% { opacity: 1; transform: var(--pos) translateY(-27%) scale(.92, 1.1) rotate(-30deg); }
+  /* ため（一拍ためる） */
+  48% { opacity: 1; transform: var(--pos) translateY(-25%) scale(.93, 1.09) rotate(-28deg); }
   /* ドン！ */
-  58% { opacity: 1; transform: var(--pos) translateY(5%) rotate(2deg) scale(1); }
-  76% { opacity: 1; transform: var(--pos) scale(1.03); }
-  100% { opacity: 0; transform: var(--pos) scale(1.12); }
+  56% { opacity: 1; transform: var(--pos) translateY(11%) scale(1.2, .82) rotate(20deg); }
+  /* 余韻のバウンス */
+  70% { opacity: 1; transform: var(--pos) translateY(-4%) scale(1, 1.03) rotate(-6deg); }
+  82% { opacity: 1; transform: var(--pos) translateY(2%) scale(1.03, .98) rotate(4deg); }
+  100% { opacity: 0; transform: var(--pos) scale(1.1) rotate(0deg); }
 }
-@keyframes malletSwing {
-  0% { transform: rotate(-70deg) scale(.7); opacity: 0; }
-  16% { transform: rotate(-30deg) scale(1); opacity: 1; }
-  /* 振り上げ */
-  44% { transform: rotate(-108deg) scale(1.06); opacity: 1; }
-  /* 振り下ろし */
-  58% { transform: rotate(34deg) scale(1.12); opacity: 1; }
-  70% { transform: rotate(8deg) scale(1.04); opacity: 1; }
-  100% { transform: rotate(22deg) scale(.9); opacity: 0; }
+.usa-streak { position: absolute; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95)); opacity: 0; }
+.usa-streak.s1 { left: -30%; top: 32%; width: 34%; }
+.usa-streak.s2 { left: -22%; top: 58%; width: 24%; height: 2px; }
+.usagiro.swing .usa-streak.s1 { animation: streakFlick .52s ease-out; }
+.usagiro.swing .usa-streak.s2 { animation: streakFlick .52s .07s ease-out; }
+@keyframes streakFlick {
+  0% { opacity: 0; transform: translateX(7px) scaleX(.3); }
+  18% { opacity: .95; transform: translateX(-4px) scaleX(1); }
+  100% { opacity: 0; transform: translateX(-16px) scaleX(.6); }
 }
-.usagiro .dust { position: absolute; }
+.usagiro .dust { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: rgba(240, 220, 190, .92); opacity: 0; }
+.usagiro .dust.d1 { left: -6%; bottom: 2%; }
+.usagiro .dust.d2 { right: -2%; bottom: 0; width: 7px; height: 7px; }
+.usagiro.swing .dust.d1 { animation: usaDust .5s .28s ease-out; }
+.usagiro.swing .dust.d2 { animation: usaDust .5s .34s ease-out; }
+@keyframes usaDust {
+  0% { opacity: 0; transform: scale(.3) translate(0, 0); }
+  30% { opacity: .95; }
+  100% { opacity: 0; transform: scale(1.5) translate(-7px, -5px); }
+}
+/* 捕まえた瞬間の喜びジャンプ（アミの上で2回跳ねる） */
+.usagiro.cheer { opacity: 1; animation: usaCheer 1.05s cubic-bezier(.3, .7, .4, 1) forwards; }
+@keyframes usaCheer {
+  0% { opacity: 1; transform: var(--pos) translateY(4%) scale(1.04, .94); }
+  18% { opacity: 1; transform: var(--pos) translateY(-22%) scale(.94, 1.08) rotate(-6deg); }
+  36% { opacity: 1; transform: var(--pos) translateY(0) scale(1.12, .88) rotate(0deg); }
+  54% { opacity: 1; transform: var(--pos) translateY(-13%) scale(.97, 1.05) rotate(5deg); }
+  70% { opacity: 1; transform: var(--pos) translateY(0) scale(1.08, .94) rotate(0deg); }
+  88% { opacity: 1; transform: var(--pos) translateY(-4%) scale(1, 1); }
+  100% { opacity: 0; transform: var(--pos) translateY(0) scale(.98); }
+}
+.usagiro.cheer .usa-streak { opacity: 0; }
+.usa-cheer-star { position: absolute; font-size: 13px; color: #ffd45e; text-shadow: 0 1px 0 #b8791f; opacity: 0; }
+.usa-cheer-star.c1 { right: -6%; top: 0; }
+.usa-cheer-star.c2 { left: -4%; top: 24%; font-size: 10px; }
+.usagiro.cheer .usa-cheer-star { animation: cheerStar 1.05s ease-out forwards; }
+.usagiro.cheer .usa-cheer-star.c2 { animation-delay: .12s; }
+@keyframes cheerStar {
+  0% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  25% { opacity: 1; transform: scale(1.1) rotate(40deg); }
+  70% { opacity: 1; transform: scale(.9) rotate(120deg) translateY(-4px); }
+  100% { opacity: 0; transform: scale(.6) rotate(180deg) translateY(-9px); }
+}
 
 /* 捕獲ネット */
 .tanuki .net { position: absolute; inset: -10px; opacity: 0; pointer-events: none; }
-.tanuki .net span { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed #2f4a6b; transform: scale(.2); }
+.tanuki .net span { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(47, 74, 107, .9); transform: scale(.2); }
 .tanuki.caught .net { opacity: 1; }
 .tanuki.caught .net span:nth-child(1) { animation: netDrop .45s ease-out forwards; }
 .tanuki.caught .net span:nth-child(2) { animation: netDrop .45s .07s ease-out forwards; transform-origin: 60% 60%; }
 .tanuki.caught .net span:nth-child(3) { animation: netDrop .45s .14s ease-out forwards; transform-origin: 40% 40%; }
 .tanuki.caught .net span:nth-child(4) { animation: netDrop .45s .21s ease-out forwards; }
 @keyframes netDrop {
-  from { transform: scale(.2) rotate(-40deg); opacity: 0; }
-  to { transform: scale(1) rotate(0); opacity: 1; }
+  0% { transform: scale(.2) rotate(-40deg); opacity: 0; }
+  62% { transform: scale(1.14) rotate(5deg); opacity: 1; }
+  82% { transform: scale(.95) rotate(-2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+/* アミがかかったあとも、ゆらゆら揺れて「まだ暴れている」感じを出す */
+.tanuki.caught .net { animation: netSway 1.5s .5s ease-in-out infinite; transform-origin: 50% 12%; }
+@keyframes netSway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
 }
 
 .fx-layer { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 5; }
+/* 捕獲の瞬間に飛ぶ星（Build 7・transform と opacity だけ） */
+.star {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffd45e;
+  text-shadow: 0 1px 0 rgba(150, 90, 20, .5);
+  animation: starPop .8s ease-out forwards;
+}
+@keyframes starPop {
+  0% { opacity: 0; transform: translate(0, 0) scale(.2) rotate(0deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.9) rotate(150deg); }
+}
+.star.hit { font-size: 13px; animation: starHit .58s ease-out forwards; }
+@keyframes starHit {
+  0% { opacity: 0; transform: translate(0, 0) scale(.3) rotate(0deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.45) rotate(80deg); }
+}
 .spark { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); animation: sparkOut .7s ease-out forwards; }
 @keyframes sparkOut {
   from { transform: translate(0, 0) scale(1); opacity: 1; }
@@ -817,6 +1012,14 @@ button { font-family: inherit; }
   box-shadow: 0 3px 0 #f0d6b4;
 }
 .note-av { width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; background: #fff6e3; }
+/* Build 7: しゃべるたびに顔が小さく弾む */
+.note-av.bob { animation: avBob .5s cubic-bezier(.3, .8, .4, 1); }
+@keyframes avBob {
+  0% { transform: scale(1, 1) translateY(0); }
+  28% { transform: scale(1.1, .9) translateY(1px); }
+  58% { transform: scale(.95, 1.06) translateY(-3px); }
+  100% { transform: scale(1, 1) translateY(0); }
+}
 .note p { margin: 0; font-size: 12px; font-weight: 700; line-height: 1.35; color: #6a5138; }
 .note.panic { border-color: #f3b7a0; box-shadow: 0 3px 0 #f3b7a0; }
 .note.panic p { color: var(--verm-dark); }
