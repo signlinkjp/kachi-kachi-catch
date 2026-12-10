@@ -79,9 +79,10 @@ test("入力: 見張り番（固まった見た目を戻す）と復帰の後始
 test("声: 言語ごとのファイルを全部そろえて先読みできる", () => {
   const ja = allVoiceUrls("ja");
   const en = allVoiceUrls("en");
-  assert.equal(ja.length, 19);
+  // Build 8: 日本語は書き下ろしセリフ44本に置き換わった（英語は従来の19本のまま）
+  assert.equal(ja.length, 44);
   assert.equal(en.length, 19);
-  assert.equal(new Set(ja).size, 19);
+  assert.equal(new Set(ja).size, 44);
   // ほかの言語は英語の声
   assert.deepEqual(allVoiceUrls("ko"), en);
   for (const url of ja.concat(en)) {

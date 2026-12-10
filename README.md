@@ -2,7 +2,7 @@
 
 日本昔話「カチカチ山」をモチーフにした、**5×5 の詰みパズル**（年齢制限 4+）。
 ウサギの **ウサギロー（Usagiro）** が十字に網を仕掛け、タヌキの **ポコ丸（Pokomaru）** の逃げ場をふさいで捕まえるゲームです。
-Capacitor iOS アプリ（Bundle ID `jp.signlink.KachiCatch`）。現在は **Build 6**（ゲーム終了時に勝手にステージ選択へ飛ぶ不具合の修正・オープニングを全身キャラの走りに刷新）です。
+Capacitor iOS アプリ（Bundle ID `jp.signlink.KachiCatch`）。現在は **Build 8**（トモアキさんの書き下ろしセリフ39本をキャラ別に加工し、状況ごとにランダム再生）です。
 
 ---
 
@@ -27,7 +27,7 @@ brief のルールをそのまま実装すると、**「ポコ丸のいるマス
 
 ---
 
-## 収録内容（Build 6）
+## 収録内容（Build 8）
 
 | モード | 内容 | 無料 / PRO |
 | --- | --- | --- |
@@ -37,6 +37,34 @@ brief のルールをそのまま実装すると、**「ポコ丸のいるマス
 | ヒント | ソルバーの最善手を表示 | 無料は1ステージ3回まで、**PRO は無制限** |
 
 PRO は買い切りの非消耗型 **`jp.signlink.KachiCatch.pro`**（StoreKit 2）。
+
+---
+
+## Build 8 で足したこと（書き下ろしセリフ）
+
+トモアキさんが用意した **元音声39本**（うち3本は同じ音源の再送）を、セリフの意味で状況に振り分け、
+ウサギロー用・ポコ丸用に `ffmpeg` で加工して **44本** の声にした。鳴らすたびに、その状況の候補から
+ランダムに1本選ぶ（直前と同じセリフは避ける）。
+
+| 状況 | ウサギロー | ポコ丸 |
+| --- | --- | --- |
+| ゲーム開始 | 「よぉーい…」「始まるよ～」「始め」「スタート」「絶対泣かせちゃうもんね！」「もっと冷静になることです」 | 「へへん、どうだ！」「甘い！」 |
+| 木槌で叩く | 「当たって！」「とう！」「ここだ！」「そこです！」「甘い！」「スキあり！」「ドン！」「なんでやねん！」 | — |
+| ヒント | 「ヒントだよ」「ヒントです」「ひらめいた！」 | — |
+| 捕獲・勝利 | 「やった！」「やるじゃないか！」「当ったり～」「大当たり～」「やったーー！」「ぴんぽんぴんぽん」 | 「負けました…」「やるじゃないか！」 |
+| 失敗（逃げられた） | 「くっ、こんなはずでは……」「ちくしょー、覚えてろよぉ！」「残念でした」「はずれ～」「あとちょっとだったね」「惜っしーい」「ショックー…」「そんなあー」 | 「ちくしょー、覚えてろよぉ！」「スキあり！」 |
+| 追い詰められ | — | 「こんなの聞いてないよ！？」「くっ、こんなはずでは……」「ちょっとマズイかも…」「しつこいなあ」「なんでやねん！」 |
+| 挑発 | — | 「へへん、どうだ！」「甘い！」「残念でした」「はずれ～」 |
+| タイトルタップ | 「start」から1本 | 「taunt」から1本 |
+
+- 加工はキャラごとに固定（`tools/build8_voices.json`）。ウサギロー＝ピッチ+6%・テンポ+5%・3kHz持ち上げ、
+  ポコ丸＝ピッチ-12%・テンポ-3%・300Hz持ち上げ・4.5kHz抑え。喋り部分の RMS を -15 / -16.5 dBFS にそろえ、
+  ピークは -1.5 dBFS 以下。24kHz モノラル 40kbps mp3。
+- ヒント押下時にもひと声（`speak("usagiro", "hint")`）。捕獲・敗北・ヒントの声は、
+  鳴っている途中のセリフを切ってでも先に鳴らす（`preempt`）。連打時は待機中の古い声を間引いて最新の1本だけ待つ。
+- 吹き出しの文字は、鳴らす声のキーから選ぶ（`NOTE_KEY_FOR_VOICE`）。声と文字がずれない。
+- 元音声は `assets/voices-src/build8/`、加工・確認は `python3 tools/build8_voices.py`、
+  配布用ZIPは `python3 tools/build8_voices_pack.py`。検証は `test/build8.test.mjs` と `tools/e2e-build8.mjs`。
 
 ---
 
@@ -303,10 +331,10 @@ python3 tools/make_icon.py        # アプリアイコン1024・スプラッシ�
 
 ---
 
-## iOS（Build 6）
+## iOS（Build 8）
 
 - Bundle ID: `jp.signlink.KachiCatch` / 表示名: `Kachi Kachi Catch`
-- `MARKETING_VERSION = 1.0.1` / `CURRENT_PROJECT_VERSION = 7`（ワークフローが自動で読み取るので貼り替え不要）
+- `MARKETING_VERSION = 1.0.1` / `CURRENT_PROJECT_VERSION = 8`（ワークフローが自動で読み取るので貼り替え不要）
 - `TARGETED_DEVICE_FAMILY = "1,2"`（iPhone & iPad）
 - `AppDelegate.swift`: `StoreKitPlugin`（StoreKit 2・`jp.signlink.KachiCatch.pro`）、`KachiHapticsPlugin`、`KachiAudioPlugin`（割り込み終了・メディアサービスリセット・イヤホン抜き差しで AudioSession を起こし直す）
 - アイコン: `assets/kachi-appicon-1024.png` → `ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`（1024・RGB・透過なし）

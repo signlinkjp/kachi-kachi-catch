@@ -52,7 +52,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const VERSION = "1.0.1";
-const BUILD = 7;
+const BUILD = 8;
 
 const app = {
   screen: "opening",
@@ -202,6 +202,8 @@ function speak(who, situation, opts = {}) {
     const throttle = opts.throttle || 0;
     if (!delay && throttle && Date.now() - (voiceState.lastAt.get(key) || 0) < throttle) return v;
     voiceState.lastAt.set(key, Date.now());
+    // 決着・ヒントのひと声は、鳴っている途中のセリフより優先する（待ち行列の間引きで消えないように）
+    if (opts.preempt) stopVoice();
     if (delay) later(() => playClip(v.url, { who }), delay);
     else playClip(v.url, { who });
     return v;
@@ -715,6 +717,15 @@ const NOTE_KEY_FOR_VOICE = {
   caught2: "note.caught2",
   escape1: "note.escape1",
   escape2: "note.escape2",
+  // Build 8: 日本語の書き下ろしセリフ（吹き出しの文字は、鳴らす声と同じセリフ）
+  taunt4: "note.taunt4",
+  taunt5: "note.taunt5",
+  panic4: "note.panic4",
+  panic5: "note.panic5",
+  caught3: "note.caught3",
+  caught4: "note.caught4",
+  escape3: "note.escape3",
+  escape4: "note.escape4",
 };
 
 function setNote(key, mood = "") {
@@ -737,6 +748,8 @@ function setNote(key, mood = "") {
 
 /** ポコ丸がしゃべる（吹き出し＋ボイス）。situation: start / taunt / panic / caught / escape */
 function tanukiSpeak(situation, mood = "", opts = {}) {
+  // Build 8: 決着の場面（逃げ切った・捕まった）は、前のセリフを切ってでも先に鳴らす
+  if (opts.preempt) stopVoice();
   const v = voiceFor(app.lang, "pokomaru", situation);
   const delay = opts.delay || 0;
   if (delay) {
@@ -1071,7 +1084,7 @@ function tapCell(i) {
         taPenalty();
       }
     } else if (result.outOfMoves) {
-      tanukiSpeak("escape", "panic");
+      tanukiSpeak("escape", "panic", { preempt: true });
       speak("usagiro", "fail", { delay: 620 });
       haptics.warning();
       sfx.fail();
@@ -1101,7 +1114,8 @@ function onCaught(game, cellIdx, epoch, seq) {
     tanuki.classList.add("caught");
     tanuki.classList.remove("sweating", "wobble");
   }
-  speak("usagiro", "clear");
+  // 勝利の声は intro の掛け合いを切ってでも鳴らす（待ち行列の間引きで消えないように）
+  speak("usagiro", "clear", { preempt: true });
   tanukiSpeak("caught", "happy", { delay: 950 });
   sfx.catch_();
   haptics.success();
@@ -1152,6 +1166,8 @@ function showHint() {
   if (s.mode !== "ta" && !isPro()) store.useHint(s.stage.id);
   updateHintLabel();
   sfx.hint();
+  // Build 8: ヒントを出した瞬間にウサギローがひと声（「ヒントだよ」「ヒントです」「ひらめいた！」）
+  speak("usagiro", "hint", { preempt: true, throttle: 1200 });
   haptics.tap();
   clearHint();
   $("#board").children[cell].classList.add("hint");
@@ -1447,7 +1463,7 @@ function taPenalty() {
   if (!ta) return;
   ta.left = Math.max(0, ta.left - TA_PENALTY * 1000);
   showToast(`−${TA_PENALTY}s`);
-  tanukiSpeak("escape", "panic");
+  tanukiSpeak("escape", "panic", { preempt: true });
   speak("usagiro", "fail");
   later(() => {
     if (ta.running) openTaPuzzle();
@@ -1824,6 +1840,8 @@ function bind() {
       unlockAudio();
       sfx.tap();
       haptics.tap();
+      // Build 8: タップしたキャラがその場でひと声（状況の候補からランダム、直前と同じセリフは避ける）
+      speak(rx < 0.51 ? "usagiro" : "pokomaru", rx < 0.51 ? "start" : "taunt", { throttle: 1200 });
       half.classList.remove("tap-bounce");
       void half.offsetWidth;
       half.classList.add("tap-bounce");

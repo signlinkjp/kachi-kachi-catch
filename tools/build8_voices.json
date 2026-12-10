@@ -1,0 +1,544 @@
+{
+  "comment": "Build 8 のセリフ台本。トモアキさんが用意した39本の元音声（assets/voices-src/build8/）のうち、重複3本を除く36本を tools/build8_voices.py が ffmpeg でキャラ別に加工し、assets/voices/ja/<who>-<key>.mp3 を作る。意味に応じて状況へ振り分け、共通で使えるセリフは両キャラ分を作る。",
+  "source_dir": "assets/voices-src/build8",
+  "out_dir": "assets/voices/ja",
+  "chains": {
+    "usagiro": {
+      "desc": "ウサギロー: やや高め・元気（ピッチ+6%・テンポ+5%・3kHz持ち上げ・喋り部分 -15dBFS）",
+      "pitch": 1.06,
+      "tempo": 1.05,
+      "filters": "highpass=f=100,lowshelf=f=220:g=-1.5,highshelf=f=3000:g=2.5,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120:makeup=2",
+      "target_rms": -15.0
+    },
+    "pokomaru": {
+      "desc": "ポコ丸: タヌキらしい愛嬌のある丸い声（ピッチ-12%・テンポ-3%・300Hz持ち上げ・4.5kHz抑え・喋り部分 -16.5dBFS）",
+      "pitch": 0.88,
+      "tempo": 0.97,
+      "filters": "highpass=f=70,lowshelf=f=300:g=3,highshelf=f=4500:g=-3,acompressor=threshold=-18dB:ratio=3:attack=8:release=160:makeup=3",
+      "target_rms": -16.5
+    }
+  },
+  "lines": [
+    {
+      "id": "01-atatte",
+      "text": "当たって！",
+      "situation": "木槌で叩く（攻撃）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "tap3"
+        }
+      ]
+    },
+    {
+      "id": "02-tou",
+      "text": "とう！",
+      "situation": "木槌で叩く（気合）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "tap4"
+        }
+      ]
+    },
+    {
+      "id": "03-kussu",
+      "text": "くっ、こんなはずでは……",
+      "situation": "敗北（ウサギロー）／追い詰められ（ポコ丸）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "fail3"
+        },
+        {
+          "who": "pokomaru",
+          "key": "panic5"
+        }
+      ]
+    },
+    {
+      "id": "04-hehen",
+      "text": "へへん、どうだ！",
+      "situation": "挑発・開始（ポコ丸）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "taunt4"
+        }
+      ]
+    },
+    {
+      "id": "05-yarujanai",
+      "text": "やるじゃないか！",
+      "situation": "勝利（ウサギロー）／捕獲された（ポコ丸）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "clear4"
+        },
+        {
+          "who": "pokomaru",
+          "key": "caught4"
+        }
+      ]
+    },
+    {
+      "id": "06-zettai",
+      "text": "絶対泣かせちゃうもんね！",
+      "situation": "開始の意気込み（ウサギロー）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "start3"
+        }
+      ]
+    },
+    {
+      "id": "07-makemashita",
+      "text": "負けました…",
+      "situation": "捕獲・敗北（ポコ丸）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "caught3"
+        }
+      ]
+    },
+    {
+      "id": "08-yatta",
+      "text": "やった！",
+      "situation": "勝利（ウサギロー）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "clear3"
+        }
+      ]
+    },
+    {
+      "id": "09-chikusho",
+      "text": "ちくしょー、覚えてろよぉ！",
+      "situation": "逃走（ポコ丸）／敗北（ウサギロー）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "escape3"
+        },
+        {
+          "who": "usagiro",
+          "key": "fail4"
+        }
+      ]
+    },
+    {
+      "id": "10-sokodesu",
+      "text": "そこです！",
+      "situation": "木槌で叩く（攻撃）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "tap6"
+        }
+      ]
+    },
+    {
+      "id": "11-amai",
+      "text": "甘い！",
+      "situation": "挑発（ポコ丸）／木槌で叩く（ウサギロー）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "taunt5"
+        },
+        {
+          "who": "usagiro",
+          "key": "tap7"
+        }
+      ]
+    },
+    {
+      "id": "12-kokoda",
+      "text": "ここだ！",
+      "situation": "木槌で叩く（攻撃）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "tap5"
+        }
+      ]
+    },
+    {
+      "id": "13-reisei",
+      "text": "もっと冷静になることです",
+      "situation": "開始の冷静なツッコミ（ウサギロー）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "start4"
+        }
+      ]
+    },
+    {
+      "id": "14-sukiari",
+      "text": "スキあり！",
+      "situation": "逃走（ポコ丸）／木槌で叩く（ウサギロー）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "escape4"
+        },
+        {
+          "who": "usagiro",
+          "key": "tap8"
+        }
+      ]
+    },
+    {
+      "id": "15-konnanoni",
+      "text": "こんなの聞いてないよ！？",
+      "situation": "追い詰められ（ポコ丸）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "panic4"
+        }
+      ]
+    },
+    {
+      "id": "16-atari",
+      "text": "当ったり～",
+      "situation": "命中・捕獲（ウサギローの勝利）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "clear5"
+        }
+      ]
+    },
+    {
+      "id": "17-zannen",
+      "text": "残念でした",
+      "situation": "外れ（ウサギローの敗北）／挑発（ポコ丸）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "fail5"
+        },
+        {
+          "who": "pokomaru",
+          "key": "taunt6"
+        }
+      ]
+    },
+    {
+      "id": "18-don",
+      "text": "ドン！",
+      "situation": "木槌で叩く（攻撃）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "tap9"
+        }
+      ]
+    },
+    {
+      "id": "19-hajime",
+      "text": "始め",
+      "situation": "ゲーム開始",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "start7"
+        }
+      ]
+    },
+    {
+      "id": "20-sukiari2",
+      "text": "スキあり！（既出と同一音源）",
+      "situation": "—（01〜15 の 14-sukiari と同じファイル）",
+      "roles": [],
+      "duplicateOf": "14-sukiari"
+    },
+    {
+      "id": "21-hazure",
+      "text": "はずれ～",
+      "situation": "外れ（ウサギローの敗北）／挑発（ポコ丸）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "fail6"
+        },
+        {
+          "who": "pokomaru",
+          "key": "taunt7"
+        }
+      ]
+    },
+    {
+      "id": "22-yooi",
+      "text": "よぉーい…",
+      "situation": "ゲーム開始",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "start5"
+        }
+      ]
+    },
+    {
+      "id": "23-atatte2",
+      "text": "当たって！（既出と同一音源）",
+      "situation": "—（01〜15 の 01-atatte と同じファイル）",
+      "roles": [],
+      "duplicateOf": "01-atatte"
+    },
+    {
+      "id": "24-oarari",
+      "text": "大当たり～",
+      "situation": "命中・捕獲（ウサギローの勝利）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "clear6"
+        }
+      ]
+    },
+    {
+      "id": "25-atochotto",
+      "text": "あとちょっとだったね",
+      "situation": "惜しい（ウサギローの敗北）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "fail7"
+        }
+      ]
+    },
+    {
+      "id": "26-oshii",
+      "text": "惜っしーい",
+      "situation": "惜しい（ウサギローの敗北）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "fail8"
+        }
+      ]
+    },
+    {
+      "id": "27-hajimaruyo",
+      "text": "始まるよ～",
+      "situation": "ゲーム開始",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "start6"
+        }
+      ]
+    },
+    {
+      "id": "28-makemashita2",
+      "text": "負けました…（既出と同一音源）",
+      "situation": "—（01〜15 の 07-makemashita と同じファイル）",
+      "roles": [],
+      "duplicateOf": "07-makemashita"
+    },
+    {
+      "id": "29-start",
+      "text": "スタート",
+      "situation": "ゲーム開始",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "start8"
+        }
+      ]
+    },
+    {
+      "id": "30-yattaa",
+      "text": "やったーー！",
+      "situation": "勝利（ウサギロー）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "clear7"
+        }
+      ]
+    },
+    {
+      "id": "31-hirameita",
+      "text": "ひらめいた！",
+      "situation": "ヒント",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "hint3"
+        }
+      ]
+    },
+    {
+      "id": "32-mazui",
+      "text": "ちょっとマズイかも…",
+      "situation": "追い詰められ（ポコ丸）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "panic6"
+        }
+      ]
+    },
+    {
+      "id": "33-hintdayo",
+      "text": "ヒントだよ",
+      "situation": "ヒント",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "hint1"
+        }
+      ]
+    },
+    {
+      "id": "34-nandeyanen",
+      "text": "なんでやねん！",
+      "situation": "叩きのツッコミ（ウサギロー）／追い詰められ（ポコ丸）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "tap10"
+        },
+        {
+          "who": "pokomaru",
+          "key": "panic8"
+        }
+      ]
+    },
+    {
+      "id": "35-shock",
+      "text": "ショックー…",
+      "situation": "失敗（ウサギロー）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "fail9"
+        }
+      ]
+    },
+    {
+      "id": "36-hintdesu",
+      "text": "ヒントです",
+      "situation": "ヒント",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "hint2"
+        }
+      ]
+    },
+    {
+      "id": "37-sonnaa",
+      "text": "そんなあー",
+      "situation": "失敗（ウサギロー）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "fail10"
+        }
+      ]
+    },
+    {
+      "id": "38-pinpon",
+      "text": "ぴんぽんぴんぽん",
+      "situation": "正解・捕獲（ウサギロー）",
+      "roles": [
+        {
+          "who": "usagiro",
+          "key": "clear8"
+        }
+      ]
+    },
+    {
+      "id": "39-shitsukoi",
+      "text": "しつこいなあ",
+      "situation": "追い詰められ（ポコ丸）",
+      "roles": [
+        {
+          "who": "pokomaru",
+          "key": "panic7"
+        }
+      ]
+    }
+  ],
+  "situations": {
+    "usagiro": {
+      "start": [
+        "start3",
+        "start4",
+        "start5",
+        "start6",
+        "start7",
+        "start8"
+      ],
+      "tap": [
+        "tap3",
+        "tap4",
+        "tap5",
+        "tap6",
+        "tap7",
+        "tap8",
+        "tap9",
+        "tap10"
+      ],
+      "hint": [
+        "hint1",
+        "hint2",
+        "hint3"
+      ],
+      "clear": [
+        "clear3",
+        "clear4",
+        "clear5",
+        "clear6",
+        "clear7",
+        "clear8"
+      ],
+      "fail": [
+        "fail3",
+        "fail4",
+        "fail5",
+        "fail6",
+        "fail7",
+        "fail8",
+        "fail9",
+        "fail10"
+      ]
+    },
+    "pokomaru": {
+      "start": [
+        "taunt4",
+        "taunt5"
+      ],
+      "taunt": [
+        "taunt4",
+        "taunt5",
+        "taunt6",
+        "taunt7"
+      ],
+      "panic": [
+        "panic4",
+        "panic5",
+        "panic6",
+        "panic7",
+        "panic8"
+      ],
+      "caught": [
+        "caught3",
+        "caught4"
+      ],
+      "escape": [
+        "escape3",
+        "escape4"
+      ]
+    }
+  }
+}

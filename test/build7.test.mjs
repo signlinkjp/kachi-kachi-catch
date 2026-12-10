@@ -211,18 +211,19 @@ test("性能: フィルタ・毎フレームの再測定を持ち込んでいな
 
 /* ---------------- 5. 版 ---------------- */
 
-test("版: Build 7（package.json / index.html / main.js / iOS / www）", () => {
+test("版: 版番号が package.json / index.html / main.js / iOS / www で揃っている", () => {
   const pkg = json("package.json");
+  const build = pkg.build;
   assert.equal(pkg.version, "1.0.1");
-  assert.equal(pkg.build, 7);
-  assert.match(pkg.description, /Build 7/);
-  assert.match(read("index.html"), /1\.0\.1 \(7\)/);
-  assert.match(read("src/main.js"), /const BUILD = 7;/);
+  assert.ok(Number.isInteger(build) && build >= 7, `build ${build}`);
+  assert.match(pkg.description, new RegExp(`Build ${build}`));
+  assert.match(read("index.html"), new RegExp(`1\\.0\\.1 \\(${build}\\)`));
+  assert.match(read("src/main.js"), new RegExp(`const BUILD = ${build};`));
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
   const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];
-  assert.deepEqual(values, ["7"]);
+  assert.deepEqual(values, [String(build)]);
   // www（配布物）にも同じ版が入っている
-  assert.match(read("www/src/main.js"), /const BUILD = 7;/);
+  assert.match(read("www/src/main.js"), new RegExp(`const BUILD = ${build};`));
   assert.match(read("www/styles.css"), /@keyframes pokoIdle/);
   assert.match(read("www/index.html"), /id="hero-tanuki"/);
 });
@@ -230,6 +231,6 @@ test("版: Build 7（package.json / index.html / main.js / iOS / www）", () => 
 test("版: Build 7 のテストと E2E が組み込まれている", () => {
   const pkg = json("package.json");
   assert.match(pkg.scripts.test, /test\/build7\.test\.mjs/);
-  assert.match(pkg.scripts["test:e2e"], /^node tools\/e2e-build7\.mjs &&/);
+  assert.match(pkg.scripts["test:e2e"], /^(node tools\/e2e-build8\.mjs && )?node tools\/e2e-build7\.mjs &&/);
   assert.ok(fs.existsSync(path.join(ROOT, "tools/e2e-build7.mjs")));
 });
