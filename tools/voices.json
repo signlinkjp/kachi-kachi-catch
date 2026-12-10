@@ -1,13 +1,164 @@
 {
-  "comment": "Kachi Kachi Catch のボイス台本。tools/gen_voices.py が edge-tts で assets/voices/{lang}/ に mp3 を作る。Build 4 でウサギローとポコ丸の声質を交換（ウサギロー＝明るい女声＋高め、ポコ丸＝丸みのある男声）。",
+  "comment": "Kachi Kachi Catch のボイス台本（Build 10）。tools/gen_voices.py が edge-tts で assets/voices/{lang}/ に mp3 を作る。Build 10 で 1.0.0 と同じ設定（ウサギロー=明るい女声 +30Hz/+12%、ポコ丸=丸い男声 +8Hz/+8%）のまま、日本語の全62本（1.0.0 の19本＋Build 8/9 の書き下ろし43本）を同じ声質で作り直した。situations は「どの場面でどのセリフを候補にするか」（src/voices.js と一致）。",
   "voices": {
     "ja": {
-      "usagiro": { "voice": "ja-JP-NanamiNeural", "pitch": "+30Hz", "rate": "+12%" },
-      "pokomaru": { "voice": "ja-JP-KeitaNeural", "pitch": "+8Hz", "rate": "+8%" }
+      "usagiro": {
+        "voice": "ja-JP-NanamiNeural",
+        "pitch": "+30Hz",
+        "rate": "+12%"
+      },
+      "pokomaru": {
+        "voice": "ja-JP-KeitaNeural",
+        "pitch": "+8Hz",
+        "rate": "+8%"
+      }
     },
     "en": {
-      "usagiro": { "voice": "en-US-AnaNeural", "pitch": "+30Hz", "rate": "+12%" },
-      "pokomaru": { "voice": "en-US-BrianNeural", "pitch": "+8Hz", "rate": "+8%" }
+      "usagiro": {
+        "voice": "en-US-AnaNeural",
+        "pitch": "+30Hz",
+        "rate": "+12%"
+      },
+      "pokomaru": {
+        "voice": "en-US-BrianNeural",
+        "pitch": "+8Hz",
+        "rate": "+8%"
+      }
+    }
+  },
+  "situations": {
+    "ja": {
+      "usagiro": {
+        "start": [
+          "start1",
+          "start2",
+          "start3",
+          "start4",
+          "start5",
+          "start6",
+          "start7",
+          "start8"
+        ],
+        "tap": [
+          "tap1",
+          "tap2",
+          "tap3",
+          "tap4",
+          "tap5",
+          "tap6",
+          "tap7",
+          "tap8",
+          "tap9",
+          "tap10"
+        ],
+        "hint": [
+          "hint1",
+          "hint2",
+          "hint3"
+        ],
+        "clear": [
+          "clear1",
+          "clear2",
+          "clear3",
+          "clear4",
+          "clear5",
+          "clear6",
+          "clear7",
+          "clear8"
+        ],
+        "fail": [
+          "fail1",
+          "fail2",
+          "fail3",
+          "fail4",
+          "fail5",
+          "fail6",
+          "fail7",
+          "fail8",
+          "fail9",
+          "fail10"
+        ]
+      },
+      "pokomaru": {
+        "start": [
+          "taunt0",
+          "b9start1",
+          "b9start2"
+        ],
+        "taunt": [
+          "taunt0",
+          "taunt1",
+          "taunt2",
+          "taunt3",
+          "b9taunt1",
+          "b9taunt2",
+          "b9taunt3"
+        ],
+        "panic": [
+          "panic1",
+          "panic2",
+          "panic3",
+          "b9panic1",
+          "b9panic2",
+          "b9panic3"
+        ],
+        "caught": [
+          "caught1",
+          "caught2",
+          "b9caught1",
+          "b9caught2"
+        ],
+        "escape": [
+          "escape1",
+          "escape2",
+          "b9escape1",
+          "b9escape2"
+        ]
+      }
+    },
+    "en": {
+      "usagiro": {
+        "start": [
+          "start1",
+          "start2"
+        ],
+        "tap": [
+          "tap1",
+          "tap2"
+        ],
+        "clear": [
+          "clear1",
+          "clear2"
+        ],
+        "fail": [
+          "fail1",
+          "fail2"
+        ]
+      },
+      "pokomaru": {
+        "start": [
+          "taunt0"
+        ],
+        "taunt": [
+          "taunt0",
+          "taunt1",
+          "taunt2",
+          "taunt3"
+        ],
+        "panic": [
+          "panic1",
+          "panic2",
+          "panic3"
+        ],
+        "caught": [
+          "caught1",
+          "caught2"
+        ],
+        "escape": [
+          "escape1",
+          "escape2"
+        ]
+      }
     }
   },
   "lines": {
@@ -20,7 +171,38 @@
         "clear1": "つかまえた！",
         "clear2": "やったね！",
         "fail1": "逃げられたー！",
-        "fail2": "もう一回だ！"
+        "fail2": "もう一回だ！",
+        "tap3": "当たって！",
+        "tap4": "とう！",
+        "fail3": "くっ、こんなはずでは……",
+        "clear4": "やるじゃないか！",
+        "start3": "絶対泣かせちゃうもんね！",
+        "clear3": "やった！",
+        "fail4": "ちくしょー、覚えてろよぉ！",
+        "tap6": "そこです！",
+        "tap7": "甘い！",
+        "tap5": "ここだ！",
+        "start4": "もっと冷静になることです",
+        "tap8": "スキあり！",
+        "clear5": "当ったり～",
+        "fail5": "残念でした",
+        "tap9": "ドン！",
+        "start7": "始め",
+        "fail6": "はずれ～",
+        "start5": "よぉーい…",
+        "clear6": "大当たり～",
+        "fail7": "あとちょっとだったね",
+        "fail8": "惜っしーい",
+        "start6": "始まるよ～",
+        "start8": "スタート",
+        "clear7": "やったーー！",
+        "hint3": "ひらめいた！",
+        "hint1": "ヒントだよ",
+        "tap10": "なんでやねん！",
+        "fail9": "ショックー…",
+        "hint2": "ヒントです",
+        "fail10": "そんなあー",
+        "clear8": "ぴんぽんぴんぽん"
       },
       "pokomaru": {
         "taunt0": "つかまえてみなよー！",
@@ -33,7 +215,19 @@
         "caught1": "やられたー！",
         "caught2": "まいりましたー！",
         "escape1": "バイバーイ！",
-        "escape2": "逃げ切ったぞー！"
+        "escape2": "逃げ切ったぞー！",
+        "b9start1": "お相手しましょう",
+        "b9start2": "よろしくお願いします",
+        "b9taunt1": "甘い！",
+        "b9taunt2": "まだまだ！",
+        "b9taunt3": "手加減せんかい！",
+        "b9panic1": "うっ！",
+        "b9panic2": "これは強敵だな…！",
+        "b9panic3": "もっと冷静になることです",
+        "b9caught1": "くっ、こんなはずでは……",
+        "b9caught2": "か、体がいうことを…",
+        "b9escape1": "やった！",
+        "b9escape2": "やるじゃないか！"
       }
     },
     "en": {
@@ -60,6 +254,42 @@
         "escape1": "Bye-bye!",
         "escape2": "I got away!"
       }
+    }
+  },
+  "reference_1_0_0": {
+    "note": "配信中の 1.0.0 の日本語音声19本の実測（Build 10 の前に取得。ファイルは artifacts/kachi-voices-b10/reference-1.0.0/ に保存）",
+    "usagiro": {
+      "files": 8,
+      "f0_hz": 323.2,
+      "centroid_hz": 678.9,
+      "keys": [
+        "start1",
+        "start2",
+        "tap1",
+        "tap2",
+        "clear1",
+        "clear2",
+        "fail1",
+        "fail2"
+      ]
+    },
+    "pokomaru": {
+      "files": 11,
+      "f0_hz": 152.9,
+      "centroid_hz": 402.9,
+      "keys": [
+        "taunt0",
+        "taunt1",
+        "taunt2",
+        "taunt3",
+        "panic1",
+        "panic2",
+        "panic3",
+        "caught1",
+        "caught2",
+        "escape1",
+        "escape2"
+      ]
     }
   }
 }

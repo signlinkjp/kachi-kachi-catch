@@ -52,7 +52,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const VERSION = "1.0.1";
-const BUILD = 9;
+const BUILD = 10;
 
 const app = {
   screen: "opening",
@@ -704,6 +704,8 @@ function showToast(msg) {
 /**
  * ポコ丸のセリフ吹き出しとボイスは同じ台本から出す。
  * ボイスを先に選び、その種類に対応する文言を吹き出しに出す（声と文字がずれない）。
+ * Build 10: 1.0.0 の声（taunt0〜escape2）と書き下ろし（b9*）を同じ声質でそろえ、
+ * 場面ごとの候補に両方を入れた。どのキーが選ばれても吹き出しの文字は声と同じ。
  */
 const NOTE_KEY_FOR_VOICE = {
   taunt0: "note.start",

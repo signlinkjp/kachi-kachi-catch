@@ -1,12 +1,11 @@
 /**
  * ボイスの台本とファイルの置き場所。
  *
- * 音声は 2 系統ある。
- *   - 英語（と英語を使う言語）: tools/gen_voices.py（edge-tts）が作った assets/voices/en/
- *   - 日本語: 書き下ろしのセリフを tools/build9_voices.py が ffmpeg でキャラ別に加工した
- *     assets/voices/ja/（配信中 1.0.0 の声質・トーン・速度に合わせている）
- * 日本語の旧ボイス（edge-tts）はファイルとしては残してあるが、台本からは外した
- * （同じ場面で声が混ざらないように、言語ごとに1系統だけを使う）。
+ * Build 10: 日本語も英語も、配信中 1.0.0 と同じ edge-tts の設定（tools/voices.json）で
+ * 作り直した。キャラごとに声は1つ（ウサギロー=Nanami +30Hz/+12%、ポコ丸=Keita +8Hz/+8%）で、
+ * 62本すべてが同じ声質。台本の正は tools/voices.json。
+ *   - 日本語: assets/voices/ja/（1.0.0 の19本＋Build 8/9 の書き下ろし43本＝62本）
+ *   - 英語（と日本語以外の言語）: assets/voices/en/（19本）
  *
  * 状況ごとに候補を複数持ち、鳴らすたびにランダムに1本選ぶ（直前と同じものは避ける）。
  */
@@ -35,45 +34,50 @@ export const VOICE_SETS = {
 };
 
 /**
- * 日本語の台本（Build 9）。
+ * 日本語の台本（Build 10）。
  *
- * ウサギロー: Build 8 で作った31本（音声は 1.0.0 の高さ・速さに作り直した）。
- * ポコ丸: トモアキさんが新しく用意した男性音声17本から、意味で振り分けた12本。
+ * 1.0.0 の19本（start1-2 / tap1-2 / clear1-2 / fail1-2 / taunt0-3 / panic1-3 /
+ * caught1-2 / escape1-2）と、Build 8/9 の書き下ろし43本（ウサギロー31・ポコ丸12）を
+ * 同じ声質で作り直し、場面ごとの候補にまとめた。62本すべてがどこかの場面で鳴る。
  *   start  … ステージ開始のひと声
  *   tap    … 木槌で叩くとき
+ *   hint   … ヒントを出したとき
  *   clear  … 捕まえた（勝利）
  *   fail   … 逃げられた（敗北）
- *   hint   … ヒントを出したとき
  *   taunt  … 挑発（余裕があるとき）
  *   panic  … 追い詰められて焦ったとき
  *   caught … 捕まったとき
  *   escape … 逃げ切ったとき
- * ポコ丸のキーは Build 8 までの taunt4〜7 などと混ざらないよう b9 を付けている
- * （1.0.0 の基準音声 pokomaru-taunt1.mp3 などを上書きしないため）。
+ * キーの並びは tools/voices.json の situations と同じ（テストで照合している）。
  */
 export const VOICE_SETS_JA = {
   usagiro: {
-    // 開始の掛け合い（「よぉーい…」「始まるよ～」「始め」「スタート」も）
-    start: ["start3", "start4", "start5", "start6", "start7", "start8"],
-    // 木槌で叩く（「ドン！」「なんでやねん！」も）
-    tap: ["tap3", "tap4", "tap5", "tap6", "tap7", "tap8", "tap9", "tap10"],
-    // ヒントを出したとき（「ヒントだよ」「ヒントです」「ひらめいた！」）
+    // 開始（「いくぞー！」「よぉーい…」「始まるよ～」「始め」「スタート」など8本）
+    start: ["start1", "start2", "start3", "start4", "start5", "start6", "start7", "start8"],
+    // 木槌で叩く（「そこだ！」「当たって！」「ドン！」「なんでやねん！」など10本）
+    tap: ["tap1", "tap2", "tap3", "tap4", "tap5", "tap6", "tap7", "tap8", "tap9", "tap10"],
+    // ヒント（「ヒントだよ」「ヒントです」「ひらめいた！」）
     hint: ["hint1", "hint2", "hint3"],
-    // 捕まえた（「当ったり～」「大当たり～」「やったーー！」「ぴんぽんぴんぽん」も）
-    clear: ["clear3", "clear4", "clear5", "clear6", "clear7", "clear8"],
-    // 逃げられた（「残念でした」「はずれ～」「あとちょっとだったね」「惜っしーい」「ショックー…」「そんなあー」も）
-    fail: ["fail3", "fail4", "fail5", "fail6", "fail7", "fail8", "fail9", "fail10"],
+    // 捕まえた（「つかまえた！」「当ったり～」「大当たり～」「やったーー！」「ぴんぽんぴんぽん」など8本）
+    clear: ["clear1", "clear2", "clear3", "clear4", "clear5", "clear6", "clear7", "clear8"],
+    // 逃げられた（「逃げられたー！」「残念でした」「はずれ～」「惜っしーい」「そんなあー」など10本）
+    fail: ["fail1", "fail2", "fail3", "fail4", "fail5", "fail6", "fail7", "fail8", "fail9", "fail10"],
   },
   pokomaru: {
-    start: ["b9start1", "b9start2"],
-    taunt: ["b9taunt1", "b9taunt2", "b9taunt3"],
-    panic: ["b9panic1", "b9panic2", "b9panic3"],
-    caught: ["b9caught1", "b9caught2"],
-    escape: ["b9escape1", "b9escape2"],
+    // 開始（「つかまえてみなよー！」「お相手しましょう」「よろしくお願いします」）
+    start: ["taunt0", "b9start1", "b9start2"],
+    // 挑発（「へへん、まだまだー！」「甘い！」「手加減せんかい！」など7本）
+    taunt: ["taunt0", "taunt1", "taunt2", "taunt3", "b9taunt1", "b9taunt2", "b9taunt3"],
+    // 追い詰められ（「おっとあぶない！」「うっ！」「これは強敵だな…！」など6本）
+    panic: ["panic1", "panic2", "panic3", "b9panic1", "b9panic2", "b9panic3"],
+    // 捕まった（「やられたー！」「くっ、こんなはずでは……」「か、体がいうことを…」など4本）
+    caught: ["caught1", "caught2", "b9caught1", "b9caught2"],
+    // 逃げ切った（「バイバーイ！」「やった！」「やるじゃないか！」など4本）
+    escape: ["escape1", "escape2", "b9escape1", "b9escape2"],
   },
 };
 
-/** その言語で使う台本（日本語だけ Build 8 の書き下ろし、ほかは共通の台本） */
+/** その言語で使う台本（日本語だけ62本、ほかは共通の台本） */
 export function voiceSetsFor(lang) {
   return lang === "ja" ? VOICE_SETS_JA : VOICE_SETS;
 }

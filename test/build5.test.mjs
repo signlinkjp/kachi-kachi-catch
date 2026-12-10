@@ -276,9 +276,9 @@ test("版: Build 5（package.json / index.html / main.js / iOS）", () => {
   const pkg = json("package.json");
   assert.equal(pkg.version, "1.0.1");
   assert.equal(pkg.build >= 6, true);
-  assert.match(pkg.description, /Build [5-9]/);
-  assert.match(read("index.html"), /1\.0\.1 \((5|6|7|8|9)\)/);
-  assert.match(read("src/main.js"), /const BUILD = [5-9];/);
+  assert.match(pkg.description, /Build (?:[5-9]|\d{2,})/);
+  assert.match(read("index.html"), /1\.0\.1 \((?:[5-9]|\d{2,})\)/);
+  assert.match(read("src/main.js"), /const BUILD = (?:[5-9]|\d{2,});/);
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
   const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];
   assert.deepEqual(values, [String(pkg.build)]);

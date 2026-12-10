@@ -92,8 +92,9 @@ export const STRINGS = {
     "game.hintsLeft": "ヒント のこり{n}",
     "game.hintsPro": "ヒント無制限",
     "tip.general": "{name}の逃げ場をふさごう",
-    "note.start": "つかまえてみなよ〜！",
-    "note.taunt1": "へへん、まだまだ〜！",
+    // Build 10: 吹き出しの文字は、鳴らす声（pokomaru-taunt0 / taunt1）のセリフと一字一句同じにする
+    "note.start": "つかまえてみなよー！",
+    "note.taunt1": "へへん、まだまだー！",
     "note.taunt2": "そんな網じゃ捕まらないよ！",
     "note.taunt3": "ここは安全地帯さ！",
     "note.panic1": "うっ…にげ場が少ない！",

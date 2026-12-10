@@ -21,6 +21,11 @@ assets/voices/ja/<who>-<key>.mp3 を書き出す。
   5. 24kHz モノラル 40kbps の mp3（これまでの声と同じ形式）
 
 使い方: python3 tools/build9_voices.py
+
+※ Build 10 以降、日本語の音声は tools/gen_voices.py（edge-tts）が作る。
+  1本ごとに別の元音声を加工すると声質が揃わないため、Build 10 で全62本を
+  1.0.0 と同じ声（キャラごとに1つの声）で作り直した。このスクリプトは Build 9 の記録で、
+  実行すると assets/voices/ja の音声を上書きしてしまうので動かさない。
 """
 import json
 import pathlib

@@ -201,10 +201,12 @@ test("振り分け: 台本のキーはすべて状況の候補に入っていて
 });
 
 test("振り分け: ポコ丸の吹き出しの文字が、鳴らす声と同じセリフ（12言語そろっている）", () => {
+  // Build 10 で 1.0.0 の声（taunt0〜escape2）も候補に入ったので、ここでは Build 9 の12本を見る
+  // （1.0.0 の11本は test/build10.test.mjs で同じように照合している）
   for (const situation of Object.keys(VOICE_SETS_JA.pokomaru)) {
     for (const key of VOICE_SETS_JA.pokomaru[situation]) {
       const line = SCRIPT.pokomaru.lines.find((l) => l.key === key);
-      assert.ok(line, `${key} の台本が無い`);
+      if (!line) continue; // 1.0.0 のキー（Build 10）
       assert.equal(STRINGS.ja[`note.${key}`], line.text, `note.${key} の文字`);
       for (const code of LANGS) {
         const value = STRINGS[code][`note.${key}`];
@@ -214,22 +216,23 @@ test("振り分け: ポコ丸の吹き出しの文字が、鳴らす声と同じ
   }
   // 声のキー → 吹き出しのキーが全部つながっている
   const main = read("src/main.js");
-  for (const key of VOICE_SETS_JA.pokomaru.taunt.concat(VOICE_SETS_JA.pokomaru.panic)) {
+  for (const key of SCRIPT.pokomaru.lines.map((l) => l.key)) {
     assert.match(main, new RegExp(`${key}: "note\\.${key}"`), `${key} の吹き出しが無い`);
   }
 });
 
-test("声: 日本語は書き下ろしだけ・英語は従来のまま", () => {
+test("声: 日本語は書き下ろし＋1.0.0・英語は従来のまま", () => {
   assert.equal(voiceSetsFor("ja"), VOICE_SETS_JA);
   assert.equal(voiceSetsFor("en"), VOICE_SETS);
   const ja = allVoiceUrls("ja");
   const en = allVoiceUrls("en");
-  assert.equal(ja.length, 43);
+  // Build 10: 1.0.0 の19本も同じ声質で作り直し、候補に加えた（43 → 62）
+  assert.equal(ja.length, 62);
   assert.equal(en.length, 19);
   assert.deepEqual(allVoiceUrls("ko"), en, "ほかの言語は英語の声");
   assert.ok(ja.every((u) => u.startsWith("assets/voices/ja/")));
-  assert.match(voiceFor("ja", "pokomaru", "panic").url, /assets\/voices\/ja\/pokomaru-b9panic[1-3]\.mp3$/);
-  assert.match(voiceFor("ja", "pokomaru", "taunt").url, /assets\/voices\/ja\/pokomaru-b9taunt[1-3]\.mp3$/);
+  assert.match(voiceFor("ja", "pokomaru", "panic").url, /assets\/voices\/ja\/pokomaru-(b9)?panic[1-3]\.mp3$/);
+  assert.match(voiceFor("ja", "pokomaru", "taunt").url, /assets\/voices\/ja\/pokomaru-(b9)?taunt[0-3]\.mp3$/);
   assert.equal(voiceFor("ja", "pokomaru", "no-such-situation"), null);
   // 英語で鳴らすキーは従来のまま（日本語のキーは出ない）
   const enKeys = new Set();
@@ -303,16 +306,18 @@ test("再生: 音が鳴っている間だけ BGM を下げる・声は1本ずつ
 
 /* ---------------- 6. 版 ---------------- */
 
-test("版: Build 9（1.0.1 (9)）として組み込まれている", () => {
+test("版: Build 9 の実装が残っていて、版は Build 10 に進んでいる", () => {
   const pkg = json("package.json");
   assert.equal(pkg.version, "1.0.1");
-  assert.equal(pkg.build, 9);
+  assert.equal(pkg.build >= 9, true);
   assert.match(pkg.scripts.test, /test\/build9\.test\.mjs/);
-  assert.match(pkg.scripts["test:e2e"], /^node tools\/e2e-build9\.mjs &&/);
-  assert.match(read("index.html"), /1\.0\.1 \(9\)/);
-  assert.match(read("src/main.js"), /const BUILD = 9;/);
+  assert.match(pkg.scripts["test:e2e"], /node tools\/e2e-build9\.mjs &&/);
+  // 版の数字そのもの（10 以降）は test/build10.test.mjs が見る
+  assert.match(read("index.html"), new RegExp(`1\\.0\\.1 \\(${pkg.build}\\)`));
+  assert.match(read("src/main.js"), new RegExp(`const BUILD = ${pkg.build};`));
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
-  assert.match(pbx, /CURRENT_PROJECT_VERSION = 9;/);
+  const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];
+  assert.deepEqual(values, [String(pkg.build)]);
   assert.match(pbx, /MARKETING_VERSION = 1\.0\.1;/);
   assert.match(read(".github/workflows/ios-testflight-build1.yml"), /MARKETING_VERSION: "1\.0\.1"/);
 });

@@ -37,11 +37,12 @@ const MIME = {
   ".mp3": "audio/mpeg",
 };
 
-/** 声のファイル名 → セリフ（吹き出しと同じ言葉か調べる） */
-const SCRIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/build9_voices.json"), "utf8"));
+/** 声のファイル名 → セリフ（吹き出しと同じ言葉か調べる）。
+ *  Build 10: 日本語は 1.0.0 の19本も候補に入ったので、台本（voices.json）の全62本で照合する。 */
+const SCRIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/voices.json"), "utf8"));
 const VOICE_TEXT = new Map();
-for (const who of ["usagiro", "pokomaru"]) {
-  for (const line of SCRIPT[who].lines) VOICE_TEXT.set(`${who}-${line.key}.mp3`, line.text);
+for (const [who, lines] of Object.entries(SCRIPT.lines.ja)) {
+  for (const [key, text] of Object.entries(lines)) VOICE_TEXT.set(`${who}-${key}.mp3`, text);
 }
 
 function serve() {
@@ -158,7 +159,7 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await openPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 9 として起動する（1.0.1 (9)）", version.marketing === "1.0.1" && version.build === 9, JSON.stringify(version));
+  check("Build 9 以降として起動する（1.0.1）", version.marketing === "1.0.1" && version.build >= 9, JSON.stringify(version));
   const ja = await page.evaluate(async () => {
     const list = window.kachi.voices();
     let ok = 0;
@@ -171,7 +172,7 @@ const shot = async (page, name) => {
     }
     return { total: list.length, ok, fail };
   });
-  check("日本語の声43本がすべて読める", ja.total === 43 && ja.fail === 0 && ja.ok === 43, JSON.stringify(ja));
+  check("日本語の声62本がすべて読める", ja.total === 62 && ja.fail === 0 && ja.ok === 62, JSON.stringify(ja));
   check("起動でページエラーが無い", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }
@@ -291,8 +292,8 @@ const shot = async (page, name) => {
     return out;
   });
   check(
-    "ポコ丸は新しい男性音声（b9セット）から選ばれる",
-    b9.every((u) => /pokomaru-b9(taunt|panic)[1-3]\.mp3$/.test(u)),
+    "ポコ丸は b9 と 1.0.0 の声の両方から選ばれる（Build 10）",
+    b9.every((u) => /pokomaru-(b9)?(taunt|panic)[0-3]\.mp3$/.test(u)) && b9.some((u) => /b9/.test(u)),
     b9.slice(0, 3).join(" | ")
   );
   check("連打の場面でページエラーが無い", errors.length === 0, errors.join(" / "));
@@ -311,12 +312,12 @@ const shot = async (page, name) => {
   await page.waitForTimeout(3600);
   const heard = await log(page);
   const urls = heard.filter((e) => e.type === "voice").map((e) => e.url);
-  check("捕まえたらウサギローの勝利の声が鳴る", urls.some((u) => /usagiro-clear[3-8]\.mp3$/.test(u)), urls.join(" | "));
-  check("続けてポコ丸の新しい捕獲の声が鳴る", urls.some((u) => /pokomaru-b9caught[12]\.mp3$/.test(u)), urls.join(" | "));
+  check("捕まえたらウサギローの勝利の声が鳴る", urls.some((u) => /usagiro-clear[1-8]\.mp3$/.test(u)), urls.join(" | "));
+  check("続けてポコ丸の捕獲の声が鳴る", urls.some((u) => /pokomaru-(b9)?caught[12]\.mp3$/.test(u)), urls.join(" | "));
   const caught = heard.filter((e) => e.type === "note").pop();
   check(
     "捕まったときの吹き出しも、鳴らしたセリフと同じ",
-    caught && ["くっ、こんなはずでは……", "か、体がいうことを…"].includes(caught.text),
+    caught && ["くっ、こんなはずでは……", "か、体がいうことを…", "やられたー！", "まいりましたー！"].includes(caught.text),
     caught ? caught.text : "(空)"
   );
   await shot(page, "b9-03-caught");

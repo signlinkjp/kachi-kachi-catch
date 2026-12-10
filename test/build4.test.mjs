@@ -49,7 +49,7 @@ test("声: ウサギロー＝明るい女声（Nanami/Ana）・ポコ丸＝丸�
   }
 });
 
-test("声: ja/en 計38本が assets と www に揃っていて、中身が空でない", () => {
+test("声: ja 62本＋en 19本が assets と www に揃っていて、中身が空でない", () => {
   const script = json("tools/voices.json");
   let count = 0;
   for (const [lang, chars] of Object.entries(script.lines)) {
@@ -65,7 +65,7 @@ test("声: ja/en 計38本が assets と www に揃っていて、中身が空で
       }
     }
   }
-  assert.equal(count, 38, `声の本数: ${count}`);
+  assert.equal(count, 81, `声の本数: ${count}`);
 });
 
 /* ---------------- 2. 掛け合いキュー（同時再生ゼロ） ---------------- */

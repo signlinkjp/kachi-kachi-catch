@@ -113,7 +113,11 @@ async def synth(text, voice, pitch, rate, out):
         await edge_tts.Communicate(text, voice, pitch=pitch, rate=rate).save(str(raw))
         trim(raw, out)
     size = out.stat().st_size
-    print(f"  {out.relative_to(ROOT)}  {size / 1024:.1f} KB")
+    try:
+        shown = out.relative_to(ROOT)
+    except ValueError:  # 一時フォルダに書き出すとき（Build 10 の英語の確認）
+        shown = out
+    print(f"  {shown}  {size / 1024:.1f} KB")
 
 
 async def main(argv):

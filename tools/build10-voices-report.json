@@ -1,0 +1,1477 @@
+{
+  "note": "Build 10: 1.0.0 と同じ edge-tts の設定（キャラごとに同一の voice/pitch/rate）で日本語62本を作り直した実測。",
+  "engine": {
+    "tool": "edge-tts",
+    "module_version": "7.3.1",
+    "format": "24kHz mono mp3 32kbps（無音トリムは tools/gen_voices.py と同じ）",
+    "voices": {
+      "usagiro": {
+        "voice": "ja-JP-NanamiNeural",
+        "pitch": "+30Hz",
+        "rate": "+12%"
+      },
+      "pokomaru": {
+        "voice": "ja-JP-KeitaNeural",
+        "pitch": "+8Hz",
+        "rate": "+8%"
+      }
+    }
+  },
+  "reference_1_0_0": {
+    "note": "配信中の 1.0.0 の日本語音声19本の実測（Build 10 の前に取得。ファイルは artifacts/kachi-voices-b10/reference-1.0.0/ に保存）",
+    "usagiro": {
+      "files": 8,
+      "f0_hz": 323.2,
+      "centroid_hz": 678.9,
+      "keys": [
+        "start1",
+        "start2",
+        "tap1",
+        "tap2",
+        "clear1",
+        "clear2",
+        "fail1",
+        "fail2"
+      ]
+    },
+    "pokomaru": {
+      "files": 11,
+      "f0_hz": 152.9,
+      "centroid_hz": 402.9,
+      "keys": [
+        "taunt0",
+        "taunt1",
+        "taunt2",
+        "taunt3",
+        "panic1",
+        "panic2",
+        "panic3",
+        "caught1",
+        "caught2",
+        "escape1",
+        "escape2"
+      ]
+    }
+  },
+  "reference_compare": [
+    {
+      "file": "assets/voices/ja/usagiro-start1.mp3",
+      "corr_vs_1_0_0": 1.0,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "13b938c2f627ca622d7e378208e78b701220857db424e71b2cf952e1092ad44f",
+      "new_sha256": "8cc3726547c10f803cdcb585ccad03c34288304e72384fbe13f4b2d7295df6e1"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start2.mp3",
+      "corr_vs_1_0_0": 0.99841,
+      "duration_delta_s": 0.001,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 4.7,
+      "shipped_sha256": "7ffb68a68a34d97a8820b778535b76c318e0eb5a63940121fca482855ef1d67a",
+      "new_sha256": "181ccebe7ad5895cee7e8a3727e9bc4f18c1030d6f280abcad8d8b4e07b19c27"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap1.mp3",
+      "corr_vs_1_0_0": 1.0,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "1fae8a37d6a04be710c8572afc2610006720973a705a5927d895f247541a684b",
+      "new_sha256": "1fae8a37d6a04be710c8572afc2610006720973a705a5927d895f247541a684b"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap2.mp3",
+      "corr_vs_1_0_0": 0.99497,
+      "duration_delta_s": 0.004,
+      "f0_delta_hz": 9.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "29958581ac4220f6c309a676c16b995f0b1a9b5eb254c267792928974ecc5e1e",
+      "new_sha256": "7193f9a3c0e6a590000db795a3a47ceaea142f2b0e2b87e426da7dc71d6de311"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear1.mp3",
+      "corr_vs_1_0_0": 1.0,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "22828e241c1f05dd5d133466478df191ce79925f5c71bb9c006da1c03db52b62",
+      "new_sha256": "bbd31b1aae3762d7d65fff3e66f412c429ea618f1df582d8cefde92fe4b3453f"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear2.mp3",
+      "corr_vs_1_0_0": 1.0,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "a292e92e4e93b3716a11155d9d5ae72a75b401cae04880e3cef9b55d60c5b5a4",
+      "new_sha256": "88b60155e8190c5233506c0529c4a829e20243918c09f16a4ffe0aa998db4b12"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail1.mp3",
+      "corr_vs_1_0_0": 0.99821,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "8d5afb06714a8e98457d637101702b8f1c7ea0e84f1f518e8721818f988ea6ad",
+      "new_sha256": "6de325a90346e573a5bc2b8e06d38f6680c287d10b44ab69453b5bfb776298db"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail2.mp3",
+      "corr_vs_1_0_0": 0.9956,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 3.4,
+      "shipped_sha256": "1ecf22414b4a6cd8184e7bc01ec31aab28c893fec74d4f40d938b93b581fba6a",
+      "new_sha256": "ec4f9f9650d5aedece4d8fd3ed0d986fe52a05e2565fe18ee79c0f0458ac941a"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt0.mp3",
+      "corr_vs_1_0_0": 0.99842,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "f48c573931b01592352d10fda242871ebcd0ccce4e1c7ecdfdef2ed5217c1e27",
+      "new_sha256": "ede11d9c20cc7b1f47206102419ab9885e63c893291aa0fb95775068c7d7db2e"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt1.mp3",
+      "corr_vs_1_0_0": 0.99209,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": -23.6,
+      "shipped_sha256": "dee1743100574c5be5e5c228b63b843fb425b27ea7d3d3ed17c86ccf93edba1a",
+      "new_sha256": "081e176fc0676f76e50afd4422f6aeef7defb5a650ed2d4d4a7784017e51eac4"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt2.mp3",
+      "corr_vs_1_0_0": 0.99508,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 21.7,
+      "shipped_sha256": "159e9ad0e2cc019b7a0a9c9792acfc7f3c8295f5b99f1a2163ae47b113d3a69a",
+      "new_sha256": "e46114e1459a3cb3b11edff67823fb3926ac89fe16f95fcf2040e1b56871f0b8"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt3.mp3",
+      "corr_vs_1_0_0": 0.99787,
+      "duration_delta_s": -0.003,
+      "f0_delta_hz": -1.1,
+      "centroid_delta_hz": -7.8,
+      "shipped_sha256": "10dc60097c1435856fcb4a4feff988b95ddce7288775cfb7e77b320c5f0e7d86",
+      "new_sha256": "a7c1e44adbf1deff3d6a11cd066015da3d1e677039895b1dfc3e39361f253d09"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-panic1.mp3",
+      "corr_vs_1_0_0": 1.0,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "26814cdf22bdd7255288b30e980f1b51aae4c47a85370d30bfc5158aa692e6aa",
+      "new_sha256": "49edeb2802adaf92c4ef2c504393852e4abe52191db2e2427af3848b05b35e01"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-panic2.mp3",
+      "corr_vs_1_0_0": 0.99459,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 2.8,
+      "shipped_sha256": "aded1eea4b096fe460073559aa4e6d662995c388d5e8774b8c6360ec9de89c0a",
+      "new_sha256": "f4fe0a3809b3e4daf75bbf843300ed0b327d56ad14efd0d8194c2746e8fa080d"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-panic3.mp3",
+      "corr_vs_1_0_0": 0.998,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "9fef6b42e74010a804eca22d11ab6fc9ca65f5c257977ddcd4b3ca615323a9b2",
+      "new_sha256": "68eb782a699f755faa06f1e286fbba67dbde2f5cc40a7c98345678855d096e9e"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-caught1.mp3",
+      "corr_vs_1_0_0": 1.0,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "f36728146ff5617b64c32bae870e811e87241e5a55d909516e7776c6869f0459",
+      "new_sha256": "9124eebe2ca707ea5577a926ae0819d955bc30268b4c260db266764c533a2d55"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-caught2.mp3",
+      "corr_vs_1_0_0": 0.99986,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "86e37ae951759f2b711e7aa041807b3a31dae0b0e27949f9941af275af6ac48d",
+      "new_sha256": "7d9abd13d73249aff12cc19c7c15e90f005b5ad84327eb28b44046909158747b"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-escape1.mp3",
+      "corr_vs_1_0_0": 1.0,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 0.0,
+      "shipped_sha256": "cbe3a4af9e891df0eab1f55240af64633e49b955d1ab47cd0b82086893e99a0c",
+      "new_sha256": "410ac37ba2507958704d3f280fe4975b9d19c95086e617ea2e162c8ec1cbf29f"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-escape2.mp3",
+      "corr_vs_1_0_0": 0.99907,
+      "duration_delta_s": 0.0,
+      "f0_delta_hz": 0.0,
+      "centroid_delta_hz": 6.9,
+      "shipped_sha256": "aa0ae6823cfe382c4708edd95506b44cba3533683eac086d46e017fd963b445b",
+      "new_sha256": "0ae579adc3f0e55c1ca4da42cd421e641538e525274883fd43d4cb5449b894bb"
+    }
+  ],
+  "en_check": {
+    "files": 19,
+    "worst_corr": 0.98257,
+    "worst_duration_delta_s": 0.016
+  },
+  "lines": [
+    {
+      "file": "assets/voices/ja/usagiro-start1.mp3",
+      "who": "usagiro",
+      "key": "start1",
+      "text": "いくぞー！",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.743,
+      "f0_hz": 336.1,
+      "centroid_hz": 550.6,
+      "active_rms_dbfs": -14.3,
+      "peak_dbfs": -3.9,
+      "clipped_samples": 0,
+      "kb": 3.3,
+      "sha256": "8cc3726547c10f803cdcb585ccad03c34288304e72384fbe13f4b2d7295df6e1"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start2.mp3",
+      "who": "usagiro",
+      "key": "start2",
+      "text": "逃がさないぞ！",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.939,
+      "f0_hz": 340.9,
+      "centroid_hz": 766.9,
+      "active_rms_dbfs": -15.9,
+      "peak_dbfs": -1.8,
+      "clipped_samples": 0,
+      "kb": 4.2,
+      "sha256": "181ccebe7ad5895cee7e8a3727e9bc4f18c1030d6f280abcad8d8b4e07b19c27"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap1.mp3",
+      "who": "usagiro",
+      "key": "tap1",
+      "text": "そこだ！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.605,
+      "f0_hz": 309.7,
+      "centroid_hz": 655.4,
+      "active_rms_dbfs": -13.8,
+      "peak_dbfs": -4.2,
+      "clipped_samples": 0,
+      "kb": 2.9,
+      "sha256": "1fae8a37d6a04be710c8572afc2610006720973a705a5927d895f247541a684b"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap2.mp3",
+      "who": "usagiro",
+      "key": "tap2",
+      "text": "これでどうだ！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.823,
+      "f0_hz": 333.3,
+      "centroid_hz": 704.3,
+      "active_rms_dbfs": -15.2,
+      "peak_dbfs": -4.5,
+      "clipped_samples": 0,
+      "kb": 3.7,
+      "sha256": "7193f9a3c0e6a590000db795a3a47ceaea142f2b0e2b87e426da7dc71d6de311"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear1.mp3",
+      "who": "usagiro",
+      "key": "clear1",
+      "text": "つかまえた！",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.746,
+      "f0_hz": 322.2,
+      "centroid_hz": 672.0,
+      "active_rms_dbfs": -14.5,
+      "peak_dbfs": -3.3,
+      "clipped_samples": 0,
+      "kb": 3.4,
+      "sha256": "bbd31b1aae3762d7d65fff3e66f412c429ea618f1df582d8cefde92fe4b3453f"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear2.mp3",
+      "who": "usagiro",
+      "key": "clear2",
+      "text": "やったね！",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.703,
+      "f0_hz": 320.0,
+      "centroid_hz": 685.8,
+      "active_rms_dbfs": -14.5,
+      "peak_dbfs": -2.8,
+      "clipped_samples": 0,
+      "kb": 3.2,
+      "sha256": "88b60155e8190c5233506c0529c4a829e20243918c09f16a4ffe0aa998db4b12"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail1.mp3",
+      "who": "usagiro",
+      "key": "fail1",
+      "text": "逃げられたー！",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.938,
+      "f0_hz": 326.7,
+      "centroid_hz": 766.9,
+      "active_rms_dbfs": -15.8,
+      "peak_dbfs": -3.8,
+      "clipped_samples": 0,
+      "kb": 4.2,
+      "sha256": "6de325a90346e573a5bc2b8e06d38f6680c287d10b44ab69453b5bfb776298db"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail2.mp3",
+      "who": "usagiro",
+      "key": "fail2",
+      "text": "もう一回だ！",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.962,
+      "f0_hz": 287.4,
+      "centroid_hz": 661.1,
+      "active_rms_dbfs": -15.1,
+      "peak_dbfs": -4.8,
+      "clipped_samples": 0,
+      "kb": 4.3,
+      "sha256": "ec4f9f9650d5aedece4d8fd3ed0d986fe52a05e2565fe18ee79c0f0458ac941a"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap3.mp3",
+      "who": "usagiro",
+      "key": "tap3",
+      "text": "当たって！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.666,
+      "f0_hz": 342.9,
+      "centroid_hz": 821.7,
+      "active_rms_dbfs": -13.3,
+      "peak_dbfs": -3.0,
+      "clipped_samples": 0,
+      "kb": 3.0,
+      "sha256": "dadba227a75e775aa5f99cdc12882905d10a59d521a75af46982cbba9292d9a7"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap4.mp3",
+      "who": "usagiro",
+      "key": "tap4",
+      "text": "とう！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.389,
+      "f0_hz": 322.2,
+      "centroid_hz": 546.4,
+      "active_rms_dbfs": -13.4,
+      "peak_dbfs": -4.4,
+      "clipped_samples": 0,
+      "kb": 2.0,
+      "sha256": "6fa7ff1fa94bf7b9c52452d340d71dc59672e3079aef48a80e91bf3cbe9655c2"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail3.mp3",
+      "who": "usagiro",
+      "key": "fail3",
+      "text": "くっ、こんなはずでは……",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 1.342,
+      "f0_hz": 347.8,
+      "centroid_hz": 683.8,
+      "active_rms_dbfs": -14.7,
+      "peak_dbfs": -4.3,
+      "clipped_samples": 0,
+      "kb": 5.7,
+      "sha256": "d0abc6ff7eef28e4975679e7cef5a76f4acb0bda28fc9b616ed2338114f3855f"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear4.mp3",
+      "who": "usagiro",
+      "key": "clear4",
+      "text": "やるじゃないか！",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.902,
+      "f0_hz": 315.8,
+      "centroid_hz": 749.4,
+      "active_rms_dbfs": -15.7,
+      "peak_dbfs": -3.1,
+      "clipped_samples": 0,
+      "kb": 4.0,
+      "sha256": "3c7cce12b5b52fff48d006e4ccee94288e36ebf1c00227527afc04de5a3956d1"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start3.mp3",
+      "who": "usagiro",
+      "key": "start3",
+      "text": "絶対泣かせちゃうもんね！",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 1.591,
+      "f0_hz": 338.0,
+      "centroid_hz": 633.5,
+      "active_rms_dbfs": -15.8,
+      "peak_dbfs": -4.3,
+      "clipped_samples": 0,
+      "kb": 6.7,
+      "sha256": "7ed691a0aade8a3e9812f04e03cbc079cc7d2d47e52dd9966c44324a2122a962"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear3.mp3",
+      "who": "usagiro",
+      "key": "clear3",
+      "text": "やった！",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.559,
+      "f0_hz": 240.0,
+      "centroid_hz": 845.8,
+      "active_rms_dbfs": -13.7,
+      "peak_dbfs": -2.3,
+      "clipped_samples": 0,
+      "kb": 2.7,
+      "sha256": "6aa3a4fab28da4ab1ea9b5593b352051c0c005428266eb581aaba4ff73d24931"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail4.mp3",
+      "who": "usagiro",
+      "key": "fail4",
+      "text": "ちくしょー、覚えてろよぉ！",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 1.615,
+      "f0_hz": 269.7,
+      "centroid_hz": 645.7,
+      "active_rms_dbfs": -15.7,
+      "peak_dbfs": -4.6,
+      "clipped_samples": 0,
+      "kb": 6.8,
+      "sha256": "8e9a3b8279b2a8355031eefd3c9d80e2e0af688d4a154795a86af85bda2ca3f4"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap6.mp3",
+      "who": "usagiro",
+      "key": "tap6",
+      "text": "そこです！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.711,
+      "f0_hz": 301.9,
+      "centroid_hz": 679.7,
+      "active_rms_dbfs": -13.6,
+      "peak_dbfs": -3.3,
+      "clipped_samples": 0,
+      "kb": 3.2,
+      "sha256": "f7996eb8e2efdb30205dfc2922d65888d1e1f7e4250f0f2c1428c3716471a302"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap7.mp3",
+      "who": "usagiro",
+      "key": "tap7",
+      "text": "甘い！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.472,
+      "f0_hz": 275.9,
+      "centroid_hz": 643.4,
+      "active_rms_dbfs": -14.5,
+      "peak_dbfs": -4.7,
+      "clipped_samples": 0,
+      "kb": 2.3,
+      "sha256": "a1589a62d73025da9fe49401dcd44435c9fceb7dd212f6eafdb53977a601bb4b"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap5.mp3",
+      "who": "usagiro",
+      "key": "tap5",
+      "text": "ここだ！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.539,
+      "f0_hz": 335.8,
+      "centroid_hz": 632.1,
+      "active_rms_dbfs": -14.4,
+      "peak_dbfs": -4.6,
+      "clipped_samples": 0,
+      "kb": 2.6,
+      "sha256": "21188ea9dc208fdcca2534ddfbbcfbfb62436975d87f848360c27b3740a1477c"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start4.mp3",
+      "who": "usagiro",
+      "key": "start4",
+      "text": "もっと冷静になることです",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 1.707,
+      "f0_hz": 242.4,
+      "centroid_hz": 567.3,
+      "active_rms_dbfs": -15.2,
+      "peak_dbfs": -4.4,
+      "clipped_samples": 0,
+      "kb": 7.2,
+      "sha256": "b18bfd5086ea753f858879e3190c98387309d69bb0964a9dbd63f28f96912a21"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap8.mp3",
+      "who": "usagiro",
+      "key": "tap8",
+      "text": "スキあり！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.639,
+      "f0_hz": 352.9,
+      "centroid_hz": 591.1,
+      "active_rms_dbfs": -13.5,
+      "peak_dbfs": -4.3,
+      "clipped_samples": 0,
+      "kb": 2.9,
+      "sha256": "ba4d7c16f40cd9a15b9ae75caa3c1c3656afcf69da5c7ef87729bae7600a463b"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear5.mp3",
+      "who": "usagiro",
+      "key": "clear5",
+      "text": "当ったり～",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.764,
+      "f0_hz": 285.7,
+      "centroid_hz": 623.1,
+      "active_rms_dbfs": -14.0,
+      "peak_dbfs": -3.2,
+      "clipped_samples": 0,
+      "kb": 3.4,
+      "sha256": "6ae5b7383879e30c26be29450602f2c6aa52385999857c3c37aab228fff566eb"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail5.mp3",
+      "who": "usagiro",
+      "key": "fail5",
+      "text": "残念でした",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.973,
+      "f0_hz": 289.2,
+      "centroid_hz": 628.7,
+      "active_rms_dbfs": -15.6,
+      "peak_dbfs": -5.4,
+      "clipped_samples": 0,
+      "kb": 4.3,
+      "sha256": "3497113341f8d65a0eccb7739af642eec8c2294ca3c4fb9aa2f6efca54f858e3"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap9.mp3",
+      "who": "usagiro",
+      "key": "tap9",
+      "text": "ドン！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.445,
+      "f0_hz": 285.7,
+      "centroid_hz": 344.0,
+      "active_rms_dbfs": -13.6,
+      "peak_dbfs": -4.9,
+      "clipped_samples": 0,
+      "kb": 2.2,
+      "sha256": "a6feb057d67c25964f5997eca2770b1d34c8c605359228163057c972ab56eb57"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start7.mp3",
+      "who": "usagiro",
+      "key": "start7",
+      "text": "始め",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.569,
+      "f0_hz": 292.7,
+      "centroid_hz": 576.6,
+      "active_rms_dbfs": -14.3,
+      "peak_dbfs": -6.2,
+      "clipped_samples": 0,
+      "kb": 2.7,
+      "sha256": "af9ce52af53c5cdb2cb0043468803786c807375d397d66df42f5de5237979971"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail6.mp3",
+      "who": "usagiro",
+      "key": "fail6",
+      "text": "はずれ～",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.56,
+      "f0_hz": 275.9,
+      "centroid_hz": 642.4,
+      "active_rms_dbfs": -14.4,
+      "peak_dbfs": -4.3,
+      "clipped_samples": 0,
+      "kb": 2.7,
+      "sha256": "5d191b7abcff77c8431a141c2d6ea7f39660cbc44a19c935cc05d8cf0d647914"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start5.mp3",
+      "who": "usagiro",
+      "key": "start5",
+      "text": "よぉーい…",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.702,
+      "f0_hz": 256.7,
+      "centroid_hz": 539.5,
+      "active_rms_dbfs": -15.3,
+      "peak_dbfs": -6.0,
+      "clipped_samples": 0,
+      "kb": 3.2,
+      "sha256": "e636c544e391aaa2b05382544ce0185de4a01b5b4d739a0bda10e83ae9a1f8e7"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear6.mp3",
+      "who": "usagiro",
+      "key": "clear6",
+      "text": "大当たり～",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.741,
+      "f0_hz": 307.9,
+      "centroid_hz": 567.5,
+      "active_rms_dbfs": -14.4,
+      "peak_dbfs": -5.0,
+      "clipped_samples": 0,
+      "kb": 3.3,
+      "sha256": "2320561cfdc0a5f724d195d71b12cb1864d0c53159467de27df352fd85dd35b6"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail7.mp3",
+      "who": "usagiro",
+      "key": "fail7",
+      "text": "あとちょっとだったね",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 1.28,
+      "f0_hz": 282.4,
+      "centroid_hz": 590.5,
+      "active_rms_dbfs": -14.5,
+      "peak_dbfs": -1.6,
+      "clipped_samples": 0,
+      "kb": 5.5,
+      "sha256": "332a8bdf84a22df31f038f5ce649f74e632d1e5433eee5c15f22fbb781b7de92"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail8.mp3",
+      "who": "usagiro",
+      "key": "fail8",
+      "text": "惜っしーい",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.874,
+      "f0_hz": 216.2,
+      "centroid_hz": 824.2,
+      "active_rms_dbfs": -14.2,
+      "peak_dbfs": -4.2,
+      "clipped_samples": 0,
+      "kb": 3.9,
+      "sha256": "4f584792ba7389ee5a2271561b9466e1b52c26551ef82d0546c20dfb248ec6fc"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start6.mp3",
+      "who": "usagiro",
+      "key": "start6",
+      "text": "始まるよ～",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.818,
+      "f0_hz": 317.9,
+      "centroid_hz": 549.2,
+      "active_rms_dbfs": -15.4,
+      "peak_dbfs": -5.6,
+      "clipped_samples": 0,
+      "kb": 3.7,
+      "sha256": "d7e1ae1f27281c335f2f4b0494a4c075e45356334680c2f3a899a306263dc606"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-start8.mp3",
+      "who": "usagiro",
+      "key": "start8",
+      "text": "スタート",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.686,
+      "f0_hz": 300.0,
+      "centroid_hz": 845.7,
+      "active_rms_dbfs": -13.3,
+      "peak_dbfs": -3.3,
+      "clipped_samples": 0,
+      "kb": 3.1,
+      "sha256": "3b60f1c77011c5bf029cfd5b877c82e14d9132f05e19ff2525b055e5a00600e9"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear7.mp3",
+      "who": "usagiro",
+      "key": "clear7",
+      "text": "やったーー！",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.647,
+      "f0_hz": 227.5,
+      "centroid_hz": 897.2,
+      "active_rms_dbfs": -14.4,
+      "peak_dbfs": -3.6,
+      "clipped_samples": 0,
+      "kb": 2.9,
+      "sha256": "d6c0fc4eee7f63c9757b727a92cab87cc4df70d723dba07632cb0d92f2d1f9c6"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-hint3.mp3",
+      "who": "usagiro",
+      "key": "hint3",
+      "text": "ひらめいた！",
+      "situations": [
+        "hint"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.739,
+      "f0_hz": 265.3,
+      "centroid_hz": 763.5,
+      "active_rms_dbfs": -15.0,
+      "peak_dbfs": -2.5,
+      "clipped_samples": 0,
+      "kb": 3.3,
+      "sha256": "d880529b62e0a71ee1b88dedcf7e922ab232d076d9d67bb6f4849085b1552560"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-hint1.mp3",
+      "who": "usagiro",
+      "key": "hint1",
+      "text": "ヒントだよ",
+      "situations": [
+        "hint"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.82,
+      "f0_hz": 242.5,
+      "centroid_hz": 465.0,
+      "active_rms_dbfs": -14.5,
+      "peak_dbfs": -4.1,
+      "clipped_samples": 0,
+      "kb": 3.7,
+      "sha256": "0c327f25252336b1a5ba38738450140a50fac8e290c4d689552befdf5e583368"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-tap10.mp3",
+      "who": "usagiro",
+      "key": "tap10",
+      "text": "なんでやねん！",
+      "situations": [
+        "tap"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.839,
+      "f0_hz": 333.3,
+      "centroid_hz": 513.3,
+      "active_rms_dbfs": -16.3,
+      "peak_dbfs": -4.7,
+      "clipped_samples": 0,
+      "kb": 3.7,
+      "sha256": "eaddefd6ac8f3ddccc3e8c2005b4dc44f552baf7da09938f1f02319e565d533a"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail9.mp3",
+      "who": "usagiro",
+      "key": "fail9",
+      "text": "ショックー…",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.684,
+      "f0_hz": 243.7,
+      "centroid_hz": 584.3,
+      "active_rms_dbfs": -13.0,
+      "peak_dbfs": -2.1,
+      "clipped_samples": 0,
+      "kb": 3.1,
+      "sha256": "85e8202c9fd05b5d45640a5968fcd2bc05ed51dcde3356cfe6fef8d8c2dbe2aa"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-hint2.mp3",
+      "who": "usagiro",
+      "key": "hint2",
+      "text": "ヒントです",
+      "situations": [
+        "hint"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.796,
+      "f0_hz": 279.1,
+      "centroid_hz": 491.7,
+      "active_rms_dbfs": -14.1,
+      "peak_dbfs": -3.7,
+      "clipped_samples": 0,
+      "kb": 3.6,
+      "sha256": "5ed7e8857eecb94425f43149a580da05b16a86c74459e0adb06cb935dd4c301e"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-fail10.mp3",
+      "who": "usagiro",
+      "key": "fail10",
+      "text": "そんなあー",
+      "situations": [
+        "fail"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 0.786,
+      "f0_hz": 272.7,
+      "centroid_hz": 713.7,
+      "active_rms_dbfs": -15.4,
+      "peak_dbfs": -5.4,
+      "clipped_samples": 0,
+      "kb": 3.5,
+      "sha256": "c084d860273e73627a1c8b3b980b4b8adf11ed97099c6e49a52c9bd790d24530"
+    },
+    {
+      "file": "assets/voices/ja/usagiro-clear8.mp3",
+      "who": "usagiro",
+      "key": "clear8",
+      "text": "ぴんぽんぴんぽん",
+      "situations": [
+        "clear"
+      ],
+      "voice": "ja-JP-NanamiNeural",
+      "pitch": "+30Hz",
+      "rate": "+12%",
+      "duration": 1.144,
+      "f0_hz": 195.1,
+      "centroid_hz": 381.1,
+      "active_rms_dbfs": -14.8,
+      "peak_dbfs": -4.3,
+      "clipped_samples": 0,
+      "kb": 4.9,
+      "sha256": "0409ee11732439fff681d48a19bbefa4099cd282cef70eeb1dad0aa60e413f06"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt0.mp3",
+      "who": "pokomaru",
+      "key": "taunt0",
+      "text": "つかまえてみなよー！",
+      "situations": [
+        "start",
+        "taunt"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.997,
+      "f0_hz": 107.6,
+      "centroid_hz": 340.8,
+      "active_rms_dbfs": -16.7,
+      "peak_dbfs": -2.4,
+      "clipped_samples": 0,
+      "kb": 4.4,
+      "sha256": "ede11d9c20cc7b1f47206102419ab9885e63c893291aa0fb95775068c7d7db2e"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt1.mp3",
+      "who": "pokomaru",
+      "key": "taunt1",
+      "text": "へへん、まだまだー！",
+      "situations": [
+        "taunt"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.455,
+      "f0_hz": 152.9,
+      "centroid_hz": 439.4,
+      "active_rms_dbfs": -17.3,
+      "peak_dbfs": -3.0,
+      "clipped_samples": 0,
+      "kb": 6.1,
+      "sha256": "081e176fc0676f76e50afd4422f6aeef7defb5a650ed2d4d4a7784017e51eac4"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt2.mp3",
+      "who": "pokomaru",
+      "key": "taunt2",
+      "text": "そんな網じゃ捕まらないよ！",
+      "situations": [
+        "taunt"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.514,
+      "f0_hz": 155.8,
+      "centroid_hz": 364.6,
+      "active_rms_dbfs": -15.8,
+      "peak_dbfs": -2.6,
+      "clipped_samples": 0,
+      "kb": 6.4,
+      "sha256": "e46114e1459a3cb3b11edff67823fb3926ac89fe16f95fcf2040e1b56871f0b8"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-taunt3.mp3",
+      "who": "pokomaru",
+      "key": "taunt3",
+      "text": "ここは安全地帯さ！",
+      "situations": [
+        "taunt"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.243,
+      "f0_hz": 164.4,
+      "centroid_hz": 430.8,
+      "active_rms_dbfs": -15.2,
+      "peak_dbfs": -3.2,
+      "clipped_samples": 0,
+      "kb": 5.3,
+      "sha256": "a7c1e44adbf1deff3d6a11cd066015da3d1e677039895b1dfc3e39361f253d09"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-panic1.mp3",
+      "who": "pokomaru",
+      "key": "panic1",
+      "text": "おっとあぶない！",
+      "situations": [
+        "panic"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.854,
+      "f0_hz": 134.1,
+      "centroid_hz": 355.4,
+      "active_rms_dbfs": -15.0,
+      "peak_dbfs": -2.3,
+      "clipped_samples": 0,
+      "kb": 3.8,
+      "sha256": "49edeb2802adaf92c4ef2c504393852e4abe52191db2e2427af3848b05b35e01"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-panic2.mp3",
+      "who": "pokomaru",
+      "key": "panic2",
+      "text": "うわっ、せまい！",
+      "situations": [
+        "panic"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.19,
+      "f0_hz": 127.0,
+      "centroid_hz": 342.1,
+      "active_rms_dbfs": -16.5,
+      "peak_dbfs": -2.3,
+      "clipped_samples": 0,
+      "kb": 5.1,
+      "sha256": "f4fe0a3809b3e4daf75bbf843300ed0b327d56ad14efd0d8194c2746e8fa080d"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-panic3.mp3",
+      "who": "pokomaru",
+      "key": "panic3",
+      "text": "なんでそこに罠が！",
+      "situations": [
+        "panic"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.1,
+      "f0_hz": 136.4,
+      "centroid_hz": 322.1,
+      "active_rms_dbfs": -16.9,
+      "peak_dbfs": -3.0,
+      "clipped_samples": 0,
+      "kb": 4.7,
+      "sha256": "68eb782a699f755faa06f1e286fbba67dbde2f5cc40a7c98345678855d096e9e"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-caught1.mp3",
+      "who": "pokomaru",
+      "key": "caught1",
+      "text": "やられたー！",
+      "situations": [
+        "caught"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.669,
+      "f0_hz": 166.7,
+      "centroid_hz": 486.4,
+      "active_rms_dbfs": -16.3,
+      "peak_dbfs": -2.2,
+      "clipped_samples": 0,
+      "kb": 3.0,
+      "sha256": "9124eebe2ca707ea5577a926ae0819d955bc30268b4c260db266764c533a2d55"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-caught2.mp3",
+      "who": "pokomaru",
+      "key": "caught2",
+      "text": "まいりましたー！",
+      "situations": [
+        "caught"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.868,
+      "f0_hz": 184.6,
+      "centroid_hz": 478.7,
+      "active_rms_dbfs": -17.0,
+      "peak_dbfs": -2.4,
+      "clipped_samples": 0,
+      "kb": 3.9,
+      "sha256": "7d9abd13d73249aff12cc19c7c15e90f005b5ad84327eb28b44046909158747b"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-escape1.mp3",
+      "who": "pokomaru",
+      "key": "escape1",
+      "text": "バイバーイ！",
+      "situations": [
+        "escape"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.699,
+      "f0_hz": 179.1,
+      "centroid_hz": 496.0,
+      "active_rms_dbfs": -16.1,
+      "peak_dbfs": -1.8,
+      "clipped_samples": 0,
+      "kb": 3.2,
+      "sha256": "410ac37ba2507958704d3f280fe4975b9d19c95086e617ea2e162c8ec1cbf29f"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-escape2.mp3",
+      "who": "pokomaru",
+      "key": "escape2",
+      "text": "逃げ切ったぞー！",
+      "situations": [
+        "escape"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.87,
+      "f0_hz": 115.7,
+      "centroid_hz": 409.8,
+      "active_rms_dbfs": -16.3,
+      "peak_dbfs": -2.5,
+      "clipped_samples": 0,
+      "kb": 3.9,
+      "sha256": "0ae579adc3f0e55c1ca4da42cd421e641538e525274883fd43d4cb5449b894bb"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9start1.mp3",
+      "who": "pokomaru",
+      "key": "b9start1",
+      "text": "お相手しましょう",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.971,
+      "f0_hz": 114.3,
+      "centroid_hz": 421.5,
+      "active_rms_dbfs": -17.9,
+      "peak_dbfs": -2.4,
+      "clipped_samples": 0,
+      "kb": 4.3,
+      "sha256": "eb1179db251ca7ad691921ee6319959bb9ed0321bd075ca6f52d58be057cbf66"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9start2.mp3",
+      "who": "pokomaru",
+      "key": "b9start2",
+      "text": "よろしくお願いします",
+      "situations": [
+        "start"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.279,
+      "f0_hz": 154.8,
+      "centroid_hz": 337.4,
+      "active_rms_dbfs": -15.7,
+      "peak_dbfs": -2.6,
+      "clipped_samples": 0,
+      "kb": 5.5,
+      "sha256": "fec1dba18ae656c8bddeb8b12f4ac1fb1163bc39ab2ce0099fc9c0187dcd9f74"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9taunt1.mp3",
+      "who": "pokomaru",
+      "key": "b9taunt1",
+      "text": "甘い！",
+      "situations": [
+        "taunt"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.456,
+      "f0_hz": 162.2,
+      "centroid_hz": 515.8,
+      "active_rms_dbfs": -16.2,
+      "peak_dbfs": -2.5,
+      "clipped_samples": 0,
+      "kb": 2.2,
+      "sha256": "cf23e6f6a4de1b390b14775e5fe0ec47b6da46a479c24ae4ec98c77a1369b322"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9taunt2.mp3",
+      "who": "pokomaru",
+      "key": "b9taunt2",
+      "text": "まだまだ！",
+      "situations": [
+        "taunt"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.591,
+      "f0_hz": 166.2,
+      "centroid_hz": 422.6,
+      "active_rms_dbfs": -16.3,
+      "peak_dbfs": -2.3,
+      "clipped_samples": 0,
+      "kb": 2.8,
+      "sha256": "2b8af0686885a6ea1dc44662ce1b2bde4a4d059d3fe7bff5a26adb15a6a5c344"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9taunt3.mp3",
+      "who": "pokomaru",
+      "key": "b9taunt3",
+      "text": "手加減せんかい！",
+      "situations": [
+        "taunt"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.958,
+      "f0_hz": 174.5,
+      "centroid_hz": 433.3,
+      "active_rms_dbfs": -15.3,
+      "peak_dbfs": -2.6,
+      "clipped_samples": 0,
+      "kb": 4.2,
+      "sha256": "64f921a9187a0f80e7a3b54f63418e1bede1ef2cb7f2e73253b1c660401956fd"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9panic1.mp3",
+      "who": "pokomaru",
+      "key": "b9panic1",
+      "text": "うっ！",
+      "situations": [
+        "panic"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.303,
+      "f0_hz": 110.6,
+      "centroid_hz": 208.1,
+      "active_rms_dbfs": -13.9,
+      "peak_dbfs": -2.5,
+      "clipped_samples": 0,
+      "kb": 1.6,
+      "sha256": "d355fae297692f02dd6a0e4e1dc6c3bbf50c82299b6aa96b64506ad6902eb9a8"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9panic2.mp3",
+      "who": "pokomaru",
+      "key": "b9panic2",
+      "text": "これは強敵だな…！",
+      "situations": [
+        "panic"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.072,
+      "f0_hz": 154.3,
+      "centroid_hz": 380.8,
+      "active_rms_dbfs": -15.6,
+      "peak_dbfs": -2.2,
+      "clipped_samples": 0,
+      "kb": 4.6,
+      "sha256": "94d67f7de2d00d40ee86683a4ce5b3890014f0e8ef2efc8347da9d62da587e69"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9panic3.mp3",
+      "who": "pokomaru",
+      "key": "b9panic3",
+      "text": "もっと冷静になることです",
+      "situations": [
+        "panic"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.569,
+      "f0_hz": 119.4,
+      "centroid_hz": 336.0,
+      "active_rms_dbfs": -16.2,
+      "peak_dbfs": -2.4,
+      "clipped_samples": 0,
+      "kb": 6.6,
+      "sha256": "3cb107c81dde9e75b46b70439c6e93240956865901e6b2c99b90c99fdcc304a6"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9caught1.mp3",
+      "who": "pokomaru",
+      "key": "b9caught1",
+      "text": "くっ、こんなはずでは……",
+      "situations": [
+        "caught"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.447,
+      "f0_hz": 142.0,
+      "centroid_hz": 388.5,
+      "active_rms_dbfs": -15.0,
+      "peak_dbfs": -2.4,
+      "clipped_samples": 0,
+      "kb": 6.1,
+      "sha256": "61ff370f1e7f1d4fa771d56fb568e13df50e5e6d2f74f85664f9b54c5efcc756"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9caught2.mp3",
+      "who": "pokomaru",
+      "key": "b9caught2",
+      "text": "か、体がいうことを…",
+      "situations": [
+        "caught"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 1.563,
+      "f0_hz": 143.7,
+      "centroid_hz": 347.0,
+      "active_rms_dbfs": -16.8,
+      "peak_dbfs": -2.4,
+      "clipped_samples": 0,
+      "kb": 6.6,
+      "sha256": "099912449498b07ebb13ce34361dd6912095953daaf35953e43582538c4d9cae"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9escape1.mp3",
+      "who": "pokomaru",
+      "key": "b9escape1",
+      "text": "やった！",
+      "situations": [
+        "escape"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.462,
+      "f0_hz": 114.3,
+      "centroid_hz": 508.2,
+      "active_rms_dbfs": -17.6,
+      "peak_dbfs": -2.5,
+      "clipped_samples": 0,
+      "kb": 2.3,
+      "sha256": "d45798f7f9652eba4b671b29e423b043bd48b790d5d003cc0614ddd65be9c2a6"
+    },
+    {
+      "file": "assets/voices/ja/pokomaru-b9escape2.mp3",
+      "who": "pokomaru",
+      "key": "b9escape2",
+      "text": "やるじゃないか！",
+      "situations": [
+        "escape"
+      ],
+      "voice": "ja-JP-KeitaNeural",
+      "pitch": "+8Hz",
+      "rate": "+8%",
+      "duration": 0.791,
+      "f0_hz": 172.7,
+      "centroid_hz": 404.1,
+      "active_rms_dbfs": -15.8,
+      "peak_dbfs": -2.4,
+      "clipped_samples": 0,
+      "kb": 3.5,
+      "sha256": "f8326a403756565d6cdfe52a97930851260c3e32b732bc815949965fc7e10f06"
+    }
+  ]
+}
