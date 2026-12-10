@@ -56,7 +56,7 @@ concurrency:
 env:
   BUNDLE_ID: jp.signlink.KachiCatch
   APP_NAME: Kachi Kachi Catch
-  MARKETING_VERSION: "1.0.0"
+  MARKETING_VERSION: "1.0.1"
 
 jobs:
   preflight:
@@ -184,7 +184,7 @@ jobs:
           assert plist['CFBundleDisplayName'] == 'Kachi Kachi Catch', plist['CFBundleDisplayName']
           pbx = pathlib.Path('ios/App/App.xcodeproj/project.pbxproj').read_text()
           assert 'PRODUCT_BUNDLE_IDENTIFIER = jp.signlink.KachiCatch;' in pbx
-          assert 'MARKETING_VERSION = 1.0.0;' in pbx
+          assert 'MARKETING_VERSION = 1.0.1;' in pbx
           version = os.environ['BUILD_NUMBER']
           assert f'CURRENT_PROJECT_VERSION = {version};' in pbx, 'BUILD_NUMBER と iOS の版番号が違います'
           print('iOS project contract OK (build %s)' % version)
