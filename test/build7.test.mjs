@@ -213,10 +213,10 @@ test("性能: フィルタ・毎フレームの再測定を持ち込んでいな
 
 test("版: Build 7（package.json / index.html / main.js / iOS / www）", () => {
   const pkg = json("package.json");
-  assert.equal(pkg.version, "1.0.0");
+  assert.equal(pkg.version, "1.0.1");
   assert.equal(pkg.build, 7);
   assert.match(pkg.description, /Build 7/);
-  assert.match(read("index.html"), /1\.0\.0 \(7\)/);
+  assert.match(read("index.html"), /1\.0\.1 \(7\)/);
   assert.match(read("src/main.js"), /const BUILD = 7;/);
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
   const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];

@@ -306,7 +306,7 @@ python3 tools/make_icon.py        # アプリアイコン1024・スプラッシ�
 ## iOS（Build 6）
 
 - Bundle ID: `jp.signlink.KachiCatch` / 表示名: `Kachi Kachi Catch`
-- `MARKETING_VERSION = 1.0.0` / `CURRENT_PROJECT_VERSION = 5`（ワークフローが自動で読み取るので貼り替え不要）
+- `MARKETING_VERSION = 1.0.1` / `CURRENT_PROJECT_VERSION = 7`（ワークフローが自動で読み取るので貼り替え不要）
 - `TARGETED_DEVICE_FAMILY = "1,2"`（iPhone & iPad）
 - `AppDelegate.swift`: `StoreKitPlugin`（StoreKit 2・`jp.signlink.KachiCatch.pro`）、`KachiHapticsPlugin`、`KachiAudioPlugin`（割り込み終了・メディアサービスリセット・イヤホン抜き差しで AudioSession を起こし直す）
 - アイコン: `assets/kachi-appicon-1024.png` → `ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`（1024・RGB・透過なし）

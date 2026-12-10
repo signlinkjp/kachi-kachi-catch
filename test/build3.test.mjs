@@ -19,7 +19,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 
 test("版: package.json / index.html / main.js / iOS のビルド番号が揃っている", () => {
   const pkg = JSON.parse(read("package.json"));
-  assert.equal(pkg.version, "1.0.0");
+  assert.equal(pkg.version, "1.0.1");
   const html = read("index.html");
   const main = read("src/main.js");
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
@@ -27,9 +27,9 @@ test("版: package.json / index.html / main.js / iOS のビルド番号が揃っ
   assert.deepEqual(values.length, 1, `iOS のビルド番号が揃っていない: ${values.join(",")}`);
   const build = Number(values[0]);
   assert.equal(pkg.build, build, `package.json の build が iOS と違う（${pkg.build} / ${build}）`);
-  assert.ok(html.includes(`1.0.0 (${build})`), `index.html の表示が 1.0.0 (${build}) でない`);
+  assert.ok(html.includes(`1.0.1 (${build})`), `index.html の表示が 1.0.1 (${build}) でない`);
   assert.ok(main.includes(`const BUILD = ${build};`), `main.js の BUILD が ${build} でない`);
-  assert.match(pbx, /MARKETING_VERSION = 1\.0\.0;/);
+  assert.match(pbx, /MARKETING_VERSION = 1\.0\.1;/);
   assert.match(pbx, /PRODUCT_BUNDLE_IDENTIFIER = jp\.signlink\.KachiCatch;/);
 });
 

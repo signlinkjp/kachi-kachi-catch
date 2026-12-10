@@ -5,7 +5,7 @@
  *   KACHI_SHOTS=/workspace/downloads node tools/e2e-build5.mjs   # スクリーンショットも保存
  *
  * 見るもの:
- *   1. Build 5 として起動（版 1.0.0 (5)）
+ *   1. Build 5 として起動（版 1.0.1 (5)）
  *   2. オープニングの追いかけアニメ（臼の杵を持ったウサギローがポコ丸を追う）
  *      — transform/opacity だけ・1.6秒・タップで即スキップ・終了後は完全に非表示で操作を邪魔しない
  *   3. ゲーム上部の新文言「ウサギローと協力してポコ丸を追い込み、アミで捕まえよう‼️」と
@@ -182,9 +182,9 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await newPage({ width: 393, height: 852 }, { lang: "ja" });
   const v = await page.evaluate(() => window.kachi.version);
-  check("現行ビルドとして起動する（Build 6 以降）", v.build >= 6 && v.marketing === "1.0.0", JSON.stringify(v));
+  check("現行ビルドとして起動する（Build 6 以降）", v.build >= 6 && v.marketing === "1.0.1", JSON.stringify(v));
   const ver = await page.evaluate(() => document.querySelector("#version-line").textContent);
-  check("設定画面の版が 1.0.0 (ビルド番号)", /1\.0\.0 \(\d+\)/.test(ver), ver);
+  check("設定画面の版が 1.0.1 (ビルド番号)", /1\.0\.1 \(\d+\)/.test(ver), ver);
 
   // 起動直後はオープニング。追いかけの2人が動いている
   const early = await page.evaluate(() => {

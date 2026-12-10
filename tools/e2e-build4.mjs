@@ -138,9 +138,9 @@ async function clearStage(page, id) {
   const { ctx, page } = await newPage();
   await page.evaluate(() => window.kachi.setLang("ja"));
   const v = await page.evaluate(() => window.kachi.version);
-  check("Build 4 以降として起動する", v.build >= 4 && v.marketing === "1.0.0", JSON.stringify(v));
+  check("Build 4 以降として起動する", v.build >= 4 && v.marketing === "1.0.1", JSON.stringify(v));
   const ver = await page.evaluate(() => document.querySelector("#version-line").textContent);
-  check(`設定画面の版が 1.0.0 (${v.build})`, new RegExp(`1\\.0\\.0 \\(${v.build}\\)`).test(ver), ver);
+  check(`設定画面の版が 1.0.1 (${v.build})`, new RegExp(`1\\.0\\.1 \\(${v.build}\\)`).test(ver), ver);
 
   /* ---------------- 2. ホーム（言語チップ廃止・設定ボタン） ---------------- */
   await page.evaluate(() => window.kachi.showTitle());
