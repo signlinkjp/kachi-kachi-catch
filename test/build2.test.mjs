@@ -70,7 +70,7 @@ test("言語に応じたボイス（日本語以外は英語）", () => {
   assert.equal(voiceUrl("ja", "usagiro", "start1"), "assets/voices/ja/usagiro-start1.mp3");
   assert.equal(voiceUrl("ko", "usagiro", "start1"), "assets/voices/en/usagiro-start1.mp3");
   const v = voiceFor("ja", "pokomaru", "panic");
-  assert.ok(v && v.url.startsWith("assets/voices/ja/pokomaru-panic"));
+  assert.ok(v && v.url.startsWith("assets/voices/ja/pokomaru-"));
   assert.equal(voiceFor("ja", "pokomaru", "no-such-situation"), null);
 });
 

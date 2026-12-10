@@ -146,7 +146,7 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await newPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 8 として起動する（1.0.1 (8)）", version.marketing === "1.0.1" && version.build === 8, JSON.stringify(version));
+  check("Build 8 以降として起動する（1.0.1）", version.marketing === "1.0.1" && version.build >= 8, JSON.stringify(version));
 
   const ja = await page.evaluate(async () => {
     const list = window.kachi.voices();
@@ -160,7 +160,7 @@ const shot = async (page, name) => {
     }
     return { total: list.length, ok, fail, sample: list.slice(0, 3) };
   });
-  check("日本語の声44本がすべて読める", ja.total === 44 && ja.fail === 0 && ja.ok === 44, JSON.stringify(ja));
+  check("日本語の声43本がすべて読める", ja.total === 43 && ja.fail === 0 && ja.ok === 43, JSON.stringify(ja));
 
   const en = await page.evaluate(async () => {
     window.kachi.setLang("en");
@@ -211,9 +211,9 @@ const shot = async (page, name) => {
     log: window.__vlog.slice(m),
   }), mark);
   check("ポコ丸も弾む", bounceRight);
-  check("タイトルでポコ丸をタップすると声が鳴る", right.starts > 0 && right.log.some((u) => /assets\/voices\/ja\/pokomaru-taunt[4-7]\.mp3$/.test(u)), JSON.stringify(right));
+  check("タイトルでポコ丸をタップすると声が鳴る", right.starts > 0 && right.log.some((u) => /assets\/voices\/ja\/pokomaru-b9taunt[1-3]\.mp3$/.test(u)), JSON.stringify(right));
   check("タイトルタップでページエラーが無い", errors.length === 0, errors.join(" / "));
-  await shot(page, "b8-01-title-tap.png");
+  await shot(page, "b9-01-title-tap.png");
   await ctx.close();
 }
 
@@ -238,7 +238,7 @@ const shot = async (page, name) => {
   await page.waitForTimeout(1800);
   const tapLog = await heard(page);
   check("木槌で叩くとウサギローの声が鳴る", tapLog.some((u) => /usagiro-tap(?:[3-9]|10)\.mp3$/.test(u)), tapLog.join(" | "));
-  await shot(page, "b8-02-tap-voice.png");
+  await shot(page, "b9-02-tap-voice.png");
 
   // 状況の候補からランダム（直前と同じセリフは続けない）
   const picks = [];
@@ -256,8 +256,8 @@ const shot = async (page, name) => {
   }
   const tRepeats = taunts.filter((k, i) => i > 0 && k === taunts[i - 1]).length;
   check(
-    "ポコ丸の挑発も候補からランダム（4種のうち3種以上）",
-    new Set(taunts).size >= 3 && tRepeats === 0,
+    "ポコ丸の挑発も候補からランダム（3種のうち2種以上）",
+    new Set(taunts).size >= 2 && tRepeats === 0,
     `${new Set(taunts).size}種 / ${taunts.join(",")}`
   );
 
@@ -304,7 +304,7 @@ const shot = async (page, name) => {
   const hRepeats = hints.filter((k, i) => i > 0 && k === hints[i - 1]).length;
   check("ヒントのセリフもランダム（直前と同じにならない）", new Set(hints).size >= 2 && hRepeats === 0, hints.join(","));
   check("ヒントでページエラーが無い", errors.length === 0, errors.join(" / "));
-  await shot(page, "b8-03-hint.png");
+  await shot(page, "b9-03-hint.png");
   await ctx.close();
 }
 
@@ -342,13 +342,13 @@ const shot = async (page, name) => {
   const log = await heard(page);
   const text = await page.evaluate(() => window.kachi.note().text);
   check("捕まえたらウサギローの勝利の声が鳴る", log.some((u) => /usagiro-clear[3-8]\.mp3$/.test(u)), log.join(" | "));
-  check("続けてポコ丸の捕獲の声が鳴る", log.some((u) => /pokomaru-caught[34]\.mp3$/.test(u)), log.join(" | "));
+  check("続けてポコ丸の捕獲の声が鳴る", log.some((u) => /pokomaru-b9caught[12]\.mp3$/.test(u)), log.join(" | "));
   check(
     "吹き出しは鳴らしたセリフと同じ言葉",
-    ["へへん、どうだ！", "甘い！", "こんなの聞いてないよ！？", "くっ、こんなはずでは……", "負けました…", "やるじゃないか！", "ちくしょー、覚えてろよぉ！", "スキあり！", "残念でした", "はずれ～", "ちょっとマズイかも…", "しつこいなあ", "なんでやねん！"].includes(text),
+    ["甘い！", "まだまだ！", "手加減せんかい！", "うっ！", "これは強敵だな…！", "もっと冷静になることです", "くっ、こんなはずでは……", "か、体がいうことを…", "やった！", "やるじゃないか！", "お相手しましょう", "よろしくお願いします"].includes(text),
     text || "(空)"
   );
-  await shot(page, "b8-04-caught.png");
+  await shot(page, "b9-04-caught.png");
   check("捕獲の場面でページエラーが無い", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }
@@ -370,7 +370,7 @@ const shot = async (page, name) => {
     await page.waitForTimeout(1800);
   }
   const log = await heard(page);
-  const want = [/pokomaru-escape[34]/, /usagiro-fail(?:[3-9]|10)/, /pokomaru-panic[4-8]/, /usagiro-start[3-8]/, /usagiro-clear[3-8]/];
+  const want = [/pokomaru-b9escape[12]/, /usagiro-fail(?:[3-9]|10)/, /pokomaru-b9panic[1-3]/, /usagiro-start[3-8]/, /usagiro-clear[3-8]/];
   const missing = want.filter((re) => !log.some((u) => re.test(u)));
   check("逃走・敗北・ピンチ・開始・勝利の声が鳴らせる", missing.length === 0, log.join(" | "));
   check("逃走・敗北でページエラーが無い", errors.length === 0, errors.join(" / "));

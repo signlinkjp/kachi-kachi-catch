@@ -6,3 +6,5 @@ build/
 ios/App/App/public/
 ios/App/App.xcodeproj/project.xcworkspace/xcuserdata/
 ios/App/App.xcodeproj/xcuserdata/
+__pycache__/
+*.pyc

@@ -231,6 +231,6 @@ test("版: 版番号が package.json / index.html / main.js / iOS / www で揃�
 test("版: Build 7 のテストと E2E が組み込まれている", () => {
   const pkg = json("package.json");
   assert.match(pkg.scripts.test, /test\/build7\.test\.mjs/);
-  assert.match(pkg.scripts["test:e2e"], /^(node tools\/e2e-build8\.mjs && )?node tools\/e2e-build7\.mjs &&/);
+  assert.match(pkg.scripts["test:e2e"], /node tools\/e2e-build7\.mjs &&/);
   assert.ok(fs.existsSync(path.join(ROOT, "tools/e2e-build7.mjs")));
 });

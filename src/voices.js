@@ -3,8 +3,8 @@
  *
  * 音声は 2 系統ある。
  *   - 英語（と英語を使う言語）: tools/gen_voices.py（edge-tts）が作った assets/voices/en/
- *   - 日本語: Build 8 でトモアキさんが用意した書き下ろしのセリフ（15本の元音声）を
- *     tools/build8_voices.py が ffmpeg でキャラ別に加工した assets/voices/ja/
+ *   - 日本語: 書き下ろしのセリフを tools/build9_voices.py が ffmpeg でキャラ別に加工した
+ *     assets/voices/ja/（配信中 1.0.0 の声質・トーン・速度に合わせている）
  * 日本語の旧ボイス（edge-tts）はファイルとしては残してあるが、台本からは外した
  * （同じ場面で声が混ざらないように、言語ごとに1系統だけを使う）。
  *
@@ -35,10 +35,10 @@ export const VOICE_SETS = {
 };
 
 /**
- * 日本語の台本（Build 8）。
+ * 日本語の台本（Build 9）。
  *
- * 29本の元音声（うち重複3本）から、意味で振り分けたもの。両方のキャラで使えるセリフは、
- * usagiro 用（やや高め・元気）と pokomaru 用（丸いタヌキ声）の2種類を加工してある。
+ * ウサギロー: Build 8 で作った31本（音声は 1.0.0 の高さ・速さに作り直した）。
+ * ポコ丸: トモアキさんが新しく用意した男性音声17本から、意味で振り分けた12本。
  *   start  … ステージ開始のひと声
  *   tap    … 木槌で叩くとき
  *   clear  … 捕まえた（勝利）
@@ -48,6 +48,8 @@ export const VOICE_SETS = {
  *   panic  … 追い詰められて焦ったとき
  *   caught … 捕まったとき
  *   escape … 逃げ切ったとき
+ * ポコ丸のキーは Build 8 までの taunt4〜7 などと混ざらないよう b9 を付けている
+ * （1.0.0 の基準音声 pokomaru-taunt1.mp3 などを上書きしないため）。
  */
 export const VOICE_SETS_JA = {
   usagiro: {
@@ -63,11 +65,11 @@ export const VOICE_SETS_JA = {
     fail: ["fail3", "fail4", "fail5", "fail6", "fail7", "fail8", "fail9", "fail10"],
   },
   pokomaru: {
-    start: ["taunt4", "taunt5"],
-    taunt: ["taunt4", "taunt5", "taunt6", "taunt7"],
-    panic: ["panic4", "panic5", "panic6", "panic7", "panic8"],
-    caught: ["caught3", "caught4"],
-    escape: ["escape3", "escape4"],
+    start: ["b9start1", "b9start2"],
+    taunt: ["b9taunt1", "b9taunt2", "b9taunt3"],
+    panic: ["b9panic1", "b9panic2", "b9panic3"],
+    caught: ["b9caught1", "b9caught2"],
+    escape: ["b9escape1", "b9escape2"],
   },
 };
 

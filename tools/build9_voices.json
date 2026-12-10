@@ -1,0 +1,387 @@
+{
+  "comment": "Build 9 のセリフ台本。ウサギローは Build 8 の元音声31本（assets/voices-src/build8/）、ポコ丸はトモアキさんが新しく送った男性音声（assets/voices-src/build9/、17本のうち重複2本を除く16本から使う12本）を tools/build9_voices.py が ffmpeg で加工し、assets/voices/ja/<who>-<key>.mp3 を作る。元音声は1本ごとに高さがばらばら（実測 157〜727Hz）なので、1本ずつ配信中 1.0.0 の中央値（ウサギロー320Hz・ポコ丸150Hz）へ寄せ、出来上がった音を測って目標に届くまで微調整する。reference は配信中 1.0.0 の基準音声（assets/voices/ja/<who>-<key>.mp3）。",
+  "chains": {
+    "usagiro": {
+      "desc": "ウサギロー: 1.0.0（実測 中央値318Hz）に合わせる。1本ごとに320Hzへ寄せる（0.42〜1.65倍の範囲）・テンポ1.18・300Hz持ち上げ・2.4kHz以上を抑えて歯擦音を丸める・喋り部分 -15dBFS",
+      "pitch": 0.8,
+      "tempo": 1.18,
+      "formant": "preserved",
+      "target_f0": 320.0,
+      "pitch_min": 0.42,
+      "pitch_max": 1.65,
+      "filters": "highpass=f=100,lowshelf=f=300:g=3,highshelf=f=2400:g=-5,lowpass=f=3200,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=120:makeup=2",
+      "target_rms": -15.0
+    },
+    "pokomaru": {
+      "desc": "ポコ丸: 1.0.0（実測 中央値154Hz）に合わせる。1本ごとに150Hzへ寄せる（0.40〜1.00倍の範囲）・テンポ1.20・300Hz持ち上げ・2.4kHz以上を抑える・喋り部分 -16.5dBFS",
+      "pitch": 0.85,
+      "tempo": 1.2,
+      "formant": "preserved",
+      "target_f0": 150.0,
+      "pitch_min": 0.4,
+      "pitch_max": 1.0,
+      "filters": "highpass=f=70,lowshelf=f=300:g=3,highshelf=f=2400:g=-4,lowpass=f=3000,acompressor=threshold=-18dB:ratio=3:attack=8:release=160:makeup=3",
+      "target_rms": -16.5
+    }
+  },
+  "usagiro": {
+    "source_dir": "assets/voices-src/build8",
+    "out_dir": "assets/voices/ja",
+    "lines": [
+      {
+        "id": "01-atatte",
+        "text": "当たって！",
+        "situation": "木槌で叩く（攻撃）",
+        "source": "01-atatte.mp3",
+        "key": "tap3"
+      },
+      {
+        "id": "02-tou",
+        "text": "とう！",
+        "situation": "木槌で叩く（気合）",
+        "source": "02-tou.mp3",
+        "key": "tap4"
+      },
+      {
+        "id": "03-kussu",
+        "text": "くっ、こんなはずでは……",
+        "situation": "敗北（ウサギロー）／追い詰められ（ポコ丸）",
+        "source": "03-kussu.mp3",
+        "key": "fail3"
+      },
+      {
+        "id": "05-yarujanai",
+        "text": "やるじゃないか！",
+        "situation": "勝利（ウサギロー）／捕獲された（ポコ丸）",
+        "source": "05-yarujanai.mp3",
+        "key": "clear4"
+      },
+      {
+        "id": "06-zettai",
+        "text": "絶対泣かせちゃうもんね！",
+        "situation": "開始の意気込み（ウサギロー）",
+        "source": "06-zettai.mp3",
+        "key": "start3"
+      },
+      {
+        "id": "08-yatta",
+        "text": "やった！",
+        "situation": "勝利（ウサギロー）",
+        "source": "08-yatta.mp3",
+        "key": "clear3"
+      },
+      {
+        "id": "09-chikusho",
+        "text": "ちくしょー、覚えてろよぉ！",
+        "situation": "逃走（ポコ丸）／敗北（ウサギロー）",
+        "source": "09-chikusho.mp3",
+        "key": "fail4"
+      },
+      {
+        "id": "10-sokodesu",
+        "text": "そこです！",
+        "situation": "木槌で叩く（攻撃）",
+        "source": "10-sokodesu.mp3",
+        "key": "tap6"
+      },
+      {
+        "id": "11-amai",
+        "text": "甘い！",
+        "situation": "挑発（ポコ丸）／木槌で叩く（ウサギロー）",
+        "source": "11-amai.mp3",
+        "key": "tap7"
+      },
+      {
+        "id": "12-kokoda",
+        "text": "ここだ！",
+        "situation": "木槌で叩く（攻撃）",
+        "source": "12-kokoda.mp3",
+        "key": "tap5"
+      },
+      {
+        "id": "13-reisei",
+        "text": "もっと冷静になることです",
+        "situation": "開始の冷静なツッコミ（ウサギロー）",
+        "source": "13-reisei.mp3",
+        "key": "start4"
+      },
+      {
+        "id": "14-sukiari",
+        "text": "スキあり！",
+        "situation": "逃走（ポコ丸）／木槌で叩く（ウサギロー）",
+        "source": "14-sukiari.mp3",
+        "key": "tap8"
+      },
+      {
+        "id": "16-atari",
+        "text": "当ったり～",
+        "situation": "命中・捕獲（ウサギローの勝利）",
+        "source": "16-atari.mp3",
+        "key": "clear5"
+      },
+      {
+        "id": "17-zannen",
+        "text": "残念でした",
+        "situation": "外れ（ウサギローの敗北）／挑発（ポコ丸）",
+        "source": "17-zannen.mp3",
+        "key": "fail5"
+      },
+      {
+        "id": "18-don",
+        "text": "ドン！",
+        "situation": "木槌で叩く（攻撃）",
+        "source": "18-don.mp3",
+        "key": "tap9"
+      },
+      {
+        "id": "19-hajime",
+        "text": "始め",
+        "situation": "ゲーム開始",
+        "source": "19-hajime.mp3",
+        "key": "start7"
+      },
+      {
+        "id": "21-hazure",
+        "text": "はずれ～",
+        "situation": "外れ（ウサギローの敗北）／挑発（ポコ丸）",
+        "source": "21-hazure.mp3",
+        "key": "fail6"
+      },
+      {
+        "id": "22-yooi",
+        "text": "よぉーい…",
+        "situation": "ゲーム開始",
+        "source": "22-yooi.mp3",
+        "key": "start5"
+      },
+      {
+        "id": "24-oarari",
+        "text": "大当たり～",
+        "situation": "命中・捕獲（ウサギローの勝利）",
+        "source": "24-oarari.mp3",
+        "key": "clear6"
+      },
+      {
+        "id": "25-atochotto",
+        "text": "あとちょっとだったね",
+        "situation": "惜しい（ウサギローの敗北）",
+        "source": "25-atochotto.mp3",
+        "key": "fail7"
+      },
+      {
+        "id": "26-oshii",
+        "text": "惜っしーい",
+        "situation": "惜しい（ウサギローの敗北）",
+        "source": "26-oshii.mp3",
+        "key": "fail8"
+      },
+      {
+        "id": "27-hajimaruyo",
+        "text": "始まるよ～",
+        "situation": "ゲーム開始",
+        "source": "27-hajimaruyo.mp3",
+        "key": "start6"
+      },
+      {
+        "id": "29-start",
+        "text": "スタート",
+        "situation": "ゲーム開始",
+        "source": "29-start.mp3",
+        "key": "start8"
+      },
+      {
+        "id": "30-yattaa",
+        "text": "やったーー！",
+        "situation": "勝利（ウサギロー）",
+        "source": "30-yattaa.mp3",
+        "key": "clear7"
+      },
+      {
+        "id": "31-hirameita",
+        "text": "ひらめいた！",
+        "situation": "ヒント",
+        "source": "31-hirameita.mp3",
+        "key": "hint3"
+      },
+      {
+        "id": "33-hintdayo",
+        "text": "ヒントだよ",
+        "situation": "ヒント",
+        "source": "33-hintdayo.mp3",
+        "key": "hint1"
+      },
+      {
+        "id": "34-nandeyanen",
+        "text": "なんでやねん！",
+        "situation": "叩きのツッコミ（ウサギロー）／追い詰められ（ポコ丸）",
+        "source": "34-nandeyanen.mp3",
+        "key": "tap10"
+      },
+      {
+        "id": "35-shock",
+        "text": "ショックー…",
+        "situation": "失敗（ウサギロー）",
+        "source": "35-shock.mp3",
+        "key": "fail9"
+      },
+      {
+        "id": "36-hintdesu",
+        "text": "ヒントです",
+        "situation": "ヒント",
+        "source": "36-hintdesu.mp3",
+        "key": "hint2"
+      },
+      {
+        "id": "37-sonnaa",
+        "text": "そんなあー",
+        "situation": "失敗（ウサギロー）",
+        "source": "37-sonnaa.mp3",
+        "key": "fail10"
+      },
+      {
+        "id": "38-pinpon",
+        "text": "ぴんぽんぴんぽん",
+        "situation": "正解・捕獲（ウサギロー）",
+        "source": "38-pinpon.mp3",
+        "key": "clear8"
+      }
+    ]
+  },
+  "pokomaru": {
+    "source_dir": "assets/voices-src/build9",
+    "out_dir": "assets/voices/ja",
+    "lines": [
+      {
+        "id": "02-oaisou",
+        "text": "お相手しましょう",
+        "situation": "開始のあいさつ",
+        "key": "b9start1",
+        "source": "02-oaisou.mp3"
+      },
+      {
+        "id": "13-yoroshiku",
+        "text": "よろしくお願いします",
+        "situation": "開始のあいさつ",
+        "key": "b9start2",
+        "source": "13-yoroshiku.mp3"
+      },
+      {
+        "id": "16-amai",
+        "text": "甘い！",
+        "situation": "挑発",
+        "key": "b9taunt1",
+        "source": "16-amai.mp3"
+      },
+      {
+        "id": "09-madamada",
+        "text": "まだまだ！",
+        "situation": "挑発",
+        "key": "b9taunt2",
+        "source": "09-madamada.mp3"
+      },
+      {
+        "id": "15-tekagen",
+        "text": "手加減せんかい！",
+        "situation": "挑発",
+        "key": "b9taunt3",
+        "source": "15-tekagen.mp3"
+      },
+      {
+        "id": "01-utta",
+        "text": "うっ！",
+        "situation": "追い詰められ",
+        "key": "b9panic1",
+        "source": "01-utta.mp3"
+      },
+      {
+        "id": "05-kyoteki",
+        "text": "これは強敵だな…！",
+        "situation": "追い詰められ",
+        "key": "b9panic2",
+        "source": "05-kyoteki.mp3"
+      },
+      {
+        "id": "10-reisei",
+        "text": "もっと冷静になることです",
+        "situation": "追い詰められ",
+        "key": "b9panic3",
+        "source": "10-reisei.mp3"
+      },
+      {
+        "id": "04-kussu",
+        "text": "くっ、こんなはずでは……",
+        "situation": "捕まった",
+        "key": "b9caught1",
+        "source": "04-kussu.mp3"
+      },
+      {
+        "id": "03-karada",
+        "text": "か、体がいうことを…",
+        "situation": "捕まった",
+        "key": "b9caught2",
+        "source": "03-karada.mp3"
+      },
+      {
+        "id": "11-yatta",
+        "text": "やった！",
+        "situation": "逃げ切った",
+        "key": "b9escape1",
+        "source": "11-yatta.mp3"
+      },
+      {
+        "id": "12-yarujanai",
+        "text": "やるじゃないか！",
+        "situation": "逃げ切った",
+        "key": "b9escape2",
+        "source": "12-yarujanai.mp3"
+      }
+    ]
+  },
+  "stock": [
+    {
+      "id": "06-soko",
+      "text": "そこ！",
+      "use": "他作の戦闘ボイス用ストック（今回は使わない）"
+    },
+    {
+      "id": "07-sorya",
+      "text": "そりゃ！",
+      "use": "他作の戦闘ボイス用ストック（今回は使わない）"
+    },
+    {
+      "id": "08-taa",
+      "text": "たあ！",
+      "use": "他作の戦闘ボイス用ストック（今回は使わない）"
+    },
+    {
+      "id": "17-kakugo",
+      "text": "覚悟を…決めましょう",
+      "use": "他作の対決前ボイス用ストック（今回は使わない）"
+    }
+  ],
+  "reference": {
+    "usagiro": [
+      "start1",
+      "start2",
+      "tap1",
+      "tap2",
+      "clear1",
+      "clear2",
+      "fail1",
+      "fail2"
+    ],
+    "pokomaru": [
+      "taunt0",
+      "taunt1",
+      "taunt2",
+      "taunt3",
+      "panic1",
+      "panic2",
+      "panic3",
+      "caught1",
+      "caught2",
+      "escape1",
+      "escape2"
+    ]
+  }
+}

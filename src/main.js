@@ -52,7 +52,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const VERSION = "1.0.1";
-const BUILD = 8;
+const BUILD = 9;
 
 const app = {
   screen: "opening",
@@ -188,10 +188,12 @@ function clearLater() {
 const voiceState = { lastAt: new Map() };
 
 /**
- * 声を鳴らす。
+ * 声を鳴らす（ウサギロー側）。
  * - Build 4 から声は1本ずつ（audio.js の掛け合いキューが排他する）
  * - throttle: 同じ場面の声を続けて鳴らさない（語尾が切れないように）
  * - delay: 掛け合いの間合い（前の声が終わったあとに鳴る）
+ * - preempt: いま鳴っている声を切ってでも、すぐ鳴らす（Build 9）
+ * @returns 鳴らした（予約した）声。throttle で見送ったときは null
  */
 function speak(who, situation, opts = {}) {
   try {
@@ -200,12 +202,10 @@ function speak(who, situation, opts = {}) {
     const key = `${who}:${situation}`;
     const delay = opts.delay || 0;
     const throttle = opts.throttle || 0;
-    if (!delay && throttle && Date.now() - (voiceState.lastAt.get(key) || 0) < throttle) return v;
+    if (!delay && throttle && Date.now() - (voiceState.lastAt.get(key) || 0) < throttle) return null;
     voiceState.lastAt.set(key, Date.now());
-    // 決着・ヒントのひと声は、鳴っている途中のセリフより優先する（待ち行列の間引きで消えないように）
-    if (opts.preempt) stopVoice();
-    if (delay) later(() => playClip(v.url, { who }), delay);
-    else playClip(v.url, { who });
+    // preempt は playClip 側で「鳴らす瞬間」に効かせる（delay 付きの掛け合いを先に切らない）
+    playClip(v.url, { who, delay, preempt: !!opts.preempt });
     return v;
   } catch {
     return null;
@@ -717,15 +717,19 @@ const NOTE_KEY_FOR_VOICE = {
   caught2: "note.caught2",
   escape1: "note.escape1",
   escape2: "note.escape2",
-  // Build 8: 日本語の書き下ろしセリフ（吹き出しの文字は、鳴らす声と同じセリフ）
-  taunt4: "note.taunt4",
-  taunt5: "note.taunt5",
-  panic4: "note.panic4",
-  panic5: "note.panic5",
-  caught3: "note.caught3",
-  caught4: "note.caught4",
-  escape3: "note.escape3",
-  escape4: "note.escape4",
+  // Build 9: ポコ丸の新しい男性音声（吹き出しの文字は、鳴らす声と同じセリフ）
+  b9start1: "note.b9start1",
+  b9start2: "note.b9start2",
+  b9taunt1: "note.b9taunt1",
+  b9taunt2: "note.b9taunt2",
+  b9taunt3: "note.b9taunt3",
+  b9panic1: "note.b9panic1",
+  b9panic2: "note.b9panic2",
+  b9panic3: "note.b9panic3",
+  b9caught1: "note.b9caught1",
+  b9caught2: "note.b9caught2",
+  b9escape1: "note.b9escape1",
+  b9escape2: "note.b9escape2",
 };
 
 function setNote(key, mood = "") {
@@ -746,27 +750,32 @@ function setNote(key, mood = "") {
   }
 }
 
-/** ポコ丸がしゃべる（吹き出し＋ボイス）。situation: start / taunt / panic / caught / escape */
+/** ポコ丸がしゃべる（吹き出し＋ボイス）。situation: start / taunt / panic / caught / escape
+ *  Build 9: 吹き出しは「声が実際に鳴り始めた瞬間」に出す（文字だけ先に切り替わって
+ *  声が1〜2秒遅れて聞こえる、というズレをなくす）。
+ *  preempt: いま鳴っている声を切ってでも、すぐ鳴らす。
+ */
 function tanukiSpeak(situation, mood = "", opts = {}) {
-  // Build 8: 決着の場面（逃げ切った・捕まった）は、前のセリフを切ってでも先に鳴らす
-  if (opts.preempt) stopVoice();
   const v = voiceFor(app.lang, "pokomaru", situation);
-  const delay = opts.delay || 0;
-  if (delay) {
-    later(() => setNote((v && NOTE_KEY_FOR_VOICE[v.key]) || "note.start", mood), delay);
-  } else {
-    setNote((v && NOTE_KEY_FOR_VOICE[v.key]) || "note.start", mood);
+  const noteKey = (v && NOTE_KEY_FOR_VOICE[v.key]) || "note.start";
+  if (!v) {
+    if (opts.delay) later(() => setNote(noteKey, mood), opts.delay);
+    else setNote(noteKey, mood);
+    return;
   }
-  if (v) {
-    if (delay) later(() => playClip(v.url, { who: "pokomaru" }), delay);
-    else playClip(v.url, { who: "pokomaru" });
-  }
+  playClip(v.url, {
+    who: "pokomaru",
+    delay: opts.delay || 0,
+    preempt: !!opts.preempt,
+    onStart: () => setNote(noteKey, mood),
+  });
 }
 
-function reactNote(game) {
+/** タップへの反応。immediate のときは、いま鳴っている声を切ってすぐ返す */
+function reactNote(game, reactionOpts = {}) {
   const opts = bits(tanukiOptionsMask(game.state.traps, game.state.pos, game.geom)).length;
-  if (opts <= 2) tanukiSpeak("panic", "panic");
-  else tanukiSpeak("taunt");
+  if (opts <= 2) tanukiSpeak("panic", "panic", { preempt: !!reactionOpts.immediate });
+  else tanukiSpeak("taunt", "", { preempt: !!reactionOpts.immediate });
 }
 
 /* ---------------- タイトル ---------------- */
@@ -1039,7 +1048,10 @@ function tapCell(i) {
   try {
     clearHint();
     usagiroSwing(i);
-    speak("usagiro", "tap", { throttle: 1700 });
+    // Build 9: 木槌の声はタップと同時（前のセリフの終わりを待たない）。
+    // 鳴らせたときは、ポコ丸の反応はそのあとに続ける（掛け合い）。
+    // throttle で見送ったときは、反応をすぐ鳴らす。
+    const swung = speak("usagiro", "tap", { throttle: 1700, preempt: true });
     const result = game.play(i);
     if (!result) return false;
     sfx.flip();
@@ -1075,23 +1087,25 @@ function tapCell(i) {
       if (epoch !== app.epoch || seq !== tapSeq) return;
       if (tanuki) tanuki.classList.remove("sweating", "wobble");
     }, 380);
-    reactNote(game);
 
-    if (s.mode === "ta") {
-      if (result.outOfMoves) {
+    if (result.outOfMoves) {
+      // 決着（逃げられた）は、反応のセリフより優先する
+      if (s.mode === "ta") {
         haptics.warning();
         sfx.fail();
         taPenalty();
+      } else {
+        tanukiSpeak("escape", "panic", { preempt: true });
+        speak("usagiro", "fail", { delay: 620 });
+        haptics.warning();
+        sfx.fail();
+        later(() => {
+          if (epoch !== app.epoch || seq !== tapSeq) return;
+          showFail(game);
+        }, 240);
       }
-    } else if (result.outOfMoves) {
-      tanukiSpeak("escape", "panic", { preempt: true });
-      speak("usagiro", "fail", { delay: 620 });
-      haptics.warning();
-      sfx.fail();
-      later(() => {
-        if (epoch !== app.epoch || seq !== tapSeq) return;
-        showFail(game);
-      }, 240);
+    } else {
+      reactNote(game, { immediate: !swung });
     }
     return true;
   } catch (e) {

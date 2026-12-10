@@ -302,5 +302,5 @@ test("回帰: フリーズ防止（nav/オーバーレイ/見張り番）と声�
   assert.match(main, /setInterval\(\(\) => \{[\s\S]*?1200\);/);
   const audio = read("src/audio.js");
   assert.match(audio, /const VOICE_GAP_MS = 150;/);
-  assert.match(audio, /pendingVoice = \{ url, who, volume \}/);
+  assert.match(audio, /pendingVoice = \{ url, who, volume, onStart: opts\.onStart \}/);
 });

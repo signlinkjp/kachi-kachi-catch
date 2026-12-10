@@ -53,6 +53,7 @@ let voiceTimer = null; // 次の声までの待ち
 let pendingVoice = null; // 次に鳴らす声（最新の1本だけ）
 let voiceEpoch = 0; // stopVoice のたびに増える（古い待ちを無効化）
 let currentVoice = null; // 再生中の {who, url, startedAt, ms}
+let lastVoiceAt = 0; // 実際に鳴り始めた時刻（ミリ秒）
 
 function activeVoiceCount() {
   return voiceNodes.size + voiceAudios.size;
@@ -98,6 +99,7 @@ export function audioDebug() {
     voiceBusy,
     voiceQueued: pendingVoice ? 1 : 0,
     voiceCurrent: currentVoice ? { who: currentVoice.who, url: currentVoice.url } : null,
+    lastVoiceAt,
     clips: clipCache.size,
   };
 }
@@ -454,7 +456,7 @@ async function nativePlayVoice(url, who, volume) {
 }
 
 /** Web Audio で鳴らす（ブラウザ・開発用）。鳴らせたら長さ(ms)、だめなら 0 */
-async function webPlayVoice(url, who, volume) {
+async function webPlayVoice(url, who, volume, epoch) {
   if (!ctx) build();
   if (!ctx) return 0;
   if (audioState() !== "running") {
@@ -468,6 +470,7 @@ async function webPlayVoice(url, who, volume) {
   }
   const c = ctx;
   if (!c || audioState() !== "running") return 0;
+  if (epoch !== voiceEpoch) return 0; // 読み込みの途中で次の声に割り込まれた
   const id = generation + "|" + url;
   let buffer = clipCache.get(id);
   if (!buffer) {
@@ -484,6 +487,8 @@ async function webPlayVoice(url, who, volume) {
     }
     clipCache.set(id, buffer);
   }
+  // ここまで待つ間に割り込まれていたら、古い声は鳴らさない（2人同時を防ぐ）
+  if (epoch !== voiceEpoch) return 0;
   // 同時に2本鳴らないよう、キュー側で1本ずつしか呼ばない（ここでは止めない）
   const src = c.createBufferSource();
   src.buffer = buffer;
@@ -543,11 +548,25 @@ function ellisten(el, who) {
 
 /** 1本だけ鳴らす（キューから呼ばれる）。鳴らせたら長さ(ms)、だめなら 0 */
 async function playOneVoice(url, who, volume) {
+  const epoch = voiceEpoch;
   try {
     const nativeMs = await nativePlayVoice(url, who, volume);
-    if (nativeMs) return nativeMs;
-    const webMs = await webPlayVoice(url, who, volume);
+    if (nativeMs) {
+      // ネイティブの呼び出しの間に次の声が割り込んでいたら、古い声は止める
+      if (epoch !== voiceEpoch) {
+        const native = nativeAudio();
+        if (native) {
+          try {
+            native.stopVoice({ who });
+          } catch {}
+        }
+        return 0;
+      }
+      return nativeMs;
+    }
+    const webMs = await webPlayVoice(url, who, volume, epoch);
     if (webMs) return webMs;
+    if (epoch !== voiceEpoch) return 0;
     return htmlPlayVoice(url, who, volume);
   } catch (e) {
     lastVoiceError = String(e);
@@ -555,9 +574,14 @@ async function playOneVoice(url, who, volume) {
   }
 }
 
-/** 待機中の声を最新の1本に置き換えて、空いていれば鳴らし始める */
-function enqueueVoice(url, who, volume) {
-  pendingVoice = { url, who, volume }; // 連打時は古い待機分を間引く
+/**
+ * 待機中の声を最新の1本に置き換えて、空いていれば鳴らし始める。
+ * preempt のときは、いま鳴っている声と待機を捨ててから（＝古いセリフの終わりを
+ * 1〜2秒待たずに）すぐ鳴らし始める。
+ */
+function enqueueVoice(url, who, volume, opts = {}) {
+  if (opts.preempt) stopVoice();
+  pendingVoice = { url, who, volume, onStart: opts.onStart }; // 連打時は古い待機分を間引く
   pumpVoice();
 }
 
@@ -569,6 +593,13 @@ function pumpVoice() {
   const epoch = voiceEpoch;
   const startedAt = Date.now();
   currentVoice = { who: item.who, url: item.url, startedAt, ms: 0 };
+  // 吹き出しなどは「実際に鳴り始める瞬間」に合わせる（文字だけ先に出ない）
+  if (typeof item.onStart === "function") {
+    try {
+      item.onStart();
+    } catch {}
+  }
+  lastVoiceAt = startedAt;
   Promise.resolve(playOneVoice(item.url, item.who, item.volume))
     .then((ms) => scheduleNextVoice(epoch, startedAt, ms))
     .catch(() => {
@@ -615,14 +646,19 @@ export async function playClip(url, opts = {}) {
   const who = opts.who || "voice";
   const volume = opts.volume == null ? 1 : opts.volume;
   const delay = opts.delay || 0;
+  const pass = { preempt: !!opts.preempt, onStart: opts.onStart };
   if (delay > 0) {
+    // 予約した声は、その間にステージが変わった／別の声が割り込んだら捨てる
+    // （前のステージのセリフが後から鳴る、を防ぐ）
+    const scheduled = voiceEpoch;
     setTimeout(() => {
       if (store.settings.voice === false) return;
-      enqueueVoice(url, who, volume);
+      if (scheduled !== voiceEpoch) return;
+      enqueueVoice(url, who, volume, pass);
     }, delay);
     return true;
   }
-  enqueueVoice(url, who, volume);
+  enqueueVoice(url, who, volume, pass);
   return true;
 }
 

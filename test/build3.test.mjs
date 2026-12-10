@@ -79,10 +79,10 @@ test("入力: 見張り番（固まった見た目を戻す）と復帰の後始
 test("声: 言語ごとのファイルを全部そろえて先読みできる", () => {
   const ja = allVoiceUrls("ja");
   const en = allVoiceUrls("en");
-  // Build 8: 日本語は書き下ろしセリフ44本に置き換わった（英語は従来の19本のまま）
-  assert.equal(ja.length, 44);
+  // Build 9: 日本語は書き下ろしセリフ43本（ウサギロー31＋ポコ丸12。英語は従来の19本のまま）
+  assert.equal(ja.length, 43);
   assert.equal(en.length, 19);
-  assert.equal(new Set(ja).size, 44);
+  assert.equal(new Set(ja).size, 43);
   // ほかの言語は英語の声
   assert.deepEqual(allVoiceUrls("ko"), en);
   for (const url of ja.concat(en)) {
@@ -134,7 +134,7 @@ test("声: iOS 側に AVAudioPlayer の再生・停止・先読みがある", ()
 test("声: タップの声は間引く／掛け合いは audio.js のキューが排他する", () => {
   const main = read("src/main.js");
   const audio = read("src/audio.js");
-  assert.match(main, /speak\("usagiro", "tap", \{ throttle: \d+ \}\)/);
+  assert.match(main, /speak\("usagiro", "tap", \{ throttle: \d+, preempt: true \}\)/);
   assert.match(main, /tanukiSpeak\("caught", "happy", \{ delay: \d+ \}\)/);
   assert.match(audio, /VOICE_GAP_MS/);
   assert.match(audio, /pendingVoice/);

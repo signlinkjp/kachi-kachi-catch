@@ -75,7 +75,7 @@ test("声: 1本ずつ鳴らすキュー（排他・0.15秒あけ・連打は最�
   // 前の声が終わってから次（間隔は 0.15 秒）
   assert.match(audio, /const VOICE_GAP_MS = 150;/);
   // 待機は常に最新の1本（古い待機は間引く）
-  assert.match(audio, /pendingVoice = \{ url, who, volume \}/);
+  assert.match(audio, /pendingVoice = \{ url, who, volume, onStart: opts\.onStart \}/);
   assert.match(audio, /function pumpVoice\(\)/);
   assert.match(audio, /function scheduleNextVoice\(/);
   // 鳴り終わりが報告より長引いたら、実際に終わるまで待つ（重ねない）
