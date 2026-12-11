@@ -108,7 +108,7 @@ const waitCard = (page, ms = 5000) =>
   const v = await page.evaluate(() => window.kachi.version);
   check("Build 3 以降として起動する", v.build >= 3, JSON.stringify(v));
   const ver = await page.evaluate(() => document.querySelector("#version-line").textContent);
-  check("設定画面の版が 1.0.1 (ビルド番号)", /1\.0\.1 \(\d+\)/.test(ver), ver);
+  check("設定画面の版が 1.0.2 (ビルド番号)", /1\.0\.2 \(\d+\)/.test(ver), ver);
   await ctx.close();
 }
 

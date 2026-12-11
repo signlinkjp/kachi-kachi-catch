@@ -1,6 +1,6 @@
 {
   "name": "kachi-kachi-catch",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "build": 11,
   "private": true,
   "type": "module",

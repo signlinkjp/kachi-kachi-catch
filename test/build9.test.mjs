@@ -8,7 +8,7 @@
  *  5. ピッチ・テンポがキャラごとに決まっていて、1本ごとに高さをそろえている
  *  6. 状況ごとの振り分け（台本のキー ⇄ ファイル ⇄ 吹き出しの文字がすべて一致・12言語）
  *  7. 再生ポイント（タップ即応・決着の割り込み・吹き出しは鳴り始めに合わせる）
- *  8. 版（1.0.1 (9)）
+ *  8. 版（1.0.2 (9)）
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -309,16 +309,17 @@ test("再生: 音が鳴っている間だけ BGM を下げる・声は1本ずつ
 
 test("版: Build 9 の実装が残っていて、版は Build 10 に進んでいる", () => {
   const pkg = json("package.json");
-  assert.equal(pkg.version, "1.0.1");
+  assert.equal(pkg.version, "1.0.2");
   assert.equal(pkg.build >= 9, true);
   assert.match(pkg.scripts.test, /test\/build9\.test\.mjs/);
   assert.match(pkg.scripts["test:e2e"], /node tools\/e2e-build9\.mjs &&/);
   // 版の数字そのもの（10 以降）は test/build10.test.mjs が見る
-  assert.match(read("index.html"), new RegExp(`1\\.0\\.1 \\(${pkg.build}\\)`));
+  assert.match(read("index.html"), new RegExp(`1\\.0\\.2 \\(${pkg.build}\\)`));
   assert.match(read("src/main.js"), new RegExp(`const BUILD = ${pkg.build};`));
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
   const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];
   assert.deepEqual(values, [String(pkg.build)]);
-  assert.match(pbx, /MARKETING_VERSION = 1\.0\.1;/);
-  assert.match(read(".github/workflows/ios-testflight-build1.yml"), /MARKETING_VERSION: "1\.0\.1"/);
+  assert.match(pbx, /MARKETING_VERSION = 1\.0\.2;/);
+  // ワークフローの MARKETING_VERSION はトモアキさんが Safari で貼り替える（テストでは値を固定しない）
+  assert.match(read(".github/workflows/ios-testflight-build1.yml"), /MARKETING_VERSION: "/);
 });

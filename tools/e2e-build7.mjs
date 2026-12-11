@@ -5,7 +5,7 @@
  *   KACHI_SHOTS=/workspace/downloads/kachi-2d-anim-preview node tools/e2e-build7.mjs
  *
  * 見るもの:
- *   1. Build 7 として起動（1.0.1 (7)）・ページエラー0
+ *   1. Build 7 として起動（1.0.2 (7)）・ページエラー0
  *   2. ホーム: 2人が別々に生きている（clip-path の2層・呼吸・タップで弾む）
  *   3. 盤上: ポコ丸の呼吸 → 木槌の振りかぶり → ドン → 捕獲（アミ・星・暴れ）
  *   4. 移動のあるステージ: 跳ね・着地・焦り
@@ -105,12 +105,12 @@ const animNames = (page) =>
 {
   const { ctx, page, errors } = await newPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 7 以降として起動する（1.0.1 (7+)）", version.marketing === "1.0.1" && version.build >= 7, JSON.stringify(version));
+  check("Build 7 以降として起動する（1.0.2 (7+)）", version.marketing === "1.0.2" && version.build >= 7, JSON.stringify(version));
   const settings = await page.evaluate(() => {
     window.kachi.showSettings();
     return document.querySelector("#version-line").textContent.trim();
   });
-  check("設定画面の版表記が 1.0.1 (ビルド番号)", /1\.0\.1 \(\d+\)/.test(settings), settings);
+  check("設定画面の版表記が 1.0.2 (ビルド番号)", /1\.0\.2 \(\d+\)/.test(settings), settings);
   check("ホームが 390×844 でエラー0で開く", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }

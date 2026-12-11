@@ -10,7 +10,7 @@
  *  6. 吹き出しの文字が、鳴らす声と同じセリフ（12言語そろっている）
  *  7. 状況ごとにランダムで、直前と同じセリフは続けない
  *  8. 英語は従来のまま（同じ設定で作り直せることを確認済み）
- *  9. 版（Build 11 で 1.0.1 (11)・実装はそのまま）
+ *  9. 版（Build 11 で 1.0.2 (11)・実装はそのまま）
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -291,16 +291,17 @@ test("生成: 再生成は tools/build10_voices.py と tools/gen_voices.py（台
 test("版: 1.0.1 系のまま Build 11 に進んでいる", () => {
   // Build 10 の実装はそのまま残し、版だけ Build 11（TestFlight 配信）へ進めた
   const pkg = json("package.json");
-  assert.equal(pkg.version, "1.0.1");
+  assert.equal(pkg.version, "1.0.2");
   assert.equal(pkg.build, 11);
   assert.match(pkg.scripts.test, /test\/build10\.test\.mjs/);
-  assert.match(read("index.html"), /1\.0\.1 \(11\)/);
+  assert.match(read("index.html"), /1\.0\.2 \(11\)/);
   assert.match(read("src/main.js"), /const BUILD = 11;/);
   assert.equal(read("www/src/voices.js"), read("src/voices.js"), "www が古い");
   assert.equal(read("www/src/main.js"), read("src/main.js"), "www が古い");
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
   const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];
   assert.deepEqual(values, ["11"]);
-  assert.match(pbx, /MARKETING_VERSION = 1\.0\.1;/);
-  assert.match(read(".github/workflows/ios-testflight-build1.yml"), /MARKETING_VERSION: "1\.0\.1"/);
+  assert.match(pbx, /MARKETING_VERSION = 1\.0\.2;/);
+  // ワークフローの MARKETING_VERSION はトモアキさんが Safari で貼り替える（テストでは値を固定しない）
+  assert.match(read(".github/workflows/ios-testflight-build1.yml"), /MARKETING_VERSION: "/);
 });

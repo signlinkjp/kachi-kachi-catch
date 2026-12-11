@@ -214,10 +214,10 @@ test("性能: フィルタ・毎フレームの再測定を持ち込んでいな
 test("版: 版番号が package.json / index.html / main.js / iOS / www で揃っている", () => {
   const pkg = json("package.json");
   const build = pkg.build;
-  assert.equal(pkg.version, "1.0.1");
+  assert.equal(pkg.version, "1.0.2");
   assert.ok(Number.isInteger(build) && build >= 7, `build ${build}`);
   assert.match(pkg.description, new RegExp(`Build ${build}`));
-  assert.match(read("index.html"), new RegExp(`1\\.0\\.1 \\(${build}\\)`));
+  assert.match(read("index.html"), new RegExp(`1\\.0\\.2 \\(${build}\\)`));
   assert.match(read("src/main.js"), new RegExp(`const BUILD = ${build};`));
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
   const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];

@@ -5,7 +5,7 @@
  *   KACHI_SHOTS=/workspace/downloads/kachi-voice-preview node tools/e2e-build8.mjs
  *
  * 見るもの:
- *   1. Build 8 として起動（1.0.1 (8)）・ページエラー0
+ *   1. Build 8 として起動（1.0.2 (8)）・ページエラー0
  *   2. 日本語の声44本がすべて読める（英語は Build 11 から62本）
  *   3. タイトルで2人をタップ → それぞれの声が鳴る
  *   4. 木槌で叩く → ウサギローの声。状況の候補からランダム（直前と同じにならない）
@@ -146,7 +146,7 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await newPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 8 以降として起動する（1.0.1）", version.marketing === "1.0.1" && version.build >= 8, JSON.stringify(version));
+  check("Build 8 以降として起動する（1.0.1）", version.marketing === "1.0.2" && version.build >= 8, JSON.stringify(version));
 
   const ja = await page.evaluate(async () => {
     const list = window.kachi.voices();

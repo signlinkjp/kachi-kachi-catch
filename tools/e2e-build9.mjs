@@ -5,7 +5,7 @@
  *   KACHI_SHOTS=/workspace/downloads/kachi-b9-shots node tools/e2e-build9.mjs
  *
  * 見るもの（実機フィードバック #62499 の2点）:
- *   1. 起動（1.0.1 (9)）・ページエラー0・日本語の声43本が読める
+ *   1. 起動（1.0.2 (9)）・ページエラー0・日本語の声43本が読める
  *   2. タップの音がすぐ鳴る（開始の掛け合いの途中でも、古いセリフの終わりを待たない）
  *   3. 吹き出しの文字が、声が鳴り始めた瞬間に出る（文字だけ先に出ない）
  *   4. 吹き出しの文字が、鳴っている声のセリフと同じ
@@ -159,7 +159,7 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await openPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 9 以降として起動する（1.0.1）", version.marketing === "1.0.1" && version.build >= 9, JSON.stringify(version));
+  check("Build 9 以降として起動する（1.0.1）", version.marketing === "1.0.2" && version.build >= 9, JSON.stringify(version));
   const ja = await page.evaluate(async () => {
     const list = window.kachi.voices();
     let ok = 0;

@@ -5,7 +5,7 @@
  *   KACHI_SHOTS=/workspace/downloads/kachi-b10-shots node tools/e2e-build10.mjs
  *
  * 見るもの（指示 #63337 = 全セリフを同じ声質にして、状況に合わせてランダムで発動）:
- *   1. 起動（1.0.1 (10)）・ページエラー0・日本語の声62本が読める
+ *   1. 起動（1.0.2 (10)）・ページエラー0・日本語の声62本が読める
  *   2. 場面ごとにランダム（タップ・開始・失敗などで、毎回同じセリフにならない）
  *   3. 1.0.0 のセリフと書き下ろし（b9）が、同じ場面の候補として混ざって鳴る
  *   4. タップの音がすぐ鳴る（開始の掛け合いの途中でも、前のセリフの終わりを待たない）
@@ -158,7 +158,7 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await openPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 11 として起動する（1.0.1 (11)）", version.marketing === "1.0.1" && version.build >= 10, JSON.stringify(version));
+  check("Build 11 として起動する（1.0.2 (11)）", version.marketing === "1.0.2" && version.build >= 10, JSON.stringify(version));
   const ja = await page.evaluate(async () => {
     const list = window.kachi.voices();
     let ok = 0;

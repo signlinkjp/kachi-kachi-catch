@@ -9,7 +9,7 @@
  *  5. 新しく足した43本も、以前の19本と同じ高さ・明るさ・音量に収まっている（実測）
  *  6. 吹き出し（字幕）が、鳴らす英語の声と同じセリフ（日本語以外の言語は英語でそろえる）
  *  7. 場面ごとにランダムで、62本すべてが鳴りうる（直前と同じセリフは続けない）
- *  8. 版は Build 11（1.0.1 (11)）
+ *  8. 版は Build 11（1.0.2 (11)）
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -279,13 +279,13 @@ test("再生: 英語も状況ごとにランダムで、62本すべてが使わ�
 
 /* ---------------- 6. 版・同期・テスト登録 ---------------- */
 
-test("版: Build 11（1.0.1 (11)）として組み込まれている", () => {
+test("版: Build 11（1.0.2 (11)）として組み込まれている", () => {
   const pkg = json("package.json");
-  assert.equal(pkg.version, "1.0.1");
+  assert.equal(pkg.version, "1.0.2");
   assert.equal(pkg.build, 11);
   assert.match(pkg.scripts.test, /test\/build11\.test\.mjs/);
   assert.match(pkg.scripts["test:e2e"], /node tools\/e2e-build11\.mjs/);
-  assert.match(read("index.html"), /1\.0\.1 \(11\)/);
+  assert.match(read("index.html"), /1\.0\.2 \(11\)/);
   assert.match(read("src/main.js"), /const BUILD = 11;/);
 });
 
