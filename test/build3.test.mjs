@@ -79,10 +79,11 @@ test("入力: 見張り番（固まった見た目を戻す）と復帰の後始
 test("声: 言語ごとのファイルを全部そろえて先読みできる", () => {
   const ja = allVoiceUrls("ja");
   const en = allVoiceUrls("en");
-  // Build 10: 日本語は 1.0.0 の19本＋書き下ろし43本＝62本（英語は従来の19本のまま）
+  // Build 10: 日本語は 1.0.0 の19本＋書き下ろし43本＝62本（Build 11 で英語も同じ62本になった）
   assert.equal(ja.length, 62);
-  assert.equal(en.length, 19);
+  assert.equal(en.length, 62);
   assert.equal(new Set(ja).size, 62);
+  assert.equal(new Set(en).size, 62);
   // ほかの言語は英語の声
   assert.deepEqual(allVoiceUrls("ko"), en);
   for (const url of ja.concat(en)) {

@@ -2172,3 +2172,65 @@ const BUILD9 = {
 for (const [code, extra] of Object.entries(BUILD9)) {
   if (STRINGS[code]) Object.assign(STRINGS[code], extra);
 }
+
+/* ============================================================
+   Build 11: 英語を日本語と同じ全62本にした回。
+   ポコ丸の吹き出し（字幕）は、鳴らす声と同じセリフに一字一句そろえる。
+   音声は日本語以外の言語でも英語で鳴るので、吹き出しも英語にする
+   （字幕と声が食い違わないように）。
+   ============================================================ */
+const BUILD11_NOTES = {
+  ja: {
+    "note.start": "つかまえてみなよー！",
+    "note.taunt1": "へへん、まだまだー！",
+    "note.taunt2": "そんな網じゃ捕まらないよ！",
+    "note.taunt3": "ここは安全地帯さ！",
+    "note.panic1": "おっとあぶない！",
+    "note.panic2": "うわっ、せまい！",
+    "note.panic3": "なんでそこに罠が！",
+    "note.caught1": "やられたー！",
+    "note.caught2": "まいりましたー！",
+    "note.escape1": "バイバーイ！",
+    "note.escape2": "逃げ切ったぞー！",
+    "note.b9start1": "お相手しましょう",
+    "note.b9start2": "よろしくお願いします",
+    "note.b9taunt1": "甘い！",
+    "note.b9taunt2": "まだまだ！",
+    "note.b9taunt3": "手加減せんかい！",
+    "note.b9panic1": "うっ！",
+    "note.b9panic2": "これは強敵だな…！",
+    "note.b9panic3": "もっと冷静になることです",
+    "note.b9caught1": "くっ、こんなはずでは……",
+    "note.b9caught2": "か、体がいうことを…",
+    "note.b9escape1": "やった！",
+    "note.b9escape2": "やるじゃないか！",
+  },
+  en: {
+    "note.start": "Try and catch me!",
+    "note.taunt1": "Heh, still not even close!",
+    "note.taunt2": "That net won't catch me!",
+    "note.taunt3": "This is my safe spot!",
+    "note.panic1": "Whoa, that was close!",
+    "note.panic2": "Yikes, it's getting cramped!",
+    "note.panic3": "Why is there a trap there!",
+    "note.caught1": "You got me!",
+    "note.caught2": "I surrender!",
+    "note.escape1": "Bye-bye!",
+    "note.escape2": "I got away!",
+    "note.b9start1": "Shall we get started?",
+    "note.b9start2": "Pleased to meet you.",
+    "note.b9taunt1": "Too easy!",
+    "note.b9taunt2": "Not yet!",
+    "note.b9taunt3": "Go easy on me!",
+    "note.b9panic1": "Oof!",
+    "note.b9panic2": "You're a tough one...!",
+    "note.b9panic3": "You should really calm down.",
+    "note.b9caught1": "Ugh... this can't be happening...",
+    "note.b9caught2": "My... my body won't move...",
+    "note.b9escape1": "Yes!",
+    "note.b9escape2": "Not bad at all!",
+  },
+};
+for (const [code, table] of Object.entries(STRINGS)) {
+  Object.assign(table, code === "ja" ? BUILD11_NOTES.ja : BUILD11_NOTES.en);
+}

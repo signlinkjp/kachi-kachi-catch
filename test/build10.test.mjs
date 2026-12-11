@@ -231,13 +231,45 @@ test("再生: 状況ごとにランダムで、直前と同じセリフは続け
 
 /* ---------------- 6. 英語 ---------------- */
 
-test("英語: 従来の19本のまま。同じ設定で作り直せることも確認済み", () => {
-  assert.equal(voiceSetsFor("en").usagiro.tap.length, 2);
+test("英語: 1.0.0 の19本はそのまま、Build 11 で日本語と同じ62本になった", () => {
+  // Build 11: 場面の振り分けは日本語と同一（英語も start8・tap10・hint3・clear8・fail10 …）
+  assert.deepEqual(voiceSetsFor("en"), VOICE_SETS_JA);
+  assert.equal(voiceSetsFor("en").usagiro.tap.length, 10);
   const en = allVoiceUrls("en");
-  assert.equal(en.length, 19);
+  assert.equal(en.length, 62);
   assert.ok(en.every((u) => u.startsWith("assets/voices/en/")));
-  assert.ok(REPORT.en_check.files === 19, "英語19本を突き合わせている");
+  // Build 10 のときに、英語19本は同じ設定で作り直せること（実測）を確かめている
+  assert.equal(REPORT.en_check.files, 19, "英語19本を突き合わせている");
   assert.ok(REPORT.en_check.worst_corr >= 0.98, `英語の最低の相関 ${REPORT.en_check.worst_corr}`);
+  // 1.0.0 から鳴っている英語19本のセリフは書き換えていない（Build 11 の増築の土台）
+  const EN_1_0_0 = {
+    usagiro: {
+      start1: "Here we go!",
+      start2: "You're not getting away!",
+      tap1: "There you are!",
+      tap2: "How about this!",
+      clear1: "Caught you!",
+      clear2: "We did it!",
+      fail1: "He got away!",
+      fail2: "One more time!",
+    },
+    pokomaru: {
+      taunt0: "Try and catch me!",
+      taunt1: "Heh, still not even close!",
+      taunt2: "That net won't catch me!",
+      taunt3: "This is my safe spot!",
+      panic1: "Whoa, that was close!",
+      panic2: "Yikes, it's getting cramped!",
+      panic3: "Why is there a trap there!",
+      caught1: "You got me!",
+      caught2: "I surrender!",
+      escape1: "Bye-bye!",
+      escape2: "I got away!",
+    },
+  };
+  for (const [who, lines] of Object.entries(EN_1_0_0)) {
+    for (const [key, text] of Object.entries(lines)) assert.equal(SCRIPT.lines.en[who][key], text, `en/${who}/${key}`);
+  }
   // 日本語で鳴らすキーは ja の62本だけ（英語のキーは混ざらない）
   const jaKeys = new Set();
   for (let i = 0; i < 400; i++) jaKeys.add(nextVoiceKey("usagiro", "tap", "ja"));

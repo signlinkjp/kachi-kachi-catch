@@ -1,5 +1,5 @@
 {
-  "comment": "Kachi Kachi Catch のボイス台本（Build 10）。tools/gen_voices.py が edge-tts で assets/voices/{lang}/ に mp3 を作る。Build 10 で 1.0.0 と同じ設定（ウサギロー=明るい女声 +30Hz/+12%、ポコ丸=丸い男声 +8Hz/+8%）のまま、日本語の全62本（1.0.0 の19本＋Build 8/9 の書き下ろし43本）を同じ声質で作り直した。situations は「どの場面でどのセリフを候補にするか」（src/voices.js と一致）。",
+  "comment": "Kachi Kachi Catch のボイス台本（Build 11）。tools/gen_voices.py が edge-tts で assets/voices/{lang}/ に mp3 を作る。日本語は Build 10 で1.0.0 と同じ設定（ウサギロー=Nanami +30Hz/+12%、ポコ丸=Keita +8Hz/+8%）のまま全62本（1.0.0 の19本＋Build 8/9 の書き下ろし43本）を作り直した。Build 11 で英語も同じ62本に揃えた: 声は 1.0.0 から使っている英語のネイティブ（ウサギロー=Ana +30Hz/+12%、ポコ丸=Brian +8Hz/+8%）のままで、日本語の62本と同じ場面・同じ構成のセリフを英語で書き下ろした（43本追加）。situations は「どの場面でどのセリフを候補にするか」（src/voices.js と一致・日本語と英語で同一）。",
   "voices": {
     "ja": {
       "usagiro": {
@@ -120,43 +120,88 @@
       "usagiro": {
         "start": [
           "start1",
-          "start2"
+          "start2",
+          "start3",
+          "start4",
+          "start5",
+          "start6",
+          "start7",
+          "start8"
         ],
         "tap": [
           "tap1",
-          "tap2"
+          "tap2",
+          "tap3",
+          "tap4",
+          "tap5",
+          "tap6",
+          "tap7",
+          "tap8",
+          "tap9",
+          "tap10"
+        ],
+        "hint": [
+          "hint1",
+          "hint2",
+          "hint3"
         ],
         "clear": [
           "clear1",
-          "clear2"
+          "clear2",
+          "clear3",
+          "clear4",
+          "clear5",
+          "clear6",
+          "clear7",
+          "clear8"
         ],
         "fail": [
           "fail1",
-          "fail2"
+          "fail2",
+          "fail3",
+          "fail4",
+          "fail5",
+          "fail6",
+          "fail7",
+          "fail8",
+          "fail9",
+          "fail10"
         ]
       },
       "pokomaru": {
         "start": [
-          "taunt0"
+          "taunt0",
+          "b9start1",
+          "b9start2"
         ],
         "taunt": [
           "taunt0",
           "taunt1",
           "taunt2",
-          "taunt3"
+          "taunt3",
+          "b9taunt1",
+          "b9taunt2",
+          "b9taunt3"
         ],
         "panic": [
           "panic1",
           "panic2",
-          "panic3"
+          "panic3",
+          "b9panic1",
+          "b9panic2",
+          "b9panic3"
         ],
         "caught": [
           "caught1",
-          "caught2"
+          "caught2",
+          "b9caught1",
+          "b9caught2"
         ],
         "escape": [
           "escape1",
-          "escape2"
+          "escape2",
+          "b9escape1",
+          "b9escape2"
         ]
       }
     }
@@ -239,7 +284,38 @@
         "clear1": "Caught you!",
         "clear2": "We did it!",
         "fail1": "He got away!",
-        "fail2": "One more time!"
+        "fail2": "One more time!",
+        "start3": "I'm gonna make you cry for sure!",
+        "start4": "You should really calm down.",
+        "start5": "Ready...",
+        "start6": "Here it comes!",
+        "start7": "Begin!",
+        "start8": "Start!",
+        "tap3": "Hit it!",
+        "tap4": "Hyah!",
+        "tap5": "Right here!",
+        "tap6": "Right there!",
+        "tap7": "Too slow!",
+        "tap8": "Now's my chance!",
+        "tap9": "Wham!",
+        "tap10": "What the heck!",
+        "hint1": "Here's a hint!",
+        "hint2": "A hint for you.",
+        "hint3": "I've got it!",
+        "clear3": "Yes!",
+        "clear4": "Not bad at all!",
+        "clear5": "Bullseye!",
+        "clear6": "Jackpot!",
+        "clear7": "Yesss!",
+        "clear8": "Ding, ding, ding!",
+        "fail3": "Ugh... this can't be happening...",
+        "fail4": "Darn it! Just you wait!",
+        "fail5": "Too bad!",
+        "fail6": "Missed!",
+        "fail7": "So close!",
+        "fail8": "Sooo close!",
+        "fail9": "I'm crushed...",
+        "fail10": "No waaay..."
       },
       "pokomaru": {
         "taunt0": "Try and catch me!",
@@ -252,7 +328,19 @@
         "caught1": "You got me!",
         "caught2": "I surrender!",
         "escape1": "Bye-bye!",
-        "escape2": "I got away!"
+        "escape2": "I got away!",
+        "b9start1": "Shall we get started?",
+        "b9start2": "Pleased to meet you.",
+        "b9taunt1": "Too easy!",
+        "b9taunt2": "Not yet!",
+        "b9taunt3": "Go easy on me!",
+        "b9panic1": "Oof!",
+        "b9panic2": "You're a tough one...!",
+        "b9panic3": "You should really calm down.",
+        "b9caught1": "Ugh... this can't be happening...",
+        "b9caught2": "My... my body won't move...",
+        "b9escape1": "Yes!",
+        "b9escape2": "Not bad at all!"
       }
     }
   },

@@ -28,7 +28,7 @@ import { STAGES } from "../src/stages.js";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(HERE, "..");
 
-test("ボイスは日本語と英語の mp3 が全部そろっている", () => {
+test("ボイスは日本語と英語の mp3 が全部そろっている（Build 11 で ja 62本＋en 62本）", () => {
   assert.deepEqual(VOICE_LANGS, ["ja", "en"]);
   let total = 0;
   let count = 0;
@@ -50,8 +50,9 @@ test("ボイスは日本語と英語の mp3 が全部そろっている", () => 
       }
     }
   }
-  assert.ok(count >= 34, `本数 ${count}`);
-  assert.ok(total < 400 * 1024, `合計 ${(total / 1024).toFixed(0)}KB は重すぎる`);
+  // Build 10 まで: ja 62本＋en 19本＝81本。Build 11 で英語も62本にそろえたので124本。
+  assert.ok(count >= 124, `本数 ${count}`);
+  assert.ok(total < 640 * 1024, `合計 ${(total / 1024).toFixed(0)}KB は重すぎる`);
 });
 
 test("ボイスは場面ごとに複数のセリフを持ち、順番に切り替わる", () => {

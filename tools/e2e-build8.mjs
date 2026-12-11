@@ -6,7 +6,7 @@
  *
  * 見るもの:
  *   1. Build 8 として起動（1.0.1 (8)）・ページエラー0
- *   2. 日本語の声44本がすべて読める（英語は従来の19本のまま）
+ *   2. 日本語の声44本がすべて読める（英語は Build 11 から62本）
  *   3. タイトルで2人をタップ → それぞれの声が鳴る
  *   4. 木槌で叩く → ウサギローの声。状況の候補からランダム（直前と同じにならない）
  *   5. ヒントを押す → ウサギローの「ヒントだよ／ヒントです／ひらめいた！」
@@ -173,7 +173,8 @@ const shot = async (page, name) => {
     window.kachi.setLang("ja");
     return { total: list.length, bad };
   });
-  check("英語は従来の19本のまま", en.total === 19 && en.bad === 0, JSON.stringify(en));
+  // Build 11: 英語も日本語と同じ62本になった（Build 8 のときは19本）
+  check("英語も62本そろっていて、すべて読める", en.total === 62 && en.bad === 0, JSON.stringify(en));
   check("起動でページエラーが無い", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }

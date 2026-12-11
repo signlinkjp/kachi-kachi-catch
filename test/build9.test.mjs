@@ -221,23 +221,24 @@ test("振り分け: ポコ丸の吹き出しの文字が、鳴らす声と同じ
   }
 });
 
-test("声: 日本語は書き下ろし＋1.0.0・英語は従来のまま", () => {
+test("声: 日本語も英語も書き下ろし＋1.0.0 の共62本", () => {
   assert.equal(voiceSetsFor("ja"), VOICE_SETS_JA);
   assert.equal(voiceSetsFor("en"), VOICE_SETS);
   const ja = allVoiceUrls("ja");
   const en = allVoiceUrls("en");
   // Build 10: 1.0.0 の19本も同じ声質で作り直し、候補に加えた（43 → 62）
+  // Build 11: 英語も同じ62本（場面の振り分けは日本語と同一）
   assert.equal(ja.length, 62);
-  assert.equal(en.length, 19);
+  assert.equal(en.length, 62);
   assert.deepEqual(allVoiceUrls("ko"), en, "ほかの言語は英語の声");
   assert.ok(ja.every((u) => u.startsWith("assets/voices/ja/")));
   assert.match(voiceFor("ja", "pokomaru", "panic").url, /assets\/voices\/ja\/pokomaru-(b9)?panic[1-3]\.mp3$/);
   assert.match(voiceFor("ja", "pokomaru", "taunt").url, /assets\/voices\/ja\/pokomaru-(b9)?taunt[0-3]\.mp3$/);
   assert.equal(voiceFor("ja", "pokomaru", "no-such-situation"), null);
-  // 英語で鳴らすキーは従来のまま（日本語のキーは出ない）
+  // 英語で鳴らすキーは日本語と同じ62本（日本語のファイルは出ない）
   const enKeys = new Set();
-  for (let i = 0; i < 40; i++) enKeys.add(nextVoiceKey("usagiro", "tap", "en"));
-  assert.deepEqual([...enKeys].sort(), ["tap1", "tap2"]);
+  for (let i = 0; i < 200; i++) enKeys.add(nextVoiceKey("usagiro", "tap", "en"));
+  assert.deepEqual([...enKeys].sort(), ["tap1", "tap10", "tap2", "tap3", "tap4", "tap5", "tap6", "tap7", "tap8", "tap9"]);
 });
 
 test("声: 状況ごとにランダムで、直前と同じセリフは続けない", () => {

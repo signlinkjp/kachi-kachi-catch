@@ -1,11 +1,11 @@
 /**
  * ボイスの台本とファイルの置き場所。
  *
- * Build 10: 日本語も英語も、配信中 1.0.0 と同じ edge-tts の設定（tools/voices.json）で
- * 作り直した。キャラごとに声は1つ（ウサギロー=Nanami +30Hz/+12%、ポコ丸=Keita +8Hz/+8%）で、
- * 62本すべてが同じ声質。台本の正は tools/voices.json。
- *   - 日本語: assets/voices/ja/（1.0.0 の19本＋Build 8/9 の書き下ろし43本＝62本）
- *   - 英語（と日本語以外の言語）: assets/voices/en/（19本）
+ * Build 10 で日本語を 1.0.0 と同じ edge-tts の設定（tools/voices.json）で全62本に作り直し、
+ * Build 11 で英語も同じ62本にそろえた。台本の正は tools/voices.json。
+ *   - 日本語: assets/voices/ja/（62本・Nanami +30Hz/+12% と Keita +8Hz/+8%）
+ *   - 英語（と日本語以外の言語）: assets/voices/en/（62本・Ana +30Hz/+12% と Brian +8Hz/+8%）
+ * 言語が違っても「同じ場面で同じ意味のセリフ」が鳴るよう、場面の振り分けは全言語で共通。
  *
  * 状況ごとに候補を複数持ち、鳴らすたびにランダムに1本選ぶ（直前と同じものは避ける）。
  */
@@ -13,32 +13,12 @@
 export const VOICE_LANGS = ["ja", "en"];
 
 /**
- * 共通の台本（英語と、日本語以外の言語）。
- * キャラ × 場面 → セリフの種類（同じ場面で順番に切り替える）
- */
-export const VOICE_SETS = {
-  usagiro: {
-    start: ["start1", "start2"],
-    tap: ["tap1", "tap2"],
-    clear: ["clear1", "clear2"],
-    fail: ["fail1", "fail2"],
-  },
-  pokomaru: {
-    // 開始の挨拶（Build 4: ウサギローと1人ずつ掛け合うため、開始も喋る）
-    start: ["taunt0"],
-    taunt: ["taunt0", "taunt1", "taunt2", "taunt3"],
-    panic: ["panic1", "panic2", "panic3"],
-    caught: ["caught1", "caught2"],
-    escape: ["escape1", "escape2"],
-  },
-};
-
-/**
- * 日本語の台本（Build 10）。
+ * 全言語共通の台本。キャラ × 場面 → セリフの種類。
  *
  * 1.0.0 の19本（start1-2 / tap1-2 / clear1-2 / fail1-2 / taunt0-3 / panic1-3 /
  * caught1-2 / escape1-2）と、Build 8/9 の書き下ろし43本（ウサギロー31・ポコ丸12）を
- * 同じ声質で作り直し、場面ごとの候補にまとめた。62本すべてがどこかの場面で鳴る。
+ * 場面ごとの候補にまとめた、62本すべてがどこかの場面で鳴る構成。
+ * 日本語も英語も同じキー・同じ並び（ファイルの中身だけが言語で変わる）。
  *   start  … ステージ開始のひと声
  *   tap    … 木槌で叩くとき
  *   hint   … ヒントを出したとき
@@ -50,7 +30,7 @@ export const VOICE_SETS = {
  *   escape … 逃げ切ったとき
  * キーの並びは tools/voices.json の situations と同じ（テストで照合している）。
  */
-export const VOICE_SETS_JA = {
+export const VOICE_SETS = {
   usagiro: {
     // 開始（「いくぞー！」「よぉーい…」「始まるよ～」「始め」「スタート」など8本）
     start: ["start1", "start2", "start3", "start4", "start5", "start6", "start7", "start8"],
@@ -58,7 +38,7 @@ export const VOICE_SETS_JA = {
     tap: ["tap1", "tap2", "tap3", "tap4", "tap5", "tap6", "tap7", "tap8", "tap9", "tap10"],
     // ヒント（「ヒントだよ」「ヒントです」「ひらめいた！」）
     hint: ["hint1", "hint2", "hint3"],
-    // 捕まえた（「つかまえた！」「当ったり～」「大当たり～」「やったーー！」「ぴんぽんぴんぽん」など8本）
+    // 捕まえた（「つかまえた！」「当たり～」「大当たり～」「やったーー！」「ぴんぽんぴんぽん」など8本）
     clear: ["clear1", "clear2", "clear3", "clear4", "clear5", "clear6", "clear7", "clear8"],
     // 逃げられた（「逃げられたー！」「残念でした」「はずれ～」「惜っしーい」「そんなあー」など10本）
     fail: ["fail1", "fail2", "fail3", "fail4", "fail5", "fail6", "fail7", "fail8", "fail9", "fail10"],
@@ -77,9 +57,15 @@ export const VOICE_SETS_JA = {
   },
 };
 
-/** その言語で使う台本（日本語だけ62本、ほかは共通の台本） */
-export function voiceSetsFor(lang) {
-  return lang === "ja" ? VOICE_SETS_JA : VOICE_SETS;
+/**
+ * 日本語の台本。Build 11 から日本語と英語で構成が同じになったので、VOICE_SETS そのもの。
+ * （名前は Build 10 までとの互換のために残している。テストもこの名前で照合している）
+ */
+export const VOICE_SETS_JA = VOICE_SETS;
+
+/** その言語で使う台本。日本語も英語も同じ構成（鳴るファイルの言語だけ変わる） */
+export function voiceSetsFor(_lang) {
+  return VOICE_SETS;
 }
 
 export function voiceLangFor(lang) {
