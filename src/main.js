@@ -52,7 +52,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const VERSION = "1.0.1";
-const BUILD = 10;
+const BUILD = 11;
 
 const app = {
   screen: "opening",

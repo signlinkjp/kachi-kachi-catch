@@ -1,10 +1,10 @@
 {
   "name": "kachi-kachi-catch",
   "version": "1.0.1",
-  "build": 10,
+  "build": 11,
   "private": true,
   "type": "module",
-  "description": "Kachi Kachi Catch — 5x5 catching puzzle (Capacitor iOS / Build 10)",
+  "description": "Kachi Kachi Catch — 5x5 catching puzzle (Capacitor iOS / Build 11)",
   "license": "UNLICENSED",
   "scripts": {
     "test": "node --test test/solver.test.mjs test/stages.test.mjs test/daily.test.mjs test/pro.test.mjs test/i18n.test.mjs test/game.test.mjs test/build2.test.mjs test/build3.test.mjs test/build4.test.mjs test/build5.test.mjs test/build6.test.mjs test/build7.test.mjs test/build8.test.mjs test/build9.test.mjs test/build10.test.mjs test/build11.test.mjs",
