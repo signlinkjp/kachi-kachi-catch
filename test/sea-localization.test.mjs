@@ -32,3 +32,13 @@ test("Vietnamese 62 voice lines match all situations and captions", () => {
   for(const code of ["th","fil","ms"]) assert.equal(voiceLangFor(code),"en");
   assert.equal(voiceLangFor("vi"),"vi");
 });
+
+// Production gate: on CI every clip must be present. Local text-only development remains possible.
+test("release: all 62 Vietnamese MP3 files exist when CI is enabled", () => {
+  if (process.env.CI !== "true") return;
+  for (const url of allVoiceUrls("vi")) {
+    const b=fs.readFileSync(new URL("../"+url,import.meta.url));
+    assert.ok(b.length>800 && b.length<40*1024,url);
+    assert.ok(b.subarray(0,3).toString()==="ID3" || (b[0]===255 && (b[1]&224)===224),url);
+  }
+});

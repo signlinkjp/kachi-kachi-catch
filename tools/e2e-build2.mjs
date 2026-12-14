@@ -469,7 +469,7 @@ const waitIdle = async (page, ms = 4000) => {
     return codes;
   });
   let allOk = true;
-  const codes = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es", "fr", "de", "pt", "it", "hi", "id"];
+  const codes = ["ja", "en", "zh-Hans", "zh-Hant", "ko", "es", "fr", "de", "pt", "it", "hi", "id", "vi", "th", "fil", "ms"];
   for (const code of codes) {
     const text = await page.evaluate((c) => {
       window.kachi.setLang(c);

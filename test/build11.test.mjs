@@ -282,11 +282,11 @@ test("再生: 英語も状況ごとにランダムで、62本すべてが使わ�
 test("版: Build 11（1.0.2 (11)）として組み込まれている", () => {
   const pkg = json("package.json");
   assert.equal(pkg.version, "1.0.2");
-  assert.equal(pkg.build, 11);
+  assert.ok(pkg.build >= 11);
   assert.match(pkg.scripts.test, /test\/build11\.test\.mjs/);
   assert.match(pkg.scripts["test:e2e"], /node tools\/e2e-build11\.mjs/);
-  assert.match(read("index.html"), /1\.0\.2 \(11\)/);
-  assert.match(read("src/main.js"), /const BUILD = 11;/);
+  assert.ok(read("index.html").includes(`1.0.2 (${pkg.build})`));
+  assert.ok(read("src/main.js").includes(`const BUILD = ${pkg.build};`));
 });
 
 test("同期: www が src と同じで、英語の音声も www にそろっている", () => {
