@@ -1,9 +1,6 @@
 name: Kachi SEA Build 12 verification
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/sea-localization-vi]
-    paths: ['.github/workflows/sea-localization-check.yml']
 permissions:
   contents: read
 jobs:
@@ -32,5 +29,14 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
+      - name: SEA screenshots and audio decode (16 locales, 186 files)
+        run: npm run test:sea:e2e
+      - name: Upload SEA browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kachi-build12-sea-browser-evidence
+          path: sea-build12-evidence/
+          if-no-files-found: warn
       - name: Browser tests
         run: npm run test:e2e
