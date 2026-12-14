@@ -10,7 +10,7 @@
  * 状況ごとに候補を複数持ち、鳴らすたびにランダムに1本選ぶ（直前と同じものは避ける）。
  */
 
-export const VOICE_LANGS = ["ja", "en"];
+export const VOICE_LANGS = ["ja", "en", "vi"];
 
 /**
  * 全言語共通の台本。キャラ × 場面 → セリフの種類。

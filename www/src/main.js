@@ -226,6 +226,7 @@ function detectLang() {
 
 function setLang(code, { persist = true } = {}) {
   const next = STRINGS[code] ? code : "en";
+  stopVoice();
   app.lang = next;
   app.t = makeT(next);
   if (persist) store.setSetting("lang", next);

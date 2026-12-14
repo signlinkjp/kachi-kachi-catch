@@ -24,6 +24,18 @@
         "pitch": "+8Hz",
         "rate": "+8%"
       }
+    },
+    "vi": {
+      "usagiro": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "pitch": "+30Hz",
+        "rate": "+12%"
+      },
+      "pokomaru": {
+        "voice": "vi-VN-NamMinhNeural",
+        "pitch": "+8Hz",
+        "rate": "+8%"
+      }
     }
   },
   "situations": {
@@ -117,6 +129,95 @@
       }
     },
     "en": {
+      "usagiro": {
+        "start": [
+          "start1",
+          "start2",
+          "start3",
+          "start4",
+          "start5",
+          "start6",
+          "start7",
+          "start8"
+        ],
+        "tap": [
+          "tap1",
+          "tap2",
+          "tap3",
+          "tap4",
+          "tap5",
+          "tap6",
+          "tap7",
+          "tap8",
+          "tap9",
+          "tap10"
+        ],
+        "hint": [
+          "hint1",
+          "hint2",
+          "hint3"
+        ],
+        "clear": [
+          "clear1",
+          "clear2",
+          "clear3",
+          "clear4",
+          "clear5",
+          "clear6",
+          "clear7",
+          "clear8"
+        ],
+        "fail": [
+          "fail1",
+          "fail2",
+          "fail3",
+          "fail4",
+          "fail5",
+          "fail6",
+          "fail7",
+          "fail8",
+          "fail9",
+          "fail10"
+        ]
+      },
+      "pokomaru": {
+        "start": [
+          "taunt0",
+          "b9start1",
+          "b9start2"
+        ],
+        "taunt": [
+          "taunt0",
+          "taunt1",
+          "taunt2",
+          "taunt3",
+          "b9taunt1",
+          "b9taunt2",
+          "b9taunt3"
+        ],
+        "panic": [
+          "panic1",
+          "panic2",
+          "panic3",
+          "b9panic1",
+          "b9panic2",
+          "b9panic3"
+        ],
+        "caught": [
+          "caught1",
+          "caught2",
+          "b9caught1",
+          "b9caught2"
+        ],
+        "escape": [
+          "escape1",
+          "escape2",
+          "b9escape1",
+          "b9escape2"
+        ]
+      }
+    },
+    "vi": {
       "usagiro": {
         "start": [
           "start1",
@@ -341,6 +442,74 @@
         "b9caught2": "My... my body won't move...",
         "b9escape1": "Yes!",
         "b9escape2": "Not bad at all!"
+      }
+    },
+    "vi": {
+      "usagiro": {
+        "start1": "Bắt đầu nào!",
+        "start2": "Không thoát được đâu!",
+        "tap1": "Ở đó!",
+        "tap2": "Thử cái này nhé!",
+        "clear1": "Bắt được rồi!",
+        "clear2": "Thành công rồi!",
+        "fail1": "Thoát mất rồi!",
+        "fail2": "Thử lại nào!",
+        "start3": "Tớ sẽ làm cậu khóc cho xem!",
+        "start4": "Bình tĩnh nào.",
+        "start5": "Chuẩn bị…",
+        "start6": "Đến đây!",
+        "start7": "Bắt đầu!",
+        "start8": "Chơi thôi!",
+        "tap3": "Trúng đi!",
+        "tap4": "Hây!",
+        "tap5": "Ngay đây!",
+        "tap6": "Ngay đó!",
+        "tap7": "Chậm quá!",
+        "tap8": "Cơ hội đây rồi!",
+        "tap9": "Bốp!",
+        "tap10": "Gì thế này!",
+        "hint1": "Gợi ý đây!",
+        "hint2": "Gợi ý cho cậu nhé.",
+        "hint3": "Nghĩ ra rồi!",
+        "clear3": "Hay quá!",
+        "clear4": "Không tệ chút nào!",
+        "clear5": "Trúng rồi!",
+        "clear6": "Trúng lớn!",
+        "clear7": "Tuyệt vời!",
+        "clear8": "Ting ting ting!",
+        "fail3": "Ôi… không thể nào…",
+        "fail4": "Tức thật! Cứ đợi đấy!",
+        "fail5": "Tiếc quá!",
+        "fail6": "Trượt rồi!",
+        "fail7": "Suýt nữa!",
+        "fail8": "Suýt chút nữa thôi!",
+        "fail9": "Buồn quá…",
+        "fail10": "Không thể nào…"
+      },
+      "pokomaru": {
+        "taunt0": "Thử bắt tớ xem!",
+        "taunt1": "Hì hì, còn lâu nhé!",
+        "taunt2": "Lưới đó không bắt được tớ đâu!",
+        "taunt3": "Chỗ này an toàn!",
+        "panic1": "Ôi, suýt nữa!",
+        "panic2": "Ối, chật quá!",
+        "panic3": "Sao lại có bẫy ở đó!",
+        "caught1": "Bị bắt rồi!",
+        "caught2": "Tớ chịu thua!",
+        "escape1": "Tạm biệt nhé!",
+        "escape2": "Tớ thoát rồi!",
+        "b9start1": "Bắt đầu nhé?",
+        "b9start2": "Rất vui được gặp cậu.",
+        "b9taunt1": "Dễ quá!",
+        "b9taunt2": "Chưa đâu!",
+        "b9taunt3": "Nhẹ tay chút đi!",
+        "b9panic1": "Úi!",
+        "b9panic2": "Cậu lợi hại thật…!",
+        "b9panic3": "Cậu nên bình tĩnh hơn.",
+        "b9caught1": "Ôi… không thể nào…",
+        "b9caught2": "Cơ thể… không cử động được…",
+        "b9escape1": "Hay quá!",
+        "b9escape2": "Không tệ chút nào!"
       }
     }
   },

@@ -110,7 +110,7 @@ const waitIdle = async (page, ms = 4000) => {
   return false;
 };
 
-/* ---------------- 1. 起動と12言語 ---------------- */
+/* ---------------- 1. 起動と16言語 ---------------- */
 {
   const { ctx, page } = await newPage();
   const v = await page.evaluate(() => window.kachi.version);
@@ -120,7 +120,7 @@ const waitIdle = async (page, ms = 4000) => {
     for (const row of document.querySelectorAll("#lang-list .lang-row")) out.push(row.textContent);
     return out;
   });
-  check("言語は12種類", langs.length === 12, String(langs.length));
+  check("言語は16種類", langs.length === 16, String(langs.length));
   const counts = await page.evaluate(() => window.kachi.counts());
   check("無料ステージは25問（初級10＋中級15）", counts.freeStages === 25, JSON.stringify(counts));
   const seal = await page.evaluate(() => !!document.querySelector(".seal"));
@@ -431,7 +431,7 @@ const waitIdle = async (page, ms = 4000) => {
   }
 }
 
-/* ---------------- 8. あそびかた（罠・岩の図解と12言語） ---------------- */
+/* ---------------- 8. あそびかた（罠・岩の図解と16言語） ---------------- */
 {
   const { ctx, page } = await newPage();
   await page.evaluate(() => window.kachi.showHowto());
@@ -462,7 +462,7 @@ const waitIdle = async (page, ms = 4000) => {
     return { r1: document.querySelector("#r1b").textContent, r2: document.querySelector("#r2b").textContent };
   });
   check("あそびかたにキャラ名が入る（英語）", miniEn.r1.includes("Usagiro") && miniEn.r2.includes("Pokomaru"));
-  // 12言語で文言が入る
+  // 16言語で文言が入る
   const langs = await page.evaluate(() => {
     const out = {};
     const codes = Array.from(document.querySelectorAll("#lang-list .lang-row")).length;
@@ -478,7 +478,7 @@ const waitIdle = async (page, ms = 4000) => {
     }, code);
     if (!text || text.length < 20 || text.includes("howto.")) allOk = false;
   }
-  check("12言語であそびかたが表示される", allOk, `${langs}行`);
+  check("16言語であそびかたが表示される", allOk, `${langs}行`);
   await ctx.close();
 }
 
