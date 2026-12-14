@@ -62,7 +62,7 @@ jobs:
   preflight:
     name: Web preflight（テスト・構成チェック・ビルド番号の確定）
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -129,8 +129,8 @@ jobs:
           grep -q 'jp.signlink.KachiCatch.pro' ios/App/App/AppDelegate.swift
           grep -q 'jsName = "StoreKit"' ios/App/App/AppDelegate.swift
           grep -q 'jsName = "KachiHaptics"' ios/App/App/AppDelegate.swift
-          # 12言語
-          for lang in '"ja"' '"en"' '"zh-Hans"' '"zh-Hant"' '"ko"' '"es"' '"fr"' '"de"' '"pt"' '"it"' '"hi"' '"id"'; do
+          # 16言語
+          for lang in '"ja"' '"en"' '"zh-Hans"' '"zh-Hant"' '"ko"' '"es"' '"fr"' '"de"' '"pt"' '"it"' '"hi"' '"id"' '"vi"' '"th"' '"fil"' '"ms"'; do
             grep -q "$lang" src/i18n.js || { echo "::error::言語 $lang がありません"; exit 1; }
           done
           grep -q 'Usagiro' src/i18n.js
@@ -189,6 +189,15 @@ jobs:
           assert f'CURRENT_PROJECT_VERSION = {version};' in pbx, 'BUILD_NUMBER と iOS の版番号が違います'
           print('iOS project contract OK (build %s)' % version)
           PY
+
+      - name: Upload verified Vietnamese voice bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: kachi-build12-vi-validated
+          path: |
+            assets/voices/vi/*.mp3
+            tools/build12-vi-voices-report.json
+          if-no-files-found: error
 
   testflight:
     name: Xcode で署名 → IPA → TestFlight
@@ -272,6 +281,29 @@ jobs:
           cp "$AUTH_KEY_PATH" "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
           echo "AUTH_KEY_PATH=$AUTH_KEY_PATH" >> "$GITHUB_ENV"
 
+      - name: Download preflight-verified voice bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: kachi-build12-vi-validated
+          path: .
+
+      - name: Verify exact audio bytes and script before signing
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('.')
+          r = json.loads((root/'tools/build12-vi-voices-report.json').read_text())
+          assert r['count'] == {'ja': 62, 'en': 62, 'vi': 62}
+          assert hashlib.sha256((root/'tools/voices.json').read_bytes()).hexdigest() == r['script_sha256']
+          for lang, entries in r['languages'].items():
+              folder = root/'assets'/'voices'/lang
+              assert len(entries) == 62 and set(entries) == {p.name for p in folder.glob('*.mp3')}
+              for name, info in entries.items():
+                  assert hashlib.sha256((folder/name).read_bytes()).hexdigest() == info['sha256'], (lang, name)
+          print('Verified 186 identical voice assets')
+          PY
+
       - name: Build www and sync Capacitor
         shell: bash
         run: |
@@ -284,6 +316,7 @@ jobs:
           test -f ios/App/App/public/src/i18n.js
           test -f ios/App/App/public/src/pro.js
           test -f ios/App/App/public/assets/tanuki_token.png
+          test "$(find ios/App/App/public/assets/voices/vi -name '*.mp3' | wc -l | tr -d ' ')" = 62
           grep -q 'Kachi Kachi Catch' ios/App/App/public/index.html
           echo "Capacitor sync OK"
 

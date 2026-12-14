@@ -9,3 +9,5 @@
 - Browser/device layout and listening QA are required; verify all 16 locales, Vietnamese 62 dialogue files, voice toggle, background/resume and purchase restoration. Native speaker review and permission to distribute the generated speech assets are release checks.
 
 Short clips (<450 ms) are assessed by true peak when integrated LUFS is undefined. The report uses JSON null for such clips, not an invented loudness value.
+
+The iOS workflow now transfers the preflight-generated MP3 bundle and SHA-256 report to its macOS signing job. It checks all 186 audio hashes and script hash before packaging; it does not require generating new clips on macOS. The separate SEA verification workflow runs the browser test suite and exports the audio report. Both are workflow-dispatch capable; no successful execution is claimed until a run is observed.
