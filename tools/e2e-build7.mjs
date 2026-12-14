@@ -105,12 +105,12 @@ const animNames = (page) =>
 {
   const { ctx, page, errors } = await newPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 7 以降として起動する（1.0.2 (7+)）", version.marketing === "1.0.2" && version.build >= 7, JSON.stringify(version));
+  check("Build 7 以降として起動する（1.0.2 (7+)）", version.marketing === "1.0.3" && version.build >= 7, JSON.stringify(version));
   const settings = await page.evaluate(() => {
     window.kachi.showSettings();
     return document.querySelector("#version-line").textContent.trim();
   });
-  check("設定画面の版表記が 1.0.2 (ビルド番号)", /1\.0\.2 \(\d+\)/.test(settings), settings);
+  check("設定画面の版表記が 1.0.2 (ビルド番号)", /1\.0\.3 \(\d+\)/.test(settings), settings);
   check("ホームが 390×844 でエラー0で開く", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }

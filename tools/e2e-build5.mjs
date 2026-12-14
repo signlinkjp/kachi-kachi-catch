@@ -182,9 +182,9 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await newPage({ width: 393, height: 852 }, { lang: "ja" });
   const v = await page.evaluate(() => window.kachi.version);
-  check("現行ビルドとして起動する（Build 6 以降）", v.build >= 6 && v.marketing === "1.0.2", JSON.stringify(v));
+  check("現行ビルドとして起動する（Build 6 以降）", v.build >= 6 && v.marketing === "1.0.3", JSON.stringify(v));
   const ver = await page.evaluate(() => document.querySelector("#version-line").textContent);
-  check("設定画面の版が 1.0.2 (ビルド番号)", /1\.0\.2 \(\d+\)/.test(ver), ver);
+  check("設定画面の版が 1.0.2 (ビルド番号)", /1\.0\.3 \(\d+\)/.test(ver), ver);
 
   // 起動直後はオープニング。追いかけの2人が動いている
   const early = await page.evaluate(() => {
