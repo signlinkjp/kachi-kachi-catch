@@ -1,0 +1,42 @@
+name: Kachi SEA Build 12 verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Generate 62 Vietnamese clips and run all regression tests
+        run: npm test
+      - name: Build packaged web assets
+        run: npm run www:release
+      - name: Save generated sound assets and acoustic measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: kachi-build12-vi-voices
+          path: |
+            assets/voices/vi/*.mp3
+            tools/build12-vi-voices-report.json
+          if-no-files-found: error
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: SEA screenshots and audio decode (16 locales, 186 files)
+        run: npm run test:sea:e2e
+      - name: Upload SEA browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kachi-build12-sea-browser-evidence
+          path: sea-build12-evidence/
+          if-no-files-found: warn
+      - name: Browser tests
+        run: npm run test:e2e

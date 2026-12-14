@@ -125,6 +125,7 @@ public class KachiAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     private var voicePlayers: [String: AVAudioPlayer] = [:] // who -> 再生中
     private var voiceCache: [String: AVAudioPlayer] = [:] // path -> 準備済み
     private var voiceGeneration = 0
+    private let vietnameseSpeech = AVSpeechSynthesizer()
     /// ファイル読み込みとキャッシュはこの直列キューだけで触る（メインスレッドを止めない）
     private let voiceQueue = DispatchQueue(label: "jp.signlink.KachiCatch.voices", qos: .userInitiated)
 
@@ -157,6 +158,25 @@ public class KachiAudioPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         guard let url = KachiAudioPlugin.voiceURL(path) else {
+            if path.hasPrefix("assets/voices/vi/"), let text = call.getString("text"), !text.isEmpty {
+                DispatchQueue.main.async {
+                    guard let voice = AVSpeechSynthesisVoice(language: "vi-VN") else {
+                        call.resolve(["ok": false, "reason": "Vietnamese system voice unavailable"]); return
+                    }
+                    AppDelegate.activateAudioSession()
+                    self.vietnameseSpeech.stopSpeaking(at: .immediate)
+                    for player in self.voicePlayers.values { player.stop() }
+                    self.voicePlayers.removeAll()
+                    let utterance = AVSpeechUtterance(string: text)
+                    utterance.voice = voice
+                    utterance.volume = max(0, min(1, volume))
+                    utterance.pitchMultiplier = who == "usagiro" ? 1.25 : 0.9
+                    self.vietnameseSpeech.speak(utterance)
+                    let duration = max(1.0, Double(text.split(separator: " ").count) * 0.34 + 0.35)
+                    call.resolve(["ok": true, "duration": duration, "path": path])
+                }
+                return
+            }
             call.resolve(["ok": false, "reason": "missing file", "path": path])
             return
         }
@@ -177,6 +197,7 @@ public class KachiAudioPlugin: CAPPlugin, CAPBridgedPlugin {
                     call.resolve(["ok": false, "reason": "load failed", "path": path])
                     return
                 }
+                self.vietnameseSpeech.stopSpeaking(at: .immediate)
                 self.voiceGeneration += 1
                 // 排他: どの話者の声も止めてから鳴らす（2人が同時にしゃべらない）
                 for (key, playing) in self.voicePlayers {
@@ -202,6 +223,7 @@ public class KachiAudioPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc public func stopVoice(_ call: CAPPluginCall) {
         let who = call.getString("who")
         DispatchQueue.main.async {
+            self.vietnameseSpeech.stopSpeaking(at: .immediate)
             for (key, player) in self.voicePlayers {
                 if who == nil || who == key {
                     player.stop()

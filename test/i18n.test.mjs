@@ -1,4 +1,4 @@
-/** 12言語の完全性とフォールバック */
+/** 16言語の完全性とフォールバック */
 import test from "node:test";
 import assert from "node:assert/strict";
 import { LANGS, STRINGS, resolveLang, makeT, format, FALLBACK_LANG } from "../src/i18n.js";
@@ -16,10 +16,11 @@ const REQUIRED = [
   "it",
   "hi",
   "id",
+  "vi", "th", "fil", "ms",
 ];
 
-test("12言語がそろっている", () => {
-  assert.equal(LANGS.length, 12);
+test("16言語がそろっている", () => {
+  assert.equal(LANGS.length, 16);
   for (const code of REQUIRED) {
     assert.ok(STRINGS[code], `${code} が無い`);
     assert.ok(LANGS.some((l) => l.code === code), `${code} が LANGS に無い`);
@@ -80,7 +81,7 @@ test("t() は差し込みと英語フォールバックを行う", () => {
   assert.equal(ja("no.such.key"), "no.such.key");
 });
 
-test("難易度名が12言語そろう", () => {
+test("難易度名が16言語そろう", () => {
   for (const code of REQUIRED) {
     for (const k of ["beginner", "middle", "advanced", "expert"]) {
       assert.ok(STRINGS[code][`difficulty.${k}`], `${code}: difficulty.${k}`);

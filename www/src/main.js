@@ -52,7 +52,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const VERSION = "1.0.2";
-const BUILD = 11;
+const BUILD = 12;
 
 const app = {
   screen: "opening",
@@ -226,6 +226,7 @@ function detectLang() {
 
 function setLang(code, { persist = true } = {}) {
   const next = STRINGS[code] ? code : "en";
+  stopVoice();
   app.lang = next;
   app.t = makeT(next);
   if (persist) store.setSetting("lang", next);

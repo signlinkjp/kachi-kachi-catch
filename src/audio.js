@@ -11,6 +11,7 @@
  * （音が出ないだけで、ゲームの操作が止まってはいけない）。
  */
 import { store } from "./storage.js";
+import { VI_VOICE_LINES } from "./vi-voice-lines.js";
 
 let ctx = null;
 let master = null;
@@ -399,6 +400,7 @@ export function stopVoice(who) {
     voiceAudios.delete(key);
     stopped = true;
   }
+  if (typeof speechSynthesis !== "undefined") { try { speechSynthesis.cancel(); } catch {} }
   if (stopped) voiceStops += 1;
   const native = nativeAudio();
   // ネイティブ再生は JS の Map にしるしが残らないので、
@@ -436,7 +438,9 @@ async function nativePlayVoice(url, who, volume) {
   const native = nativeAudio();
   if (!native || typeof native.playVoice !== "function") return 0;
   try {
-    const r = await native.playVoice({ path: url, who, volume });
+    const key = url.startsWith("assets/voices/vi/") ? url.split("/").pop().replace(who + "-", "").replace(/\.mp3$/, "") : null;
+    const text = key ? VI_VOICE_LINES[who]?.[key] : null;
+    const r = await native.playVoice({ path: url, who, volume, ...(text ? { text, language: "vi-VN" } : {}) });
     if (r && r.ok) {
       voiceNodes.clear();
       voiceAudios.clear();
@@ -563,6 +567,22 @@ async function playOneVoice(url, who, volume) {
         return 0;
       }
       return nativeMs;
+    }
+    if (epoch !== voiceEpoch) return 0;
+    if (url.startsWith("assets/voices/vi/")) {
+      // Prefer packaged audio; on web only, use the device Vietnamese voice if files are not available.
+      try { const ms = await webPlayVoice(url, who, volume, epoch); if (ms) return ms; } catch {}
+      if (epoch !== voiceEpoch || typeof speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance === "undefined") return 0;
+      const key = url.split("/").pop().replace(who + "-", "").replace(/\.mp3$/, "");
+      const text = VI_VOICE_LINES[who]?.[key];
+      const voice = speechSynthesis.getVoices().find(v => /^vi(?:-|_)/i.test(v.lang));
+      if (!text || !voice) { lastVoiceError = "Vietnamese voice unavailable"; return 0; }
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.voice = voice; utterance.lang = "vi-VN"; utterance.volume = volume; utterance.pitch = who === "usagiro" ? 1.25 : 0.9;
+      const ms = Math.max(1000, text.split(/\s+/).length * 340 + 350);
+      speechSynthesis.cancel(); speechSynthesis.speak(utterance);
+      voiceStarts += 1; lastVoice = url; lastVoiceError = null; duckBgm(ms);
+      return ms;
     }
     const webMs = await webPlayVoice(url, who, volume, epoch);
     if (webMs) return webMs;

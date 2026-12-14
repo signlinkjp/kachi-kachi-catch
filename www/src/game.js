@@ -86,7 +86,13 @@ export class Game {
     // ここで「この局面がまだ詰むか」をもう一度解くと、深い面で 1手あたり数百ms かかる。
     // ゲームの進行には要らないので解かない（重さ = 操作の引っかかりの原因だった）。
     const limit = Math.max(1, Math.min(this.remaining, 5));
-    const next = tanukiReply({ traps: trapsAfter, pos: tanukiFrom }, this.geom, { limit });
+    // Keep a verified optimal principal line intact when the player follows it.
+    // Deep stages otherwise truncate the response search to five moves and can
+    // diverge from the cached hint into an expensive/random branch.
+    const planned = this.pvMoveForCurrent() === cell ? this.pv[this.history.length]?.tanuki : null;
+    const next = planned != null && (opts & (1 << planned)) !== 0
+      ? planned
+      : tanukiReply({ traps: trapsAfter, pos: tanukiFrom }, this.geom, { limit });
     this.state = { traps: trapsAfter, pos: next };
     this.history.push({ cell, flipped, tanukiFrom, tanukiTo: next, caught: false });
 

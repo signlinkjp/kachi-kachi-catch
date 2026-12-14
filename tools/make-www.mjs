@@ -1,6 +1,8 @@
 /** 配布用 www/ を作る（index.html・styles.css・src/・assets/） */
 import fs from "node:fs";
 import path from "node:path";
+import { prepareViRelease } from "./prepare-vi-release.mjs";
+if (process.env.CI === "true" || process.argv.includes("--release")) prepareViRelease();
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "www");
