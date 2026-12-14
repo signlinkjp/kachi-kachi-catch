@@ -7,6 +7,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import math
 import pathlib
 import re
 import shutil
@@ -34,10 +35,15 @@ def inspect(path):
     stats = command("ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
         "-af", "loudnorm=I=-17:TP=-2:LRA=9:print_format=json", "-f", "null", "-").stderr
     loud = json.loads(re.findall(r'\{[^{}]*"input_i"[^{}]*\}', stats, re.S)[-1])
-    if not -40 <= float(loud["input_i"]) <= -5 or not -40 <= float(loud["input_tp"]) <= 0.5:
+    lufs = float(loud["input_i"])
+    peak = float(loud["input_tp"])
+    # EBU integrated loudness needs a 400 ms block. Some existing JA/EN clips are shorter.
+    if not math.isfinite(lufs) and duration < 0.45:
+        lufs = None
+    if (lufs is not None and not -40 <= lufs <= -5) or not -40 <= peak <= 0.5:
         raise ValueError(f"{path}: invalid loudness/peak {loud}")
     return {"seconds": duration, "bytes": size, "sample_rate": 24000, "channels": 1,
-        "integrated_lufs": float(loud["input_i"]), "true_peak_dbtp": float(loud["input_tp"]),
+        "integrated_lufs": lufs, "true_peak_dbtp": peak,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 def expected(script, lang):

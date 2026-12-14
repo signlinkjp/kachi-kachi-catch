@@ -7,3 +7,5 @@
 - iOS workflow: select feat/sea-localization-vi, confirm jp.signlink.KachiCatch, Build 12, upload_to_testflight true only after licensing and regression review. Existing marketing version remains 1.0.2. The release runner may require access to the TTS endpoint; no generated audio or TestFlight upload is implied by this commit.
 - Added all-stage hint regression: cached principal-line responses are used on the matching path to prevent random deep-stage hint divergence. Off-path behavior is unchanged.
 - Browser/device layout and listening QA are required; verify all 16 locales, Vietnamese 62 dialogue files, voice toggle, background/resume and purchase restoration. Native speaker review and permission to distribute the generated speech assets are release checks.
+
+Short clips (<450 ms) are assessed by true peak when integrated LUFS is undefined. The report uses JSON null for such clips, not an invented loudness value.
