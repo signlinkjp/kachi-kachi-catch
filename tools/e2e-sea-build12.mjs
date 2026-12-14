@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { LANGS, STRINGS } from "../src/i18n.js";
 import { allVoiceUrls } from "../src/voices.js";
-const root=fileURLToPath(new URL("../",import.meta.url));
+const root=path.resolve(fileURLToPath(new URL("../",import.meta.url)));
 const out=path.join(root,"sea-build12-evidence");
 fs.mkdirSync(out,{recursive:true});
 const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".png":"image/png",".mp3":"audio/mpeg"};

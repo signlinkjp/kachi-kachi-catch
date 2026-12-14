@@ -49,7 +49,7 @@ test("声: ウサギロー＝明るい女声（Nanami/Ana）・ポコ丸＝丸�
   }
 });
 
-test("声: ja 62本＋en 62本が assets と www に揃っていて、中身が空でない", () => {
+test("声: ja 62本＋en 62本＋vi 62本が assets と www に揃っていて、中身が空でない", () => {
   const script = json("tools/voices.json");
   let count = 0;
   for (const [lang, chars] of Object.entries(script.lines)) {
@@ -65,8 +65,9 @@ test("声: ja 62本＋en 62本が assets と www に揃っていて、中身が�
       }
     }
   }
-  // Build 10 まで: ja 62本＋en 19本＝81本。Build 11 で英語も62本にそろえたので124本。
-  assert.equal(count, 124, `声の本数: ${count}`);
+  // Build 10 まで: ja 62本＋en 19本＝81本。Build 11 で英語も62本にそろえて124本。
+  // Build 12 でベトナム語の62本を追加して186本。
+  assert.equal(count, 186, `声の本数: ${count}`);
 });
 
 /* ---------------- 2. 掛け合いキュー（同時再生ゼロ） ---------------- */
@@ -87,7 +88,9 @@ test("声: 1本ずつ鳴らすキュー（排他・0.15秒あけ・連打は最�
   assert.match(stop, /clearTimeout\(voiceTimer\)/);
   // 声は playOneVoice を1回だけ通る（2人が同時に鳴る道が無い）
   assert.equal((audio.match(/await nativePlayVoice/g) || []).length, 1);
-  assert.equal((audio.match(/await webPlayVoice/g) || []).length, 1);
+  // ベトナム語だけは「同梱mp3 → 端末のベトナム語音声」の順で1本ずつ試す（2本目は playOneVoice の中の
+  // フォールバックで、鳴らす前に必ず return するため同時再生にはならない）
+  assert.equal((audio.match(/await webPlayVoice/g) || []).length, 2);
   // 検査用の状態が見える
   assert.match(audio, /voiceBusy,/);
   assert.match(audio, /voiceQueued: pendingVoice \? 1 : 0/);
