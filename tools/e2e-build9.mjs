@@ -159,7 +159,7 @@ const shot = async (page, name) => {
 {
   const { ctx, page, errors } = await openPage();
   const version = await page.evaluate(() => window.kachi.version);
-  check("Build 9 以降として起動する（1.0.1）", version.marketing === "1.0.3" && version.build >= 9, JSON.stringify(version));
+  check("Build 9 以降として起動する（1.0.1）", version.marketing === "1.0.4" && version.build >= 9, JSON.stringify(version));
   const ja = await page.evaluate(async () => {
     const list = window.kachi.voices();
     let ok = 0;

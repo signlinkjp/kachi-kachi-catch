@@ -291,17 +291,17 @@ test("生成: 再生成は tools/build10_voices.py と tools/gen_voices.py（台
 test("版: 1.0.1 系のまま Build 11 に進んでいる", () => {
   // Build 10 の実装はそのまま残し、版だけ Build 11（TestFlight 配信）へ進めた
   const pkg = json("package.json");
-  assert.equal(pkg.version, "1.0.3");
+  assert.equal(pkg.version, "1.0.4");
   assert.ok(pkg.build >= 11);
   assert.match(pkg.scripts.test, /test\/build10\.test\.mjs/);
-  assert.ok(read("index.html").includes(`1.0.3 (${pkg.build})`));
+  assert.ok(read("index.html").includes(`1.0.4 (${pkg.build})`));
   assert.ok(read("src/main.js").includes(`const BUILD = ${pkg.build};`));
   assert.equal(read("www/src/voices.js"), read("src/voices.js"), "www が古い");
   assert.equal(read("www/src/main.js"), read("src/main.js"), "www が古い");
   const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
   const values = [...new Set([...pbx.matchAll(/CURRENT_PROJECT_VERSION = (\d+);/g)].map((m) => m[1]))];
   assert.deepEqual(values, [String(pkg.build)]);
-  assert.match(pbx, /MARKETING_VERSION = 1\.0\.3;/);
+  assert.match(pbx, /MARKETING_VERSION = 1\.0\.4;/);
   // ワークフローの MARKETING_VERSION はトモアキさんが Safari で貼り替える（テストでは値を固定しない）
   assert.match(read(".github/workflows/ios-testflight-build1.yml"), /MARKETING_VERSION: "/);
 });

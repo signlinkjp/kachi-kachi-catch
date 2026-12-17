@@ -279,13 +279,13 @@ test("再生: 英語も状況ごとにランダムで、62本すべてが使わ�
 
 /* ---------------- 6. 版・同期・テスト登録 ---------------- */
 
-test("版: Build 12（1.0.3 (12)）として組み込まれている", () => {
+test("版: Build 13（1.0.4 (13)）として組み込まれている", () => {
   const pkg = json("package.json");
-  assert.equal(pkg.version, "1.0.3");
+  assert.equal(pkg.version, "1.0.4");
   assert.ok(pkg.build >= 11);
   assert.match(pkg.scripts.test, /test\/build11\.test\.mjs/);
   assert.match(pkg.scripts["test:e2e"], /node tools\/e2e-build11\.mjs/);
-  assert.ok(read("index.html").includes(`1.0.3 (${pkg.build})`));
+  assert.ok(read("index.html").includes(`1.0.4 (${pkg.build})`));
   assert.ok(read("src/main.js").includes(`const BUILD = ${pkg.build};`));
 });
 
