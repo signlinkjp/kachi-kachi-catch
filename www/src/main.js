@@ -1318,7 +1318,8 @@ function showClear(game, isNew) {
       cardButton(shareButtonLabel(t), "", "share", () => shareResult("daily", { date: (s && s.dailyKey) || dateKey() }))
     );
   }
-  actions.appendChild(cardButton(t("game.again"), "", "ghost", () => openStage(stage.id, { mode: s.mode, dailyKey: s.dailyKey })));
+  // KC-1: デイリーは stage.id（"d120" など）が STAGES に無いので、ステージそのものを渡す
+  actions.appendChild(cardButton(t("game.again"), "", "ghost", () => openStage(stage, { mode: s.mode, dailyKey: s.dailyKey })));
   actions.appendChild(cardButton(t("game.choose"), "", "ghost", () => nav(s.mode === "daily" ? "daily" : "select")));
   $("#overlay").classList.add("show");
   armOverlayGuard();
@@ -1332,9 +1333,9 @@ function showFail(game) {
   const actions = $("#card-actions");
   actions.innerHTML = "";
   const s = app.session;
-  actions.appendChild(cardButton(t("game.again"), t("stage.par", { n: game.stage.par }), "", () => openStage(game.stage.id, { mode: s.mode, dailyKey: s.dailyKey })));
+  actions.appendChild(cardButton(t("game.again"), t("stage.par", { n: game.stage.par }), "", () => openStage(game.stage, { mode: s.mode, dailyKey: s.dailyKey })));
   actions.appendChild(cardButton(t("game.hintSee"), "", "ghost", () => {
-    openStage(game.stage.id, { mode: s.mode, dailyKey: s.dailyKey });
+    openStage(game.stage, { mode: s.mode, dailyKey: s.dailyKey });
     setTimeout(showHint, 260);
   }));
   actions.appendChild(cardButton(t("game.choose"), "", "ghost", () => nav(s.mode === "daily" ? "daily" : "select")));
