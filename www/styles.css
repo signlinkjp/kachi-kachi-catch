@@ -154,28 +154,37 @@ button { font-family: inherit; }
 #screen-opening.playing .chase-tanuki { animation: chaseTanuki 1.5s linear both; }
 #screen-opening.playing .chase-usagiro { animation: chaseUsagiro 1.5s linear both; }
 @keyframes chaseTanuki {
-  0% { transform: translate3d(330px, 8px, 0); opacity: 0; }
-  7% { transform: translate3d(280px, -6px, 0); opacity: 1; }
-  18% { transform: translate3d(190px, 3px, 0); }
-  30% { transform: translate3d(80px, -9px, 0); }
-  42% { transform: translate3d(-30px, 3px, 0); }
-  54% { transform: translate3d(-140px, -9px, 0); }
-  66% { transform: translate3d(-230px, 3px, 0); }
-  78% { transform: translate3d(-300px, -8px, 0); }
-  88% { transform: translate3d(-360px, 2px, 0); opacity: 1; }
+  0% { transform: translate3d(330px, 0, 0); opacity: 0; }
+  7% { opacity: 1; }
+  88% { opacity: 1; }
   100% { transform: translate3d(-430px, 0, 0); opacity: 0; }
 }
 @keyframes chaseUsagiro {
-  0% { transform: translate3d(470px, 6px, 0); opacity: 0; }
-  8% { transform: translate3d(400px, -6px, 0); opacity: 1; }
-  20% { transform: translate3d(290px, 4px, 0); }
-  32% { transform: translate3d(170px, -10px, 0); }
-  44% { transform: translate3d(50px, 3px, 0); }
-  56% { transform: translate3d(-70px, -10px, 0); }
-  68% { transform: translate3d(-170px, 3px, 0); }
-  80% { transform: translate3d(-250px, -8px, 0); }
-  90% { transform: translate3d(-320px, 2px, 0); opacity: 1; }
+  0% { transform: translate3d(470px, 0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
   100% { transform: translate3d(-380px, 0, 0); opacity: 0; }
+}
+.run-stride { display: block; transform-origin: 50% 93%; }
+.chase-runner::before {
+  content: "";
+  position: absolute;
+  inset: auto 19% 0;
+  height: 6%;
+  background: radial-gradient(ellipse, #754d3042 0%, transparent 70%);
+}
+#screen-opening.playing .chase-tanuki .run-stride { animation: tanukiStride .4s ease-in-out infinite; }
+#screen-opening.playing .chase-usagiro .run-stride { animation: rabbitStride .36s ease-in-out infinite; }
+@keyframes tanukiStride {
+  0%, 50%, 100% { transform: translateY(0) scale(1.014, .979); }
+  25% { transform: translateY(-2.2%) rotate(-1.6deg); }
+  75% { transform: translateY(-2.2%) rotate(1.2deg); }
+}
+@keyframes rabbitStride {
+  0%, 100% { transform: translateY(-3.6%) rotate(-2deg); }
+  25% { transform: translateY(0) scale(1.025, .965) rotate(1deg); }
+  43% { transform: translateY(-1.1%) scale(.985, 1.035); }
+  68% { transform: translateY(-5.2%) rotate(-2.8deg); }
 }
 /* 走り去ったあとの土煙（transform と opacity だけ） */
 .chase-dust {
@@ -657,10 +666,12 @@ button { font-family: inherit; }
   border-radius: 10px;
   transition: background .16s ease, transform .18s cubic-bezier(.4, 1.6, .5, 1), box-shadow .16s ease;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 2px, transparent 2px 9px),
+    repeating-radial-gradient(ellipse 135% 320% at var(--grain-x, -32%) 110%, transparent 0 5%, rgba(128, 72, 29, .09) 5.4%, rgba(255, 248, 212, .18) 5.9%, transparent 6.6% 13%),
     linear-gradient(155deg, var(--wood1), var(--wood2) 55%, var(--wood3));
   box-shadow: inset 0 1px 0 rgba(255, 250, 230, .65), inset 0 -2px 3px rgba(120, 70, 30, .25);
 }
+.cell:nth-child(3n) { --grain-x: 86%; }
+.cell:nth-child(3n + 1) { --grain-x: 32%; }
 .floor::after {
   content: "";
   position: absolute;
@@ -766,12 +777,20 @@ button { font-family: inherit; }
   opacity: .9;
 }
 /* 跳ねている間は影が小さく薄くなる（浮き上がり） */
-.tanuki.hop .poko-shadow { animation: shadowHop .42s cubic-bezier(.3, .6, .4, 1); }
+.tanuki.hop .poko-shadow { animation: shadowHop .42s ease-in-out; }
 @keyframes shadowHop {
-  0% { transform: scale(1, 1); opacity: .9; }
-  42% { transform: scale(.72, .6); opacity: .45; }
-  84% { transform: scale(1.12, .82); opacity: .95; }
-  100% { transform: scale(1, 1); opacity: .9; }
+  0%, 14%, 100% { transform: scale(1); opacity: .9; }
+  49% { transform: scale(.69, .68); opacity: .42; }
+  86% { transform: scale(1.09, .97); opacity: .95; }
+}
+.poko-flight { position: absolute; inset: 0; transform-origin: 50% 93%; }
+.tanuki.hop .poko-flight { animation: pokoFlight .42s linear; }
+@keyframes pokoFlight {
+  0%, 100% { transform: none; }
+  14% { transform: scale(1.07, .91); animation-timing-function: ease-out; }
+  25% { transform: translateY(calc(var(--hop-height) * .55)) rotate(var(--hop-lean)) scale(.96, 1.06); animation-timing-function: ease-out; }
+  49% { transform: translateY(var(--hop-height)) rotate(var(--hop-lean)); animation-timing-function: ease-in; }
+  86% { transform: scale(1.09, .90); animation-timing-function: ease-out; }
 }
 /* 焦り: 逃げ場がないときのプルプル */
 .tanuki.panic .poko { animation: pokoPanic .3s ease-in-out infinite; }
@@ -782,8 +801,8 @@ button { font-family: inherit; }
 /* 着地: ぐっとつぶれて戻る（焦りの tremor より優先。着いた瞬間は「ぐっ」と沈む） */
 .tanuki.land .poko { animation: pokoLand .3s cubic-bezier(.3, .8, .4, 1); }
 @keyframes pokoLand {
-  0% { transform: scale(1.16, .84) rotate(0deg); }
-  45% { transform: scale(.94, 1.06) rotate(0deg); }
+  0% { transform: scale(1, 1) rotate(0deg); }
+  45% { transform: scale(.99, 1.02) rotate(0deg); }
   72% { transform: scale(1.03, .98) rotate(0deg); }
   100% { transform: scale(1, 1) rotate(0deg); }
 }
@@ -844,21 +863,22 @@ button { font-family: inherit; }
 /* Build 7: ウサギローの木槌は、画像の中のもの（ウサギローがもっている木槌）をそのまま使う。
    丸バッジごと「のけぞる → 振り下ろす」と振ると、手許の木槌がそのまま振れて見える。
    出てくる勢いの線（白・transform / opacity だけ）。 */
+.usagiro { transform-origin: 38% 87%; }
 .usagiro.swing { opacity: 1; animation: usaIn .52s cubic-bezier(.3,.6,.4,1) forwards; }
 @keyframes usaIn {
   0% { opacity: 0; transform: var(--pos) translateY(-18%) scale(.5) rotate(-18deg); }
-  14% { opacity: 1; transform: var(--pos) translateY(0) scale(1.16) rotate(6deg); }
+  14% { opacity: 1; transform: var(--pos) translateY(0) scale(1.045, .98) rotate(4deg); }
   26% { opacity: 1; transform: var(--pos) translateY(-2%) scale(1.03, .97) rotate(-6deg); }
   /* 振りかぶり（のけぞって木槌を振り上げる） */
-  42% { opacity: 1; transform: var(--pos) translateY(-27%) scale(.92, 1.1) rotate(-30deg); }
+  42% { opacity: 1; transform: var(--pos) translateY(-27%) scale(.98, 1.035) rotate(-30deg); }
   /* ため（一拍ためる） */
-  48% { opacity: 1; transform: var(--pos) translateY(-25%) scale(.93, 1.09) rotate(-28deg); }
+  48% { opacity: 1; transform: var(--pos) translateY(-25%) scale(.98, 1.03) rotate(-28deg); }
   /* ドン！ */
-  56% { opacity: 1; transform: var(--pos) translateY(11%) scale(1.2, .82) rotate(20deg); }
+  56% { opacity: 1; transform: var(--pos) translateY(11%) scale(1.1, .91) rotate(20deg); }
   /* 余韻のバウンス */
   70% { opacity: 1; transform: var(--pos) translateY(-4%) scale(1, 1.03) rotate(-6deg); }
   82% { opacity: 1; transform: var(--pos) translateY(2%) scale(1.03, .98) rotate(4deg); }
-  100% { opacity: 0; transform: var(--pos) scale(1.1) rotate(0deg); }
+  100% { opacity: 0; transform: var(--pos) scale(1) rotate(0deg); }
 }
 .usa-streak { position: absolute; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95)); opacity: 0; }
 .usa-streak.s1 { left: -30%; top: 32%; width: 34%; }
