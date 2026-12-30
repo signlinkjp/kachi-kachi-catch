@@ -176,9 +176,12 @@ test("アニメ: ポコ丸は約0.42秒でビクッ→放物線→着地（回�
   const src = read("src/main.js");
   const hop = src.slice(src.indexOf("function startHop("), src.indexOf("function finishHop()"));
   assert.match(hop, /duration: 420/);
-  assert.match(hop, /scale\(\.9,1\.14\)/); // ビクッ
-  assert.match(hop, /rotate\(/); // 回転
-  assert.match(hop, /scale\(1\.14,\.86\)/); // 着地
+  const css = read("styles.css");
+  const flight = css.slice(css.indexOf("@keyframes pokoFlight"), css.indexOf("/* 焦り"));
+  assert.match(flight, /14%.*scale\(1\.07, \.91\)/); // prepare at the ground
+  assert.match(flight, /49%.*translateY\(var\(--hop-height\)\).*rotate/);
+  assert.match(flight, /86%.*scale\(1\.09, \.90\)/); // landing
+  assert.match(hop, /transform: target, offset: 0\.86/); // ground shadow arrives on contact
   // 音・バイブ・砂煙は投げっぱなし（await しない）
   assert.ok(!/await startHop/.test(src));
   assert.match(hop, /hopAnim = tanuki\.animate\(/);

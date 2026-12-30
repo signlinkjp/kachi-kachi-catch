@@ -398,6 +398,7 @@ function boardGeometry() {
 function refreshBoardLayout() {
   cellGeom = null;
   if (!app.session) return;
+  finishHop();
   measureCells();
   placeToken(app.session.game);
 }
@@ -452,12 +453,17 @@ function startHop(from, to) {
   const bx = b.x + (b.s - size) / 2;
   const by = b.y + (b.s - size) / 2;
   finishHop();
-  setTokenTransform(ax, ay);
+  // Keep the destination underneath the transient animation, even when it is interrupted.
+  setTokenTransform(bx, by);
   puff(ax, ay, size);
   sfx.hop();
   haptics.hop();
-  // Build 7: 跳ねている間は足元の影が小さくなり、着地でつぶれる（.poko / .poko-shadow）
+
   tanuki.classList.remove("hop", "land");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const stationary = from === to;
+  tanuki.style.setProperty("--hop-height", stationary ? "-19%" : "-45%");
+  tanuki.style.setProperty("--hop-lean", Math.sign(bx - ax) * 7 + "deg");
   void tanuki.offsetWidth;
   tanuki.classList.add("hop");
   const land = () => {
@@ -465,26 +471,18 @@ function startHop(from, to) {
     tanuki.classList.add("land");
     later(() => tanuki.classList.remove("land"), 320);
   };
-  const dx = bx - ax;
-  const dy = by - ay;
-  const air = Math.max(18, size * 0.55); // 放物線の高さ
-  const tilt = dx >= 0 ? 9 : -9;
   try {
-    if (typeof tanuki.animate !== "function") throw new Error("no animate");
-    // transform と opacity だけ（GPU 合成）。await しないので連打を止めない
+    // Only the ground position travels between cells. The character rises above its shadow in CSS.
+    const origin = `translate(${ax}px, ${ay}px)`;
+    const target = `translate(${bx}px, ${by}px)`;
     const anim = (hopAnim = tanuki.animate(
       [
-        { transform: `translate(${ax}px,${ay}px) scale(1,1) rotate(0deg)`, offset: 0 },
-        // ビクッ（叩かれた瞬間に身をすくめる）
-        { transform: `translate(${ax}px,${ay - size * 0.22}px) scale(.9,1.14) rotate(${tilt * 0.4}deg)`, offset: 0.12 },
-        // ぴょーん（放物線の頂点）
-        { transform: `translate(${ax + dx * 0.34}px,${ay + dy * 0.34 - air}px) scale(.94,1.08) rotate(${tilt}deg)`, offset: 0.42 },
-        { transform: `translate(${ax + dx * 0.72}px,${ay + dy * 0.72 - air * 0.6}px) scale(1.02,.98) rotate(${tilt * 0.6}deg)`, offset: 0.68 },
-        // 着地（つぶれて戻る）
-        { transform: `translate(${bx}px,${by}px) scale(1.14,.86) rotate(0deg)`, offset: 0.84 },
-        { transform: `translate(${bx}px,${by}px) scale(1,1) rotate(0deg)`, offset: 1 },
+        { transform: origin, offset: 0 },
+        { transform: origin, offset: 0.14 },
+        { transform: target, offset: 0.86 },
+        { transform: target, offset: 1 },
       ],
-      { duration: 420, easing: "cubic-bezier(.3,.6,.4,1)" }
+      { duration: 420, easing: "linear" }
     ));
     anim.onfinish = () => {
       if (hopAnim !== anim) return; // 次の跳ねに取って代わられた
@@ -509,10 +507,10 @@ function startHop(from, to) {
 
 function finishHop() {
   if (hopAnim) {
-    try {
-      hopAnim.finish();
-    } catch {}
+    const anim = hopAnim;
     hopAnim = null;
+    anim.cancel();
+    $("#tanuki").classList.remove("hop");
   }
 }
 
@@ -1126,6 +1124,7 @@ function updateMovesHud(game) {
 }
 
 function onCaught(game, cellIdx, epoch, seq) {
+  finishHop();
   const tanuki = $("#tanuki");
   if (tanuki) {
     tanuki.classList.add("caught");
